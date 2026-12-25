@@ -1,0 +1,235 @@
+I’ll reconcile the prior review against the current documents, then update the architecture and security decisions in documentation only. I’ll preserve owner-supplied defaults, label remaining decisions and all proposed load thresholds as unverified, and leave Phase 1 untouched.
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\README.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\AGENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PRODUCT-REQUIREMENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SYSTEM-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\MULTI-TENANCY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SECURITY-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\GCP-DEPLOYMENT.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\TESTING-STRATEGY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-DECISIONS.md"
+}
+
+Ran terminal command: Get-ChildItem -LiteralPath 'C:\project\Doubtflow' -Force -Recurse | Select-Object FullName,Mode,Length
+
+The existing documents still contain the reviewed gaps, and I found no intervening edits. I’m now making a documentation-only resolution pass: the owner’s visibility defaults become explicit, technical choices are recorded as proposals, and unresolved operational/compliance choices remain visibly owner-gated.
+
+Edit , , 
+
+Edit 
+
+Edit , , 
+
+Edit , , 
+
+Edit 
+
+Edit 
+
+Edit , , 
+
+Edit 
+
+Edit 
+
+The resolution documents are in place, including the authorization matrix, lifecycle, replay contract, connection-budget envelope, backup proposal, and measurable load criteria. I’m checking for stale Phase 0 statements, broken references, and inconsistent/unfinished documentation before reporting the remaining gates.
+
+Search for `Class-question peer visibility is unresolved|safe proposed default|define thr...`
+
+Ran terminal command: $root='C:\project\Doubtflow'; $files=Get-ChildItem -LiteralPath $root -File -Recurse; Write-Output "File count: $($files.Count)"; $bad=$false; foreach($f in $files){$text=Get-Content -LiteralPath $f.FullName -Raw; $fences=([regex]::Matches($text,'(?m)^```')).Count; if($fences % 2){$bad=$true; Write-Output "UNBALANCED FENCE: $($f.FullName)"}; foreach($m in [regex]::Matches($text,'\]\(([^)#]+\.md)(?:#[^)]+)?\)')){$target=Join-Path $f.DirectoryName $m.Groups[1].Value;if(-not(Test-Path -LiteralPath $target)){$bad=$true;Write-Output "BROKEN LINK: $($f.Name) -> $($m.Groups[1].Value)"}}}; $files | ForEach-Object {$_.FullName.Substring($root.Length+1)}; Write-Output "IntegrityIssues=$bad"
+
+Edit 
+
+Edit , 
+
+Edit , , , , 
+
+Edit , 
+
+Search for `pending approval|unresolved|not implemented|not verified|not tested|class que...`
+
+Ran terminal command: $root='C:\project\Doubtflow'; $required=@('README.md','AGENTS.md','docs\PRODUCT-REQUIREMENTS.md','docs\SYSTEM-ARCHITECTURE.md','docs\DATABASE-DESIGN.md','docs\API-SPECIFICATION.md','docs\MULTI-TENANCY.md','docs\SECURITY-ARCHITECTURE.md','docs\REALTIME-ARCHITECTURE.md','docs\GCP-DEPLOYMENT.md','docs\TESTING-STRATEGY.md','docs\DEVELOPMENT-ROADMAP.md','docs\ARCHITECTURE-DECISIONS.md','docs\ARCHITECTURE-REVIEW-RESOLUTION.md','docs\AUTHORIZATION-MATRIX.md','docs\QUESTION-LIFECYCLE.md','docs\LOAD-TEST-ACCEPTANCE.md'); $missing=@($required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $root $_)) }); Write-Output "Required=$($required.Count); Missing=$($missing.Count)"; $missing; $bad=$false; $files=Get-ChildItem -LiteralPath $root -File -Recurse; foreach($f in $files){$text=Get-Content -LiteralPath $f.FullName -Raw; $n=([regex]::Matches($text,'(?m)^```')).Count; if($n%2){$bad=$true;Write-Output "Unbalanced fences: $($f.FullName)"}; foreach($m in [regex]::Matches($text,'\]\(([^)#]+\.md)(?:#[^)]+)?\)')){$p=Join-Path $f.DirectoryName $m.Groups[1].Value;if(-not(Test-Path -LiteralPath $p)){$bad=$true;Write-Output "Broken link: $($f.Name) -> $($m.Groups[1].Value)"}}}; Write-Output "Total files=$($files.Count); IntegrityIssues=$bad"; $files | ForEach-Object {$_.FullName.Substring($root.Length+1)}
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md\n@@\n-| `OutboxEvent` | organization_id (nullable only for explicitly global events), aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n+| `OutboxEvent` | non-null organization_id, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n@@\n-CREATE POLICY tenant_scope ON tenant_table\n+CREATE POLICY tenant_scope ON tenant_table\n+  TO df_api, df_worker, df_auditor, df_owner\n   USING (\n@@\n-The policy is tenant isolation, not resource-level authorization. API policy must still check question authorship/visibility, active enrollment, assigned instructor, recipient, and reviewer relationship. `User` and global `Plan` are not tenant-scoped; access to user data is mediated through authorized tenant membership. Global rows must not accidentally join into tenant responses.\n+The policy is tenant isolation, not resource-level authorization. API policy must still check question authorship/visibility, active enrollment, assigned instructor, notification recipient, and reviewer relationship. `User` and global `Plan` are not tenant-scoped; access to user data is mediated through authorized tenant membership. Global rows must not accidentally join into tenant responses. Do not put global/system events in a nullable-tenant row in this table; use a distinct, separately permissioned system queue if required.\n@@\n-`QuestionIdempotency` stores a hash of the supplied high-entropy UUIDv4 key, a canonical fingerprint of the normalized request (including batch, text, visibility, topic, and stable attachment-intent IDs), the resulting question ID, and minimal creation-response metadata. Never store bearer tokens, question text, or file contents in the record. Unique constraint: `(organization_id, actor_membership_id, key_hash)`.\n+`QuestionIdempotency` stores a hash of the supplied high-entropy UUIDv4 key, a canonical fingerprint of the normalized request (including batch, text, visibility, topic, and stable attachment-intent IDs), the resulting question ID, and minimal creation-response metadata. Never store bearer tokens, question text, or file contents in the record. Unique constraint: `(organization_id, actor_membership_id, key_hash)`.\n@@\n-4. Inserts one `OutboxEvent` with a unique event ID for cross-instance delivery.\n+4. Inserts one `OutboxEvent` with a unique event ID for cross-instance delivery.\n@@\n-`Notification` is a tenant row keyed by organization, recipient membership, and immutable notification ID/sequence, with event type, resource reference, created/read timestamps, and minimal metadata. It has RLS and a recipient-scoped index. A notification is not proof of permission: current membership, assignment, and resource visibility are rechecked when it is listed or followed.\n+`Notification` is a tenant row keyed by organization, recipient membership, and immutable notification ID, with event type, resource reference, created/read timestamps, and minimal metadata. Timestamp it as the final database write immediately before commit (use wall-clock insertion time, not transaction-start time), bound transaction duration, and index `(organization_id, recipient_membership_id, created_at, id)`. It has RLS and a recipient-scoped index. A notification is not proof of permission: current membership, assignment, and resource visibility are rechecked when it is listed or followed.\n*** End Patch\n"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\docs\DATABASE-DESIGN.md:
+The policy is tenant isolation, not resource-level authorization. API policy must still check question authorship/visibility, active enrollment, assigned instructor, recipient, and reviewer relationship. `User` and global `Plan` are not tenant-scoped; access to user data is mediated through authorized tenant membership. Global rows must not accidentally join into tenant responses.
+
+Search for ``OutboxEvent|policy is tenant|CREATE POLICY|Notification` is|QuestionIdempotency``
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"
+}
+
+Read , lines 42 to 175
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    42,
+    175
+  ]
+}
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md\n@@\n-| `Notification` | organization_id, recipient_membership_id, sequence/id, event type, resource reference, created_at, read_at; payload contains no question or resume content |\n+| `Notification` | organization_id, recipient_membership_id, immutable notification_id, event type, resource reference, created_at, read_at; payload contains no question or resume content |\n@@\n-| `OutboxEvent` | organization_id (nullable only for explicitly global events), aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n+| `OutboxEvent` | non-null organization_id, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n@@\n-The policy is tenant isolation, not resource-level authorization. API policy must still check question authorship/visibility, active enrollment, assigned instructor, recipient, and reviewer relationship. `User` and global `Plan` are not tenant-scoped; access to user data is mediated through authorized tenant membership. Global rows must not accidentally join into tenant responses.\n+The policy is tenant isolation, not resource-level authorization. API policy must still check question authorship/visibility, active enrollment, assigned instructor, notification recipient, and reviewer relationship. `User` and global `Plan` are not tenant-scoped; access to user data is mediated through authorized tenant membership. Global rows must not accidentally join into tenant responses. Do not put global/system events in a nullable-tenant row in this table; use a distinct, separately permissioned system queue if required.\n@@\n CREATE POLICY tenant_scope ON tenant_table\n+  TO df_api, df_worker, df_auditor, df_owner\n   USING (\n@@\n-4. Inserts one `OutboxEvent` with a unique event ID for cross-instance delivery.\n+4. Inserts one `OutboxEvent` with a unique event ID for asynchronous integration/wakeup.\n@@\n-`Notification` is a tenant row keyed by organization, recipient membership, and immutable notification ID/sequence, with event type, resource reference, created/read timestamps, and minimal metadata. It has RLS and a recipient-scoped index. A notification is not proof of permission: current membership, assignment, and resource visibility are rechecked when it is listed or followed.\n+`Notification` is a tenant row keyed by organization, recipient membership, and immutable notification ID, with event type, resource reference, created/read timestamps, and minimal metadata. Insert notification rows as the final database writes immediately before commit and use wall-clock insertion timestamps, not transaction-start timestamps. Keep write transactions bounded (proposed maximum 10 seconds, with no external network work inside); the limit must be enforced and tested. Index `(organization_id, recipient_membership_id, created_at, notification_id)`. A notification is not proof of permission: current membership, assignment, and resource visibility are rechecked when it is listed or followed.\n*** Update File: C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md\n@@\n-`Notification` is a tenant row keyed by organization, recipient membership, and immutable notification ID/sequence, with event type, resource reference, created/read timestamps, and minimal metadata. It has RLS and a recipient-scoped index. A notification is not proof of permission: current membership, assignment, and resource visibility are rechecked when it is listed or followed.\n+`Notification` is a tenant row keyed by organization, recipient membership, and immutable notification ID, with event type, resource reference, created/read timestamps, and minimal metadata. Notification rows are inserted as the final DB writes immediately before commit, with wall-clock insertion timestamps. Submission transactions are bounded (proposed maximum 10 seconds, with no external network work inside) so a late commit cannot fall arbitrarily far behind the replay cursor. The table has RLS and a recipient-scoped index. A notification is not proof of permission: current membership, assignment, and resource visibility are rechecked when it is listed or followed.\n@@\n-3. Query durable notification rows for that recipient after the cursor, ordered deterministically by `(created_at, notification_id)`, in bounded pages.\n+3. Query durable notification rows for that recipient from a 30-second overlap before the cursor, ordered deterministically by `(created_at, notification_id)`, in bounded pages. Overlap covers transactions that began earlier but commit shortly after the cursor advanced; the client deduplicates IDs.\n@@\n-5. Continue checking for newer notifications. Any overlap between replay and live delivery is safe because clients deduplicate.\n+5. Continue checking for newer notifications and periodically reconcile against the durable unread/list endpoint. Any overlap between replay and live delivery is safe because clients deduplicate.\n*** End Patch"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\docs\DATABASE-DESIGN.md:
+`Notification` is a tenant row keyed by organization, recipient membership, and immutable notification ID/sequence, with event type, resource reference, created/read timestamps, and minimal metadata. It has RLS and a recipient-scoped index. A notification is not proof of permission: current membership, assignment, and resource visibility are rechecked when it is listed or followed.
+
+Edit 
+
+Search for ``For one accepted|The API acknowledges|Notification`|CREATE POLICY|OutboxEvent``
+
+Edit 
+
+Edit 
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\AUTHORIZATION-MATRIX.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\QUESTION-LIFECYCLE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\LOAD-TEST-ACCEPTANCE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-REVIEW-RESOLUTION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\GCP-DEPLOYMENT.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md"
+}
+
+Edit 
+
+Edit , 
+
+Edit , 
+
+Ran terminal command: $root='C:\project\Doubtflow'; $required=@('README.md','AGENTS.md','docs\PRODUCT-REQUIREMENTS.md','docs\SYSTEM-ARCHITECTURE.md','docs\DATABASE-DESIGN.md','docs\API-SPECIFICATION.md','docs\MULTI-TENANCY.md','docs\SECURITY-ARCHITECTURE.md','docs\REALTIME-ARCHITECTURE.md','docs\GCP-DEPLOYMENT.md','docs\TESTING-STRATEGY.md','docs\DEVELOPMENT-ROADMAP.md','docs\ARCHITECTURE-DECISIONS.md','docs\ARCHITECTURE-REVIEW-RESOLUTION.md','docs\AUTHORIZATION-MATRIX.md','docs\QUESTION-LIFECYCLE.md','docs\LOAD-TEST-ACCEPTANCE.md'); $missing=@($required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $root $_)) }); $files=Get-ChildItem -LiteralPath $root -File -Recurse; $bad=$false; foreach($f in $files){$text=Get-Content -LiteralPath $f.FullName -Raw; $n=([regex]::Matches($text,'(?m)^```')).Count; if($n%2){$bad=$true;Write-Output "Unbalanced fences: $($f.Name)"}; foreach($m in [regex]::Matches($text,'\]\(([^)#]+\.md)(?:#[^)]+)?\)')){$p=Join-Path $f.DirectoryName $m.Groups[1].Value;if(-not(Test-Path -LiteralPath $p)){$bad=$true;Write-Output "Broken link: $($f.Name) -> $($m.Groups[1].Value)"}}}; Write-Output "Expected=$($required.Count); Missing=$($missing.Count); Files=$($files.Count); NonMarkdown=$(@($files | Where-Object Extension -ne '.md').Count); IntegrityIssues=$bad"; $missing; $files | ForEach-Object {$_.FullName.Substring($root.Length+1)}
+
+Search for `Class-question peer visibility is unresolved|class-question.*unresolved|Phase...`
+
+## Phase 0.5 documentation resolution complete
+
+Updated the existing Phase 0 documents and added the four requested deliverables. **No application code, dependencies, cloud resources, or load tests were created or run. Phase 1 has not started.**
+
+### Files changed
+
+**Updated**
+- `README.md`
+- `AGENTS.md`
+- `PRODUCT-REQUIREMENTS.md`
+- `SYSTEM-ARCHITECTURE.md`
+- `DATABASE-DESIGN.md`
+- `API-SPECIFICATION.md`
+- `MULTI-TENANCY.md`
+- `SECURITY-ARCHITECTURE.md`
+- `REALTIME-ARCHITECTURE.md`
+- `GCP-DEPLOYMENT.md`
+- `TESTING-STRATEGY.md`
+- `DEVELOPMENT-ROADMAP.md`
+- `ARCHITECTURE-DECISIONS.md`
+
+**Created**
+- `ARCHITECTURE-REVIEW-RESOLUTION.md`
+- `AUTHORIZATION-MATRIX.md`
+- `QUESTION-LIFECYCLE.md`
+- `LOAD-TEST-ACCEPTANCE.md`
+
+### Resolved findings
+
+The documents now record the owner-proposed confidentiality defaults, a role/action authorization matrix, the question state diagram and transition rules, and private resume handling. They also specify tenant RLS policy coverage and role boundaries, Prisma transaction-local `SET LOCAL` semantics, idempotency fingerprints and atomic question/event/notification/outbox persistence, durable notification replay and SSE authentication, a Cloud Run/Cloud SQL connection-budget test profile, and proposed backup, recovery, and custom-domain procedures.
+
+### Remaining owner decisions
+
+Approval is still needed for identity and account lifecycle; organization-admin reviewer grants and platform break-glass access; lifecycle exceptions and class-answer publication details; legal jurisdiction, data retention and residency; file formats, limits and scanner; GCP region, database tier and cost ceiling; rate-limit and notification choices; and final backup/RPO/RTO and custom-domain settings.
+
+The 24-hour retry window, 7-day idempotency tombstone, 30-day notification replay, 35-day backup/object recovery, 7-day PITR, and proposed 5-minute RPO/4-hour RTO are documented as **proposals requiring owner approval**.
+
+### Capacity and readiness
+
+The load document defines measurable criteria for 200 concurrent authenticated students, a 150-submission burst, retries, realtime delivery, reconnect recovery, and database connection saturation. The connection envelope is a **test profile**, not a verified capacity result. **Performance remains unverified.**
+
+Documentation integrity checks found all 17 expected Markdown files, no broken relative links, and balanced code fences. No application or performance tests were run.
+
+**Phase 1 readiness: NO-GO for implementation.** Owner approval and closure of remaining decisions are still required; Prisma/RLS, GCP sizing, load, and recovery proposals remain unvalidated. I’ll wait for explicit approval before starting Phase 1.
