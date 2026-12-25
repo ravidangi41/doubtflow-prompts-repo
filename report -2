@@ -1,0 +1,205 @@
+I’ll review all 13 documents against the requested architecture and security areas, then report prioritized gaps and a Phase 1 readiness decision without changing any files.
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\README.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\AGENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PRODUCT-REQUIREMENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SYSTEM-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\MULTI-TENANCY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SECURITY-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\GCP-DEPLOYMENT.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\TESTING-STRATEGY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-DECISIONS.md"
+}
+
+# DoubtFlow Phase 0 Architecture Review
+
+**Scope:** Reviewed all 13 Phase 0 documents. No files were modified; no code was written and no dependencies were installed.
+
+## Overall assessment
+
+The proposal has a sound direction: a modular monolith, database-backed question records, an outbox for side effects, tenant-scoped authorization, PostgreSQL RLS, and recoverable realtime updates. It also correctly labels the 200-student target as unverified.
+
+However, several key decisions are not yet concrete enough to guide safe implementation. In particular, private-question visibility, instructor authorization, RLS context handling, idempotency behavior, realtime replay, and Cloud Run-to-Cloud SQL connection limits need tighter contracts. The architecture is **directionally plausible for 200 concurrent students, but it does not yet verify that capacity**.
+
+**Phase 1 readiness: NO-GO for implementation.** First resolve the blocking authorization and product decisions below. A decision-closure workshop is appropriate; no Phase 1 work should begin until explicitly approved.
+
+## Findings
+
+### 1. Private-question confidentiality — **Critical**
+
+**Documents/sections:** `PRODUCT-REQUIREMENTS.md — Proposed product defaults`; `MULTI-TENANCY.md — Private question policy`; `DATABASE-DESIGN.md — Question`
+
+**Risk:** The safe proposed default limits class questions to the author and staff, but the meaning of `CLASS` visibility and the sharing model are unresolved. The documents also do not fully distinguish student-visible replies from internal instructor notes. A mismatch across list, search, events, counts, analytics, or file access could disclose private questions.
+
+**Recommendation:** Approve an explicit visibility and thread policy before implementing authorization. Define who can see each question, message type, attachment, status, notification, and aggregate. Default-deny peer access; require explicit, auditable sharing if class questions may become visible to students. Test indirect disclosure as well as direct reads.
+
+### 2. Tenant isolation and RLS enforcement boundaries — **High**
+
+**Documents/sections:** `MULTI-TENANCY.md — Database enforcement`; `DATABASE-DESIGN.md — Entities and key constraints / PostgreSQL RLS and Prisma`
+
+**Risk:** The docs require RLS and composite constraints but do not specify complete tenant coverage, concrete policies, or constraints for every tenant-owned relationship. A transaction-local tenant setting protects against accidental unscoped queries, but a database role able to set that context can also set another tenant’s ID; RLS alone is not protection against a compromised application role or arbitrary SQL execution.
+
+**Recommendation:** Inventory every tenant-owned table and relationship. Define deny-by-default policies, composite foreign keys, runtime/migration/worker role privileges, and how workers obtain tenant scope. Treat RLS as defense in depth alongside parameterized queries and application authorization. Document the threat boundary and test absent context, cross-tenant references, raw SQL, and pooled-connection reuse.
+
+### 3. Prisma transaction context and connection pooling — **High**
+
+**Documents/sections:** `DATABASE-DESIGN.md — PostgreSQL RLS and Prisma`; `DEVELOPMENT-ROADMAP.md — Dependency and risk register`
+
+**Risk:** The design correctly flags Prisma/RLS compatibility as unproven, but does not state the transaction API contract that guarantees the tenant setting and every protected query use the same connection and transaction. A context set outside that transaction, or reused as session-level state, could cause wrong-tenant access or fail-open/closed behavior.
+
+**Recommendation:** Before relying on RLS, validate a Prisma implementation using a transaction-scoped setting such as `SET LOCAL`, with every tenant query inside that same interactive transaction. Test rollback, nested calls, exceptions, parallel work, worker transactions, and pool reuse. Do not proceed to tenant-sensitive feature implementation until these tests pass.
+
+### 4. Instructor permissions and student authorization — **High**
+
+**Documents/sections:** `PRODUCT-REQUIREMENTS.md — Actors and trust boundaries`; `API-SPECIFICATION.md — Questions and messaging / Lifecycle endpoint semantics`; `DATABASE-DESIGN.md — BatchInstructor and Enrollment`
+
+**Risk:** Roles and relationships are described, but there is no action-by-action authorization matrix. “Authorized staff” and instructor access across batches/courses remain ambiguous. Generic question `PATCH` semantics could unintentionally let students change privileged fields or instructors operate outside assigned batches.
+
+**Recommendation:** Define a matrix for student, assigned instructor, organization admin, and platform super admin for every read, transition, message, file, analytics, and membership action. Require active membership and enrollment/assignment checks on each operation; prevent student-controlled assignment or staff-only state changes. Define support access, last-admin protections, and consistent existence-hiding behavior.
+
+### 5. Submission atomicity and idempotency semantics — **High**
+
+**Documents/sections:** `REALTIME-ARCHITECTURE.md — Reliable question submission`; `DATABASE-DESIGN.md — Index and uniqueness proposal / Question state and durability`; `API-SPECIFICATION.md — Questions and messaging`
+
+**Risk:** The proposed question + lifecycle event + outbox transaction is a strong foundation. But the idempotency record does not define a request fingerprint, in-flight concurrent retry handling, or what original response is returned after a retry. The database key’s retention and expiry are unspecified. File objects cannot be committed atomically with a PostgreSQL transaction, so attachments need a separate lifecycle.
+
+**Recommendation:** Specify a required idempotency key scoped to tenant and actor, persist a normalized-request hash and result reference, and define same-key/same-request versus same-key/different-request behavior, retention, and concurrent conflict handling. Commit question, initial event, and outbox atomically; make consumers idempotent. Model upload completion as a separately authorized state transition, not part of an implied atomic file/database write.
+
+### 6. 200 concurrent students and submission bursts — **High**
+
+**Documents/sections:** `SYSTEM-ARCHITECTURE.md — Horizontal scaling and consistency`; `TESTING-STRATEGY.md — Load objective and execution plan`; `GCP-DEPLOYMENT.md — Cloud Run / Cloud SQL`
+
+**Risk:** Stateless Cloud Run instances and transactional writes are directionally suitable, but no resource settings or measurements establish that 200 concurrent sessions or a concentrated submission burst will meet latency/error expectations. Simultaneous inserts can contend for database connections and compete with inbox reads and outbox processing.
+
+**Recommendation:** Define acceptance thresholds and run a controlled k6 test with realistic authenticated sessions, SSE connections, 100–150 concurrent submissions, retries, instructor reads, and worker interruption/recovery. Record the exact environment and results. Until then, describe 200 students as a **design target**, not verified capacity.
+
+### 7. Cloud Run–Cloud SQL connection and scaling budget — **High**
+
+**Documents/sections:** `GCP-DEPLOYMENT.md — Cloud Run / Cloud SQL / Operational readiness`; `SYSTEM-ARCHITECTURE.md — Horizontal scaling and consistency`
+
+**Risk:** “Bounded connection pools” and scaling caps are recommended but not translated into a connection budget. Cloud Run instance scaling multiplied by per-instance Prisma pool size, workers, migrations, and operational connections can exhaust Cloud SQL even when application concurrency appears reasonable.
+
+**Recommendation:** Set a maximum-instance ceiling and calculate the combined connection budget with headroom below the selected Cloud SQL limit. Validate Prisma pool behavior and any pooler choice under scaling and deploy/rollback scenarios. Load-test connection saturation, queueing, timeouts, and recovery; keep migrations and workers from starving request traffic.
+
+### 8. Realtime delivery, durable replay, and browser authentication — **High**
+
+**Documents/sections:** `REALTIME-ARCHITECTURE.md — Reconnection and replay / Horizontal scale`; `API-SPECIFICATION.md — Resumes, notifications, and analytics`; `DATABASE-DESIGN.md — Entities`
+
+**Risk:** Replay is described using a durable cursor or outbox sequence, but no durable per-recipient notification/read model is defined, and `Notification` is absent from the ER entities despite notification endpoints. Outbox retention and cross-instance fanout are also unresolved. Additionally, browser `EventSource` does not provide a standard way to attach arbitrary bearer-token headers.
+
+**Recommendation:** Define a durable, tenant- and recipient-scoped notification or event cursor model, including retention, authorization, deduplication, and resync behavior. Specify how updates reach the Cloud Run instance holding a stream and test stream lifecycle/timeouts through the actual deployment path. Choose an SSE authentication method—such as secure same-site cookies or short-lived stream tickets—without placing bearer tokens in URLs.
+
+### 9. SSE versus WebSockets decision — **Medium**
+
+**Documents/sections:** `SYSTEM-ARCHITECTURE.md — Trade-offs`; `ARCHITECTURE-DECISIONS.md — ADR-003`
+
+**Risk:** SSE is a reasonable provisional choice for one-way updates, but the decision lacks explicit evaluation criteria for stream count, latency, replay, auth, proxy behavior, and reconnect cost. Reversing the choice after building around stream assumptions could create rework.
+
+**Recommendation:** Keep REST + SSE as a **provisional** decision, then validate it at the target session count on Cloud Run. Set measurable criteria for connection stability, reconnect, fanout, and acceptable notification delay. Reconsider WebSockets or a managed realtime gateway only if those requirements are not met or bidirectional use cases emerge.
+
+### 10. Resume upload/download security — **High**
+
+**Documents/sections:** `API-SPECIFICATION.md — Upload and download`; `SECURITY-ARCHITECTURE.md — Data and application safeguards`; `DATABASE-DESIGN.md — Resume and ResumeReview`
+
+**Risk:** Private buckets, short-lived signed URLs, and scanning are specified, but upload constraints and state transitions are not. Signed URLs are bearer credentials and remain usable until expiry; a URL already issued may not be immediately revocable. Reviewer access and failure behavior when scanning is unavailable are unclear.
+
+**Recommendation:** Define size/type limits, opaque object naming, upload method and checksum/metadata binding, quarantine and scan states, retry/failure policy, orphan cleanup, and authorized reviewer rules. Keep objects unavailable until scan approval. Use very short URL lifetimes and consider an authenticated download proxy if immediate revocation is required. Test cross-tenant, expired, wrong-object, and unscanned-file access.
+
+### 11. Backup and disaster recovery — **Medium**
+
+**Documents/sections:** `GCP-DEPLOYMENT.md — Backups and disaster recovery`; `PRODUCT-REQUIREMENTS.md — Availability and recovery objectives`
+
+**Risk:** Cloud SQL backups and PITR plus restore drills are proposed, but RPO/RTO, retention, regional recovery, and object-storage recovery are undecided. A database restore alone may not restore matching resumes/attachments or encryption/verification dependencies.
+
+**Recommendation:** Obtain owner-approved RPO/RTO and retention requirements. Cover database and object data, access controls, keys/configuration, and recovery ordering. Define cross-region requirements if needed and run documented restore drills with measured outcomes before production.
+
+### 12. White-label domains, routing, and caching — **Medium**
+
+**Documents/sections:** `MULTI-TENANCY.md — Branding and custom domains`; `GCP-DEPLOYMENT.md — Proposed production topology`; `ARCHITECTURE-DECISIONS.md — Blocking decisions`
+
+**Risk:** Verification, uniqueness, TLS, and cache isolation are mentioned, but domain proof, tenant mapping, domain removal/reassignment, certificate lifecycle, and cache behavior are not specified. A stale mapping or shared cache could route a hostname to the wrong tenant or expose tenant-specific branding/content.
+
+**Recommendation:** Define a verified-domain lifecycle with proof-of-control, uniqueness, safe detach/reassignment, TLS issuance/renewal, strict host normalization, and protection against abandoned-domain takeover. Treat hostname only as tenant routing—not authorization. Disable shared caching for private API responses and test cache keys and domain lifecycle transitions.
+
+### 13. Question lifecycle contract and diagram — **Medium**
+
+**Documents/sections:** `API-SPECIFICATION.md — Lifecycle endpoint semantics`; `DATABASE-DESIGN.md — Question state and durability`; `ARCHITECTURE-DECISIONS.md — Blocking product and technical decisions`
+
+**Risk:** The requested question lifecycle diagram is not present, and lifecycle transitions, reopen behavior, assignment, answer-versus-resolution semantics, and internal notes remain undecided. This affects role enforcement, audit events, notifications, and client behavior.
+
+**Recommendation:** Approve a state-transition diagram and transition/actor matrix before defining mutation APIs or persistence constraints. Include invalid transitions, concurrency/version conflicts, student-visible messages versus internal notes, and notification side effects.
+
+## Decisions requiring owner approval
+
+Prioritize these before implementation:
+
+1. Class-question sharing and the exact private-question audience.
+2. Student, instructor, organization-admin, and platform-support access matrix—including internal notes and support overrides.
+3. Identity provider, account linking, MFA, registration/invitation, and session revocation.
+4. Question and resume lifecycles, reviewer permissions, and retention/deletion rules.
+5. Data jurisdiction, privacy obligations, and approved RPO/RTO and availability objectives.
+6. GCP region, service/project boundaries, budget ceiling, and Cloud Run/Cloud SQL operating limits.
+7. Realtime authentication, replay retention, notification persistence, and fanout topology.
+8. Resume file policy, scanner, and behavior when scanning or storage is unavailable.
+9. White-label domain ownership and certificate lifecycle.
+10. Load-test acceptance thresholds for 200 concurrent students and submission-burst recovery.
+
+## Capacity conclusion
+
+The proposed stateless Cloud Run API, PostgreSQL persistence, idempotent writes, and outbox are compatible with a design intended to scale horizontally. The documents do **not** establish that the specific workload will succeed: Cloud Run limits, database connection budget, SSE connection behavior, and burst-write latency remain unmeasured. Keep the 200-concurrent-student requirement explicitly labeled **unverified** until controlled load and recovery tests pass.
+
+**Phase 1 readiness: NO-GO for implementation.** Close the critical confidentiality and authorization decisions and validate the Prisma/RLS transaction model first. I will not begin Phase 1 without explicit owner approval.
