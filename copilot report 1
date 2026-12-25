@@ -1,0 +1,43 @@
+I’ll first inspect the workspace contents and existing project state, then prepare only the requested Phase 0 documentation without adding application code or cloud resources.
+
+Ran terminal command: Get-ChildItem -Force | Select-Object Mode,Length,Name; Write-Output '---'; Get-Location; Write-Output '---'; Get-ChildItem -Force -Directory | Select-Object -ExpandProperty Name
+
+Ran terminal command: Get-ChildItem -Force -Recurse -Depth 3 | Select-Object FullName,Mode,Length
+
+Ran terminal command: git -C C:\project\Doubtflow status --short --branch; git -C C:\project\Doubtflow rev-parse --show-toplevel
+Tool execution failed with exit code 128
+
+The workspace contains only an empty `Doubtflow` directory, with no existing repository or application to preserve. I’m documenting the proposed design there and keeping every implementation, cloud provisioning, and performance claim explicitly out of scope for Phase 0.
+
+Edit , , , , , , , , , , , , 
+
+Ran terminal command: $root='C:\project\Doubtflow'; $files=Get-ChildItem -LiteralPath $root -File -Recurse; Write-Output "File count: $($files.Count)"; $files | ForEach-Object { $text=Get-Content -LiteralPath $_.FullName -Raw; $fences=([regex]::Matches($text,'(?m)^```')).Count; if (($fences % 2) -ne 0) { Write-Output "UNBALANCED FENCE: $($_.FullName)" }; foreach ($m in [regex]::Matches($text,'\]\(([^)#]+\.md)(?:#[^)]+)?\)')) { $target=Join-Path $_.DirectoryName $m.Groups[1].Value; if (-not (Test-Path -LiteralPath $target)) { Write-Output "BROKEN LINK: $($_.Name) -> $($m.Groups[1].Value)" } } }; $files | ForEach-Object { '{0,5} {1}' -f (Get-Content -LiteralPath $_.FullName).Count, $_.FullName.Substring($root.Length+1) }; Write-Output '---'; Get-ChildItem -LiteralPath $root -Force | Select-Object Name,Mode; Write-Output '---'; Get-ChildItem -LiteralPath (Join-Path $root 'docs') -File | Measure-Object | Select-Object -ExpandProperty Count
+
+## Phase 0 complete
+
+The workspace was empty, so I created the 13 requested documentation files under `Doubtflow`. No application code, dependencies, cloud resources, or deployment were created. DoubtFlow remains independent; I did not access or modify RU ZARA AI or any CloudDevOpsHub application.
+
+**Files created**
+- `README.md`
+- `AGENTS.md`
+- `PRODUCT-REQUIREMENTS.md`
+- `SYSTEM-ARCHITECTURE.md`
+- `DATABASE-DESIGN.md`
+- `API-SPECIFICATION.md`
+- `MULTI-TENANCY.md`
+- `SECURITY-ARCHITECTURE.md`
+- `REALTIME-ARCHITECTURE.md`
+- `GCP-DEPLOYMENT.md`
+- `TESTING-STRATEGY.md`
+- `DEVELOPMENT-ROADMAP.md`
+- `ARCHITECTURE-DECISIONS.md`
+
+The proposal uses a modular monolith, versioned REST APIs, PostgreSQL with tenant-scoped access and RLS, and SSE update hints backed by durable database records and an outbox. It includes the proposed monorepo, ER model, endpoint inventory, question lifecycle and deployment diagrams, plus risk and dependency registers.
+
+**Supporting 200 concurrent students:** The design calls for stateless, horizontally scalable API instances; bounded database connections; idempotent submissions committed transactionally; and inbox reconciliation after realtime disconnects. The 100–150-submission live-class burst must be tested with k6 before claiming capacity—**performance has not been verified**.
+
+Key unresolved risks include proving Prisma/RLS behavior with pooled connections, finalizing private versus batch-visible question rules, selecting distributed rate limiting and file scanning, and defining identity, retention, recovery, and GCP operating limits.
+
+Documentation checks confirmed 13 files, balanced code fences, and no broken local Markdown links. No application tests were applicable.
+
+**Next milestone:** Phase 1, decisions and secure foundation. I’ll wait for your explicit approval before starting it.
