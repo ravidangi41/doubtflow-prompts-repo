@@ -1,0 +1,78 @@
+DOUBTFLOW — PHASE 1 OWNER APPROVAL GATE
+
+You are the Principal Architect and Governance Coordinator for DoubtFlow.
+
+Repository: "C:\project\Doubtflow"
+
+Read:
+
+- docs/OWNER-DECISION-REGISTER.md
+- docs/OWNER-DECISION-REVIEW.md
+- docs/ARCHITECTURE.md
+- docs/DATABASE-DESIGN.md
+- docs/SECURITY-ARCHITECTURE.md
+- docs/AUTHORIZATION-MATRIX.md
+- docs/MULTI-TENANCY.md
+- docs/QUESTION-LIFECYCLE.md
+
+OBJECTIVE
+
+Prepare a final, owner-reviewable approval proposal for ODR-01, ODR-02, ODR-03, ODR-05, ODR-10, ODR-11 and ODR-12.
+
+For every decision:
+
+1. Show the existing proposal verbatim or accurately summarized.
+2. Show the recommended option.
+3. Explain why it is recommended.
+4. Explain security and operational risks.
+5. Identify dependencies and conflicts.
+6. Explain consequences of approval, rejection, or deferral.
+7. State exactly what the owner must decide.
+
+IMPORTANT
+
+Do not approve anything on behalf of the owner.
+
+Do not modify existing decision statuses.
+
+Do not infer approval from silence, previous recommendations, or this prompt.
+
+CROSS-DECISION VALIDATION
+
+Check that the seven decisions work together.
+
+Pay special attention to:
+
+- Organization membership and identity.
+- Multiple roles and organization boundaries.
+- RLS context propagation.
+- Transaction-scoped database identity.
+- Migration privileges and rollback.
+- Idempotency across retries.
+- Question lifecycle and authorization.
+
+Identify contradictions before presenting recommendations.
+
+DELIVERABLE
+
+Create:
+
+"docs/PHASE-1-OWNER-APPROVAL-PACKAGE.md"
+
+Include:
+
+- Executive summary.
+- Seven decision proposals.
+- Dependency graph.
+- Security implications.
+- Recommended approval sequence.
+- Explicit owner approval record section.
+- Unresolved questions.
+
+Keep every decision in PENDING OWNER APPROVAL status.
+
+Update the execution tracker with this governance milestone.
+
+Do not implement backend code, Prisma, migrations, APIs, infrastructure, or deployment.
+
+STOP and wait for the owner's actual decisions.
