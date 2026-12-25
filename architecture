@@ -1,0 +1,238 @@
+DOUBTFLOW – PHASE 0
+
+Enterprise SaaS Architecture & Engineering Foundation
+
+Act as a Principal Software Architect, Senior Full-Stack Engineer, Database Architect, DevOps Engineer and Application Security Engineer.
+
+We are building DOUBTFLOW, an independent, commercial-grade SaaS platform for live classroom question management, student-instructor communication and document review.
+
+This is a new, completely independent product.
+
+IMPORTANT:
+
+- Do not access or modify RU ZARA AI.
+- Do not connect to any existing CloudDevOpsHub application.
+- Keep this project fully independent.
+- Future integration with external websites must be possible without architectural changes.
+
+1. PRODUCT VISION
+
+DoubtFlow will help educational institutes, coaching centers, universities and corporate training organizations manage student questions in real time.
+
+Core user roles:
+
+- Student
+- Instructor
+- Organization Admin
+- Platform Super Admin
+
+2. CORE FEATURES
+
+A. Student Portal
+
+- Secure login and registration.
+- Student profile.
+- Batch and course selection.
+- Class-related question submission.
+- Private question submission.
+- Module and topic selection.
+- Screenshot attachments.
+- Question tracking.
+- Answer notifications.
+- Resume upload and review tracking.
+
+B. Instructor Dashboard
+
+- Real-time question notifications.
+- New question popup.
+- Centralized question inbox.
+- Class questions and private questions separated.
+- Resume review inbox.
+- Open and review questions.
+- Mark as Seen.
+- Mark as Under Review.
+- Answer questions.
+- Request more information.
+- Resolve questions.
+- Search and filtering.
+- Batch and module analytics.
+
+C. Organization Management
+
+- Multiple organizations.
+- Organization-specific users.
+- Organization-specific batches.
+- Courses and syllabus.
+- Custom branding.
+- Logo and theme settings.
+- Custom domain support.
+
+D. Commercial SaaS Features
+
+- Multi-tenant architecture.
+- Subscription-ready architecture.
+- Usage limits.
+- Feature entitlements.
+- Organization-level audit logs.
+- API integration readiness.
+- White-label support.
+
+3. TECHNOLOGY STACK
+
+Frontend:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+Backend:
+
+- Node.js 24 LTS
+- Express.js
+- REST APIs
+
+Database:
+
+- PostgreSQL
+- Prisma ORM
+
+Authentication:
+
+- Firebase Authentication (future integration; document implementation strategy).
+
+Realtime:
+
+- WebSockets or Server-Sent Events.
+
+Messaging:
+
+- Google Cloud Pub/Sub (future production integration).
+
+Cloud:
+
+- Google Cloud Platform.
+- Cloud Run.
+- Cloud SQL.
+- Cloud Storage.
+- Cloud Monitoring.
+
+DevOps:
+
+- Docker.
+- Docker Compose.
+- GitHub.
+- Google Cloud Build.
+- Terraform.
+
+Testing:
+
+- Vitest.
+- Supertest.
+- Playwright.
+- k6.
+
+4. SCALABILITY REQUIREMENTS
+
+Initial target:
+
+- Minimum 200 concurrent students.
+- 100–150 students may submit questions during the same live class.
+- No question should be lost.
+- Duplicate submissions must be prevented.
+- Real-time instructor dashboard.
+- Automatic recovery after temporary network disconnections.
+
+Design for future horizontal scaling.
+
+Do not claim performance is verified until load tests are actually executed.
+
+5. SECURITY REQUIREMENTS
+
+- Role-based access control.
+- Strict tenant isolation.
+- PostgreSQL Row-Level Security.
+- Secure file storage.
+- Signed download URLs.
+- API rate limiting.
+- Input validation.
+- Secure authentication.
+- Audit logs.
+- No hardcoded secrets.
+- Environment-based configuration.
+- Database backup strategy.
+
+Private student questions must never be visible to other students.
+
+6. DESIGN SYSTEM
+
+Product Name: DoubtFlow.
+
+Tagline: Every Question Deserves an Answer.
+
+Visual identity:
+
+- Midnight Navy.
+- Electric Blue.
+- Soft Violet.
+- Clean White.
+- Professional typography.
+- Responsive mobile-first interface.
+- Light and Dark themes.
+
+Prepare configurable branding so organizations can change their logo, name, colors and domain without changing application code.
+
+7. PHASE 0 TASKS
+
+Inspect the current workspace first.
+
+Create a professional monorepo architecture proposal.
+
+Prepare these documentation files:
+
+1. README.md
+2. AGENTS.md
+3. docs/PRODUCT-REQUIREMENTS.md
+4. docs/SYSTEM-ARCHITECTURE.md
+5. docs/DATABASE-DESIGN.md
+6. docs/API-SPECIFICATION.md
+7. docs/MULTI-TENANCY.md
+8. docs/SECURITY-ARCHITECTURE.md
+9. docs/REALTIME-ARCHITECTURE.md
+10. docs/GCP-DEPLOYMENT.md
+11. docs/TESTING-STRATEGY.md
+12. docs/DEVELOPMENT-ROADMAP.md
+13. docs/ARCHITECTURE-DECISIONS.md
+
+Also prepare:
+
+- Proposed folder structure.
+- Database entity relationship design.
+- API endpoint inventory.
+- Question lifecycle diagram.
+- Deployment architecture diagram.
+- Risk and dependency register.
+
+8. STRICT EXECUTION RULES
+
+- This is Phase 0 only.
+- Do not start full application coding.
+- Do not install unnecessary packages.
+- Do not deploy to Google Cloud.
+- Do not create paid cloud resources.
+- Do not modify other projects.
+- Do not invent completed features.
+- Do not expose credentials.
+- Identify unresolved technical decisions.
+- Explain architecture trade-offs.
+
+After completing Phase 0:
+
+1. List every file created.
+2. Summarize the architecture.
+3. Explain how 200 concurrent students will be supported.
+4. Identify security risks.
+5. Present the next development milestone.
+6. Wait for explicit approval before starting Phase 1.
+
+We are building a real commercial SaaS product, not a temporary prototype.
