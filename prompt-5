@@ -1,0 +1,142 @@
+DOUBTFLOW — MASTER DESIGN & ENGINEERING AUTHORIZATION
+
+I explicitly authorize you to create, maintain and follow the following three project-level documents.
+
+1. "docs/ARCHITECTURE.md"
+2. "SKILL.md"
+3. "docs/UI-UX-DESIGN.md"
+
+A. ARCHITECTURE.md
+
+Create a complete technical architecture blueprint.
+
+Include:
+
+- C4 architecture diagrams.
+- System component architecture.
+- Frontend and backend boundaries.
+- Database architecture and ER diagrams.
+- API architecture.
+- Authentication and authorization.
+- Multi-tenant security.
+- Realtime event architecture.
+- File storage architecture.
+- GCP infrastructure.
+- CI/CD architecture.
+- Scalability, observability and disaster recovery.
+
+Reconcile this document with all existing approved architecture documentation.
+
+Do not create contradictory architectural decisions.
+
+B. SKILL.md
+
+Create a comprehensive project-specific engineering skill file.
+
+It must instruct autonomous coding agents how to:
+
+- Understand the repository.
+- Follow project architecture.
+- Write maintainable code.
+- Implement backend and frontend features.
+- Follow database migration rules.
+- Enforce security and tenant isolation.
+- Write and execute tests.
+- Debug failures.
+- Maintain documentation.
+- Follow Git and CI/CD workflows.
+- Update execution trackers.
+- Resume work safely after interrupted sessions.
+
+The skill file must be actionable, not generic.
+
+If the repository already has agent instruction files, integrate with them rather than creating conflicting instructions.
+
+C. UI-UX-DESIGN.md
+
+Create a complete product-wide UI/UX specification.
+
+Define:
+
+- Product visual identity.
+- Design principles.
+- Color palette.
+- Typography.
+- Spacing system.
+- Design tokens.
+- Component library.
+- Buttons, forms, cards and tables.
+- Sidebar and navigation.
+- Responsive breakpoints.
+- Light and dark themes.
+- Accessibility.
+- Mobile and desktop behavior.
+
+Design every major product experience:
+
+1. Public landing page.
+2. Authentication and onboarding.
+3. Organization administration.
+4. Student dashboard.
+5. Instructor dashboard.
+6. Question management.
+7. Question detail and messaging.
+8. Class answer publication.
+9. Resume upload and review.
+10. Notification center.
+11. Course and batch management.
+12. Subscription and billing.
+13. Branding and custom domains.
+14. Platform administration.
+15. Support and audit interfaces.
+
+Define page layouts, navigation, user journeys, component states, empty states, loading states, validation and error states.
+
+Inspect existing frontend code before choosing the implementation approach.
+
+D. DESIGN AND IMPLEMENTATION AUTHORIZATION
+
+I authorize you to:
+
+- Create all three documents.
+- Create supporting diagrams and design-system files.
+- Create reusable UI components.
+- Implement the approved UI/UX design in the existing frontend.
+- Refactor inconsistent existing interfaces when necessary.
+- Maintain design consistency across all roles.
+- Update the documents as the implementation evolves.
+
+Do not unnecessarily replace working frontend functionality.
+
+Do not introduce a new frontend framework without architectural justification.
+
+Do not invent product features or alter approved business rules.
+
+E. EXECUTION ORDER
+
+Follow this sequence:
+
+1. Repository discovery.
+2. Existing architecture reconciliation.
+3. Create ARCHITECTURE.md.
+4. Create SKILL.md.
+5. Create UI-UX-DESIGN.md.
+6. Validate all three documents against existing requirements.
+7. Resolve contradictions and document assumptions.
+8. Create an implementation roadmap.
+9. Establish reusable design tokens and UI components.
+10. Implement features according to dependency order.
+11. Run automated tests and visual validation.
+12. Update documentation and execution tracker.
+
+Continue all safe and authorized work autonomously.
+
+Do not stop after creating documentation.
+
+Maintain consistency between actual code, architecture, UI/UX specifications and engineering skills.
+
+Do not perform paid infrastructure provisioning, irreversible production operations or production deployment without explicit authorization.
+
+These three documents are mandatory project governance artifacts. All future implementation must follow them.
+
+BEGIN.
