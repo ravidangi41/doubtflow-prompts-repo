@@ -1,0 +1,92 @@
+DOUBTFLOW – PHASE 0.5
+
+Architecture Gap Resolution
+
+Act as a Principal SaaS Architect and Application Security Engineer.
+
+Review the previous Phase 0 Architecture Audit Report.
+
+Your task is to resolve the identified architectural gaps by updating the existing documentation only.
+
+DO NOT write application code.
+DO NOT install packages.
+DO NOT deploy cloud resources.
+DO NOT start Phase 1.
+
+OWNER-PROPOSED PRODUCT DEFAULTS
+
+1. Class questions:
+   
+   - Visible to the submitting student and authorized instructors.
+   - Not visible to other students by default.
+   - Instructor-approved answers may be published to the class.
+
+2. Private questions:
+   
+   - Visible only to the student and authorized instructors.
+   - Internal instructor notes must never be visible to students.
+
+3. Resume reviews:
+   
+   - Original files stored privately.
+   - Authorized instructors can download original files.
+   - Students can access their own feedback.
+
+4. Instructor authorization:
+   
+   - Instructors can access only assigned batches and authorized students.
+   - Organization admins manage their own organization.
+   - Platform super admins have separately audited administrative permissions.
+
+5. Question lifecycle:
+   Submitted → Seen → Under Review → Answered → Resolved.
+   Define valid transitions, reopen rules and authorized actors.
+
+REQUIRED TECHNICAL RESOLUTIONS
+
+1. Define complete PostgreSQL RLS policies and tenant context handling.
+2. Specify Prisma transaction-scoped tenant context using SET LOCAL.
+3. Define database roles and privileges.
+4. Specify idempotency keys, request fingerprints and retry semantics.
+5. Define atomic question, event and outbox persistence.
+6. Define durable notifications and reconnect/replay behavior.
+7. Specify SSE authentication without bearer tokens in URLs.
+8. Define Cloud Run and Cloud SQL connection budgets.
+9. Define secure file upload, quarantine, scanning and download.
+10. Define backup, recovery and retention strategy.
+11. Define custom domain verification and tenant routing.
+12. Add a complete question lifecycle diagram.
+13. Add an action-by-action authorization matrix.
+
+LOAD TEST REQUIREMENTS
+
+Define measurable acceptance criteria for:
+
+- 200 concurrent authenticated students.
+- 100–150 simultaneous question submissions.
+- Repeated submission retries.
+- Realtime instructor notifications.
+- Network disconnections and recovery.
+- Database connection saturation.
+
+Do not claim performance is verified.
+
+DELIVERABLES
+
+Update existing documentation and create:
+
+docs/ARCHITECTURE-REVIEW-RESOLUTION.md
+docs/AUTHORIZATION-MATRIX.md
+docs/QUESTION-LIFECYCLE.md
+docs/LOAD-TEST-ACCEPTANCE.md
+
+Maintain an audit trail of all decisions and unresolved questions.
+
+At completion:
+
+- List changed files.
+- Explain resolved findings.
+- List remaining owner decisions.
+- Provide a new Phase 1 readiness assessment.
+
+Do not begin implementation without explicit approval.
