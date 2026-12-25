@@ -1,0 +1,93 @@
+DOUBTFLOW — CONTINUE AUTONOMOUS PRODUCT DEVELOPMENT
+
+The authorized frontend preview foundation is complete.
+
+Continue from the current repository state. Do not restart or recreate existing work.
+
+Phase A — Design System Completion
+
+1. Audit ARCHITECTURE.md, SKILL.md and UI-UX-DESIGN.md.
+2. Ensure the actual frontend follows the approved design system.
+3. Review all four dashboards.
+4. Verify consistent navigation, typography, spacing, colors and responsive behavior.
+5. Review accessibility and keyboard navigation.
+6. Create a complete route and component inventory.
+
+Phase B — Complete UI/UX
+
+Implement and validate the remaining product screens:
+
+- Landing page.
+- Login and registration UI.
+- Organization onboarding.
+- Course and batch management.
+- Student question submission.
+- Question detail and conversation.
+- Instructor question management.
+- Sanitized class answer publication.
+- Resume upload and review.
+- Notification center.
+- Subscription and billing screens.
+- Organization settings.
+- Branding and custom domains.
+- Platform administration.
+- Audit and support interfaces.
+
+Use synthetic data only until real backend contracts and authorization are approved.
+
+Phase C — Backend Readiness
+
+Inspect the existing architecture and create a dependency-aware backend implementation plan covering:
+
+- Authentication.
+- User and membership management.
+- PostgreSQL schema.
+- Tenant isolation and RLS.
+- API implementation.
+- Question lifecycle.
+- Notifications.
+- Secure file handling.
+- Audit logging.
+
+Do not claim these features are implemented until verified.
+
+Phase D — Quality Assurance
+
+Run:
+
+- TypeScript checks.
+- Frontend tests.
+- Production builds.
+- Responsive browser checks.
+- Accessibility checks.
+- Route validation.
+- Security-oriented UI tests.
+
+Verify all role-specific screens and navigation.
+
+Phase E — Documentation
+
+Update:
+
+- ARCHITECTURE.md
+- SKILL.md
+- UI-UX-DESIGN.md
+- DEVELOPMENT-ROADMAP.md
+- DOUBTFLOW-EXECUTION-TRACKER.md
+
+Record exact completed tasks, test evidence and remaining blockers.
+
+SAFETY
+
+Preserve existing work.
+
+Do not deploy to production.
+Do not provision paid cloud resources.
+Do not implement insecure placeholder authentication.
+Do not bypass unresolved mandatory security decisions.
+
+Continue all safe and authorized tasks autonomously.
+
+Do not stop after writing another plan. Complete the available engineering work and report evidence.
+
+BEGIN.
