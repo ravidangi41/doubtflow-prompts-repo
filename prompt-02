@@ -1,0 +1,39 @@
+Perform a Principal Architect review of all 13 DoubtFlow Phase 0 documentation files.
+
+Do not modify files.
+Do not write application code.
+Do not install dependencies.
+
+Review these critical areas:
+
+1. Multi-tenant data isolation.
+2. PostgreSQL Row-Level Security with Prisma connection pooling.
+3. Question submission reliability during 200 simultaneous submissions.
+4. Real-time notification delivery and reconnection.
+5. SSE versus WebSocket architectural decision.
+6. Private question confidentiality.
+7. Secure resume uploads and downloads.
+8. Instructor permissions and student authorization.
+9. Database transaction and idempotency strategy.
+10. GCP Cloud Run and Cloud SQL scalability.
+11. Backup and disaster recovery.
+12. Future white-label and custom domain support.
+
+For every issue:
+
+- Identify the document and section.
+- Explain the risk.
+- Give a recommended solution.
+- Classify severity: Critical, High, Medium or Low.
+
+Also verify that the proposed architecture supports 200 concurrent students without claiming untested performance.
+
+Return a final architecture review report with:
+
+- Overall assessment.
+- Critical issues.
+- Recommended changes.
+- Decisions requiring owner approval.
+- Phase 1 readiness: GO or NO-GO.
+
+Do not begin Phase 1. Wait for owner approval.
