@@ -1,0 +1,128 @@
+DOUBTFLOW — FINAL OWNER AUTHORIZATION RECONCILIATION & AUTONOMOUS PHASE 1 EXECUTION
+
+Repository: C:\project\Doubtflow
+
+The owner has selected OPTION A — FOUNDATION FIRST and explicitly requested autonomous execution of the remaining Phase 1 development work.
+
+1. Resolve authorization inconsistency first
+
+Inspect:
+
+- docs/OWNER-DECISION-REGISTER.md
+- docs/OWNER-DECISION-REVIEW.md
+- docs/PHASE-1-OWNER-APPROVAL-PACKAGE.md
+- docs/PHASE-1-DEPENDENCY-GATES.md
+- DOUBTFLOW-EXECUTION-TRACKER.md
+
+Previous documentation says all six decisions are pending and implementation is blocked.
+
+The owner has subsequently authorized the specific Foundation First implementation defaults described in the master execution authorization.
+
+Reconcile the documents without inventing approval history:
+
+- Record the owner's explicit Foundation First technical authorization with its actual authorization date.
+- Record ODR-01, ODR-02, ODR-03, ODR-10, ODR-11 and foundation-only ODR-12 as approved for the precise Phase 1 development scope defined in that authorization.
+- Preserve all alternatives and residual risks.
+- Do not mark unrelated ODRs approved.
+- Do not claim production approval.
+- Record ODR-05 as deferred.
+- Keep question submission retries and their 24-hour/7-day proposals outside Phase 1.
+- Record implementation authorization separately from production authorization.
+
+If the exact approval date cannot be established, record the date of this execution authorization and identify it as the authorization-record date. Do not backdate.
+
+2. Execute authorized Phase 1 development
+
+Use the previously supplied MASTER AUTONOMOUS PHASE 1 EXECUTION AUTHORIZATION as the governing implementation specification.
+
+Do not stop after documentation reconciliation.
+
+Start with repository inspection and baseline validation, then proceed through:
+
+1. Backend foundation.
+2. Identity provider adapter and Firebase integration boundary.
+3. Internal user identity.
+4. Organization provisioning and invitations.
+5. Membership and role authorization.
+6. PostgreSQL and Prisma foundation.
+7. Tenant context and forced RLS.
+8. Runtime/migration role separation.
+9. Foundation invitation and membership idempotency.
+10. Automated unit, integration, and adversarial security tests.
+11. Documentation and execution tracker.
+
+3. Important implementation rules
+
+- Reuse existing frontend and project architecture.
+- Do not rewrite completed screens.
+- Use real PostgreSQL for RLS and concurrency verification.
+- Use development mocks only where external Firebase credentials are unavailable.
+- Never represent mocks as live Firebase integration.
+- Do not weaken RLS to make tests pass.
+- Never trust client-provided tenant identity.
+- Never allow runtime DDL.
+- Never store plaintext invitation tokens.
+- Do not expose secrets in logs.
+- Record exact commands and test evidence.
+- Continue independent work if one integration is blocked.
+
+4. Scope boundaries
+
+Authorized:
+
+- Local source changes.
+- Local backend.
+- Disposable PostgreSQL.
+- Prisma generation and development migrations.
+- Automated tests.
+- Local Docker if safe and available.
+- Documentation.
+
+Not authorized:
+
+- Production deployment.
+- Production database access or migration.
+- Paid GCP or Firebase upgrades.
+- Production secrets or secret rotation.
+- Real student data.
+- Public exposure of development services.
+- Irreversible production operations.
+
+5. Completion criteria
+
+Do not claim Phase 1 complete until:
+
+- Backend runs locally.
+- Identity adapter is tested.
+- Organization and invitation workflows work.
+- Membership authorization works.
+- Prisma migrations run successfully.
+- Real PostgreSQL RLS tests pass.
+- Cross-tenant isolation tests pass.
+- Runtime cannot execute DDL.
+- Migration role permissions are verified.
+- Concurrent invitation redemption tests pass.
+- Frontend regression tests pass.
+- Documentation matches actual code.
+
+6. Final reporting
+
+Report:
+
+- Authorization reconciliation.
+- ODR statuses and scope.
+- Files changed.
+- Backend architecture.
+- Implemented modules.
+- Database schema and migrations.
+- Real PostgreSQL test evidence.
+- Security test results.
+- Firebase live integration versus mock status.
+- Test counts and failures.
+- Runtime versions.
+- Known limitations.
+- Production readiness status.
+
+Do not stop at planning. Begin all authorized local implementation work and continue until Phase 1 is complete or a genuine technical blocker prevents further safe progress.
+
+Production deployment and paid infrastructure remain prohibited.
