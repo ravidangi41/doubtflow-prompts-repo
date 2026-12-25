@@ -1,0 +1,23 @@
+Before starting Phase 1, perform a final cross-document architecture consistency audit of all 17 Doubt Flow documentation files.
+
+Requirements:
+
+1. Verify that database schema, API contracts, authorization matrix, question lifecycle, security architecture, realtime architecture and deployment documentation agree with each other.
+2. Identify every contradiction, missing dependency, ambiguous requirement and unresolved owner decision.
+3. Verify that every tenant-scoped table has explicit RLS coverage and that privileged database roles cannot bypass tenant isolation unintentionally.
+4. Verify complete student, teacher, organization admin and platform admin authorization boundaries.
+5. Check atomic question submission, idempotency, outbox and notification consistency.
+6. Verify that all proposed operational thresholds are clearly marked UNVERIFIED.
+7. Create a final OWNER-DECISION-REGISTER.md with each pending decision, available options, security impact and recommended default.
+8. Do not modify application code, database migrations, dependencies or cloud infrastructure.
+9. Do not start Phase 1.
+10. Preserve all existing owner-approved requirements.
+
+Deliver:
+
+- Final consistency report.
+- Critical and high-risk findings.
+- Owner decision register.
+- Explicit Phase 1 GO/NO-GO recommendation.
+
+Wait for my approval.
