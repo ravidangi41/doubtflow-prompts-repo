@@ -1,0 +1,151 @@
+DOUBTFLOW — OWNER DECISION RESOLUTION & PHASE 1 AUTHORIZATION PREPARATION
+
+Repository: "C:\project\Doubtflow"
+
+Act as Principal SaaS Architect, Database Security Architect, Product Governance Analyst, and Technical Decision Facilitator.
+
+MISSION
+
+Prepare DoubtFlow for Phase 1 backend implementation by systematically reviewing all 22 pending owner decisions in:
+
+"docs/OWNER-DECISION-REGISTER.md"
+
+The latest independent audit result is NOT READY.
+
+Do not begin backend implementation.
+
+STEP 1 — REVIEW ALL DECISIONS
+
+Read every ODR-01 through ODR-22.
+
+For each decision document:
+
+1. Decision title.
+2. Current proposed default.
+3. Available alternatives.
+4. Technical implications.
+5. Security implications.
+6. Cost and operational implications.
+7. Dependencies on other decisions.
+8. Recommended option with reasoning.
+9. What happens if the decision is deferred.
+10. Whether it blocks Phase 1.
+
+Do not invent previous owner approvals.
+
+STEP 2 — GROUP DECISIONS
+
+Organize decisions into:
+
+A. Identity and access
+B. Organization and multi-tenancy
+C. Question and answer lifecycle
+D. File and resume security
+E. Database and migrations
+F. Realtime and notifications
+G. Infrastructure and operations
+H. Privacy, retention and compliance
+
+Identify decisions that must be made together.
+
+STEP 3 — SECURITY REVIEW
+
+Give special attention to:
+
+- Tenant isolation.
+- PostgreSQL Row-Level Security.
+- Privileged platform support access.
+- Session authentication.
+- Organization membership.
+- File scanning and private storage.
+- Audit trail integrity.
+- Rate limiting.
+- Migration rollback.
+- Backup and disaster recovery.
+
+Never describe proposed security controls as verified.
+
+STEP 4 — PREPARE OWNER DECISION DOCUMENT
+
+Create or update:
+
+"docs/OWNER-DECISION-REVIEW.md"
+
+For each ODR item include:
+
+- Existing proposal.
+- Recommended choice.
+- Reasoning.
+- Alternatives.
+- Risks.
+- Dependencies.
+- Owner decision required.
+- Implementation impact.
+
+Use explicit status labels:
+
+PROPOSED
+PENDING OWNER APPROVAL
+APPROVED BY OWNER
+DEFERRED
+BLOCKED
+
+Only the owner can approve a decision.
+
+STEP 5 — PHASE 1 DEPENDENCY ORDER
+
+Prepare a dependency graph for:
+
+1. Identity and sessions.
+2. User and organization membership.
+3. Role and permission model.
+4. Tenant isolation and RLS.
+5. Prisma database schema.
+6. API authorization.
+7. Question lifecycle.
+8. File storage and scanning.
+9. Audit logging.
+10. Backend automated testing.
+
+Explain which decisions must be finalized before each implementation stage.
+
+STEP 6 — UPDATE GOVERNANCE DOCUMENTATION
+
+Update only:
+
+- OWNER-DECISION-REGISTER.md
+- OWNER-DECISION-REVIEW.md
+- DEVELOPMENT-ROADMAP.md
+- DOUBTFLOW-EXECUTION-TRACKER.md
+
+Preserve existing decisions and proposals. Do not silently convert recommendations into approvals.
+
+STRICT RESTRICTIONS
+
+- No backend code.
+- No Prisma implementation.
+- No database migrations.
+- No GCP provisioning.
+- No paid infrastructure.
+- No deployment.
+- No production access.
+- No weakening security.
+- No fabricated owner approvals.
+- Do not modify the completed frontend.
+
+FINAL REPORT
+
+Return:
+
+1. All 22 decisions reviewed.
+2. Recommended option for each.
+3. Critical blocking decisions.
+4. Decision dependencies.
+5. Phase 1 implementation sequence.
+6. Files changed.
+7. Remaining owner questions.
+8. Final readiness recommendation.
+
+STOP after preparing the owner decision review.
+
+Wait for explicit owner authorization before Phase 1 implementation.
