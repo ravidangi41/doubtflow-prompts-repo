@@ -1,0 +1,494 @@
+I’ll audit the current 17 documents as a single cross-document set, then create the owner decision register and correct any documentation-only inconsistencies I find. I will not start implementation or Phase 1.
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\README.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\AGENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PRODUCT-REQUIREMENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SYSTEM-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\MULTI-TENANCY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SECURITY-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\GCP-DEPLOYMENT.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\TESTING-STRATEGY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-DECISIONS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-REVIEW-RESOLUTION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\AUTHORIZATION-MATRIX.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\QUESTION-LIFECYCLE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\LOAD-TEST-ACCEPTANCE.md"
+}
+
+Ran terminal command: Get-ChildItem -LiteralPath 'C:\project\Doubtflow' -File -Recurse | Select-Object FullName,Length
+
+The cross-document pass found a few consistency gaps beyond the prior review: Pub/Sub is drawn as a direct SSE fanout despite the polling design; the API replay cursor omits the documented overlap; idempotency claim ordering needs a committed-state invariant; and upload intents/notification targets need explicit schema and API alignment. I’m reconciling those in docs before creating the final owner register.
+
+Edit , 
+
+Edit 
+
+Edit 
+
+Edit 
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md\n@@\n-| `QuestionEvent` | organization_id, question_id, actor_membership_id, event type, old/new status, timestamp; append-only history |\n-| `QuestionIdempotency` | organization_id, actor_membership_id, key_hash, request_fingerprint, state (`IN_PROGRESS`, `COMPLETED`), nullable question_id until completion, response metadata, created_at, expires_at |\n-| `Notification` | organization_id, recipient_membership_id, immutable notification_id, source_event_id, nullable question_id/resume_id with exactly one set, event type, created_at, read_at; no content |\n+| `QuestionEvent` | organization_id, unique event_id, question_id, actor_membership_id, event type, old/new status, timestamp; append-only history |\n+| `QuestionIdempotency` | organization_id, actor_membership_id, key_hash, request_fingerprint, state (`IN_PROGRESS`, `COMPLETED`), nullable question_id until completion, response metadata, created_at, expires_at |\n+| `Notification` | organization_id, recipient_membership_id, immutable notification_id, source outbox event ID, nullable question_id/resume_id with exactly one set, event type, created_at, read_at; no content |\n | `UploadIntent` | organization_id, owner_membership_id, purpose, batch_id or resume context, opaque object key, expected size/checksum/type, state, expiry, verified object generation; consumed once |\n@@\n-| `ClassAnswerPublication` | organization_id, question_id, batch_id, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions |\n+| `ClassAnswerPublication` | organization_id, question_id, batch_id, publication_version, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions |\n@@\n-| `OutboxEvent` | non-null organization_id, unique event_id, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n+| `OutboxEvent` | non-null organization_id, unique `(organization_id, event_id)`, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n@@\n-4. Inserts one `OutboxEvent` with a unique event ID for asynchronous integration/wakeup.\n-5. Updates the idempotency claim to `COMPLETED`, attaches the question ID and minimal response reference, then commits. The deferred invariant ensures no incomplete claim persists.\n+4. Inserts one `OutboxEvent` with a unique event ID for asynchronous integration/wakeup.\n+5. Inserts per-recipient `Notification` rows referencing that outbox event ID and exactly one question or resume resource. A unique `(organization_id, recipient_membership_id, source_event_id)` prevents duplicate notifications.\n+6. Updates the idempotency claim to `COMPLETED`, attaches the question ID and minimal response reference, then commits. The deferred invariant ensures no incomplete claim persists.\n@@\n-Insert recipient notifications as the final database writes immediately before commit and use wall-clock insertion timestamps, not transaction-start timestamps. Keep write transactions bounded (proposed maximum 10 seconds, with no external network work inside); enforce and test that bound. Index notifications by `(organization_id, recipient_membership_id, created_at, notification_id)` for recipient replay.\n+Insert recipient notifications as the final database writes immediately before commit and use wall-clock insertion timestamps, not transaction-start timestamps. Keep write transactions bounded (proposed **UNVERIFIED** maximum 10 seconds, with no external network work inside); enforce and test that bound. Index notifications by `(organization_id, recipient_membership_id, created_at, notification_id)` for recipient replay.\n@@\n-Proposed client retry window: 24 hours. Retain the idempotency result/tombstone for at least 7 days; reject a known expired key instead of treating it as a new submission. After the tombstone is purged, deduplication is outside the API guarantee, so clients must never replay a request older than 24 hours and must require a deliberate new user action/key. These timings are operational proposals and require owner approval. First success returns `201`; a matching retry returns `200` and the same question ID/creation reference.\n+Proposed **UNVERIFIED** client retry window: 24 hours. Retain the idempotency result/tombstone for at least 7 days; reject a known expired key instead of treating it as a new submission. After the tombstone is purged, deduplication is outside the API guarantee, so clients must never replay a request older than 24 hours and must require a deliberate new user action/key. These timings are operational proposals and require owner approval. First success returns `201`; a matching retry returns `200` and the same question ID/creation reference.\n*** End Patch"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\docs\DATABASE-DESIGN.md:
+| `ClassAnswerPublication` | organization_id, question_id, batch_id, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions |
+
+Search for `QuestionEvent|QuestionIdempotency|Notification|UploadIntent|ClassAnswerPublic...`
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md\n@@\n-| `ClassAnswerPublication` | organization_id, question_id, batch_id, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions |\n+| `ClassAnswerPublication` | organization_id, question_id, batch_id, publication_version, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions |\n@@\n-| `QuestionEvent` | organization_id, question_id, actor_membership_id, event type, old/new status, timestamp; append-only history |\n-| `QuestionIdempotency` | organization_id, actor_membership_id, key_hash, request_fingerprint, state (`IN_PROGRESS`, `COMPLETED`), nullable question_id until completion, response metadata, created_at, expires_at |\n-| `Notification` | organization_id, recipient_membership_id, immutable notification_id, source_event_id, nullable question_id/resume_id with exactly one set, event type, created_at, read_at; no content |\n+| `QuestionEvent` | organization_id, unique event_id, question_id, actor_membership_id, event type, old/new status, timestamp; append-only history |\n+| `QuestionIdempotency` | organization_id, actor_membership_id, key_hash, request_fingerprint, state (`IN_PROGRESS`, `COMPLETED`), nullable question_id until completion, response metadata, created_at, expires_at |\n+| `Notification` | organization_id, recipient_membership_id, immutable notification_id, source outbox event ID, nullable question_id/resume_id with exactly one set, event type, created_at, read_at; no content |\n@@\n-| `OutboxEvent` | non-null organization_id, unique event_id, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n+| `OutboxEvent` | non-null organization_id, unique `(organization_id, event_id)`, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n@@\n-4. Inserts an `OutboxEvent` for asynchronous integration/wakeup with a unique event ID and minimal identifiers.\n-5. Updates the idempotency claim to `COMPLETED`, attaches the question ID and minimal response reference, then commits. The deferred invariant ensures no incomplete claim persists.\n+4. Inserts an `OutboxEvent` for asynchronous integration/wakeup with a unique event ID and minimal identifiers.\n+5. Inserts per-recipient `Notification` rows referencing that outbox event ID and exactly one question or resume resource. A unique `(organization_id, recipient_membership_id, source_event_id)` prevents duplicate notifications.\n+6. Updates the idempotency claim to `COMPLETED`, attaches the question ID and minimal response reference, then commits. The deferred invariant ensures no incomplete claim persists.\n@@\n-Insert recipient notifications as the final database writes immediately before commit and use wall-clock insertion timestamps, not transaction-start timestamps. Keep write transactions bounded (proposed maximum 10 seconds, with no external network work inside); enforce and test that bound. Index notifications by `(organization_id, recipient_membership_id, created_at, notification_id)` for recipient replay.\n+Insert recipient notifications as the final database writes immediately before commit and use wall-clock insertion timestamps, not transaction-start timestamps. Keep write transactions bounded (proposed **UNVERIFIED** maximum 10 seconds, with no external network work inside); enforce and test that bound. Index notifications by `(organization_id, recipient_membership_id, created_at, notification_id)` for recipient replay.\n@@\n-Proposed client retry window: 24 hours. Retain the idempotency result/tombstone for at least 7 days; reject a known expired key instead of treating it as a new submission. After the tombstone is purged, deduplication is outside the API guarantee, so clients must never replay a request older than 24 hours and must require a deliberate new user action/key. These timings are operational proposals and require owner approval. First success returns `201`; a matching retry returns `200` and the same question ID/creation reference.\n+Proposed **UNVERIFIED** client retry window: 24 hours. Retain the idempotency result/tombstone for at least 7 days; reject a known expired key instead of treating it as a new submission. After the tombstone is purged, deduplication is outside the API guarantee, so clients must never replay a request older than 24 hours and must require a deliberate new user action/key. These timings are operational proposals and require owner approval. First success returns `201`; a matching retry returns `200` and the same question ID/creation reference.\n*** End Patch"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\docs\DATABASE-DESIGN.md:
+4. Inserts an `OutboxEvent` for asynchronous integration/wakeup with a unique event ID and minimal identifiers.
+5. Updates the idempotency claim to `COMPLETED`, attaches the question ID and minimal response reference, then commits. The deferred invariant ensures no incomplete claim persists.
+
+Read , lines 52 to 178
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    52,
+    178
+  ]
+}
+
+Edit 
+
+Edit 
+
+Edit 
+
+Edit 
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md\n@@\n-| `ClassAnswerPublication` | organization_id, question_id, batch_id, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions |\n+| `ClassAnswerPublication` | organization_id, question_id, batch_id, publication_version, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions; unique publication version per question |\n@@\n-| `QuestionEvent` | organization_id, question_id, actor_membership_id, event type, old/new status, timestamp; append-only history |\n+| `QuestionEvent` | organization_id, unique event_id, question_id, actor_membership_id, event type, old/new status, timestamp; append-only history |\n@@\n-| `QuestionIdempotency` | organization_id, actor_membership_id, key_hash, request_fingerprint, state (`IN_PROGRESS`, `COMPLETED`), nullable question_id until completion, response metadata, created_at, expires_at |\n-| `Notification` | organization_id, recipient_membership_id, immutable notification_id, source_event_id, nullable question_id/resume_id with exactly one set, event type, created_at, read_at; no content |\n+| `QuestionIdempotency` | organization_id, actor_membership_id, key_hash, request_fingerprint, state (`IN_PROGRESS`, `COMPLETED`), nullable question_id until completion, response metadata, created_at, expires_at |\n+| `Notification` | organization_id, recipient_membership_id, immutable notification_id, source outbox event ID, nullable question_id/resume_id with exactly one set, event type, created_at, read_at; no content |\n@@\n-| `OutboxEvent` | non-null organization_id, unique event_id, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n+| `OutboxEvent` | non-null organization_id, unique `(organization_id, event_id)`, aggregate ID, event type, payload version, created/published/attempt fields; payload contains minimal identifiers, not private content |\n@@\n - `(organization_id, recipient_membership_id, created_at, notification_id)` for notification replay; unique `(organization_id, recipient_membership_id, source_event_id)` prevents duplicate notifications.\n-- Index upload intents by `(organization_id, owner_membership_id, expires_at, state)` and outbox pending work by `(published_at, created_at)`; `OutboxEvent.event_id` is unique for consumer deduplication.\n+- Index upload intents by `(organization_id, owner_membership_id, expires_at, state)` and outbox pending work by `(published_at, created_at)`; `(organization_id, event_id)` is unique for consumer deduplication.\n@@\n-This includes `Organization`, `Membership`, `Course`, `Batch`, `Enrollment`, `BatchInstructor`, `Module`, `Topic`, `Question`, `QuestionMessage`, `ClassAnswerPublication`, `QuestionAttachment`, `QuestionEvent`, `QuestionIdempotency`, `Notification`, `UploadIntent`, `Resume`, `ResumeReview`, `AuditLog`, `OutboxEvent`, `Branding`, `CustomDomain`, `Subscription`, `Entitlement`, `UsageRecord`, and `PlatformSupportGrant`.\n+This includes `Organization`, `Membership`, `Course`, `Batch`, `Enrollment`, `BatchInstructor`, `Module`, `Topic`, `Question`, `QuestionMessage`, `ClassAnswerPublication`, `QuestionAttachment`, `QuestionEvent`, `QuestionIdempotency`, `Notification`, `UploadIntent`, `Resume`, `ResumeReview`, `AuditLog`, `OutboxEvent`, `Branding`, `CustomDomain`, `Subscription`, `Entitlement`, `UsageRecord`, and `PlatformSupportGrant`.\n*** End Patch"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\docs\DATABASE-DESIGN.md:
+| `ClassAnswerPublication` | organization_id, question_id, batch_id, sanitized_answer, published_by_membership_id, published_at, revoked_at; only for `CLASS` questions |
+
+Search for ``ClassAnswerPublication|QuestionEvent` \||QuestionIdempotency` \||Notification...``
+
+Read , lines 60 to 180
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    60,
+    180
+  ]
+}
+
+Edit , , 
+
+Edit 
+
+Edit 
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\docs/REALTIME-ARCHITECTURE.md\n@@\n-Notifications have stable opaque IDs and reference only the authorized question/resume and event type; they do not contain question text, private answers, internal notes, or file URLs. The SSE API checks the authenticated user, active organization membership, recipient notification ownership, and current resource authorization before emitting an event. Do not trust a client-supplied tenant ID or cursor as authorization.\n+Notifications have stable opaque IDs and reference only the authorized question/resume and event type; they do not contain question text, private answers, internal notes, or file URLs. The SSE API checks the authenticated user, active organization membership, recipient notification ownership, and current resource authorization before emitting an event. Do not trust a client-supplied tenant ID or cursor as authorization. Notification `source_event_id` references the corresponding committed `OutboxEvent`; the outbox and recipient notifications are inserted in the same submission transaction.\n@@\n-At connection start, replay durable notification rows after the opaque cursor for that recipient and tenant, with a 30-second overlap to tolerate clock skew and reconnect races; clients deduplicate by `notification_id`. If the cursor is older than retained history, return a documented reset response and require a fresh authorized snapshot, rather than silently skipping events. Do not use database sequence values as commit-order cursors; use an opaque `(created_at, notification_id)` cursor and overlap/deduplication. Reconnect uses bounded exponential backoff with jitter and a maximum delay, then resumes from the last processed ID. The exact cursor format and backoff values are implementation decisions.\n+At connection start, replay durable notification rows after the opaque cursor for that recipient and tenant, with a **UNVERIFIED proposal of 30-second overlap** to tolerate clock skew and reconnect races; clients deduplicate by `notification_id`. If the cursor is older than retained history, return a documented reset response and require a fresh authorized snapshot, rather than silently skipping events. Do not use database sequence values as commit-order cursors; use an opaque `(created_at, notification_id)` cursor and overlap/deduplication. Reconnect uses bounded exponential backoff with jitter and a maximum delay, which must be set and load-tested before release. **UNVERIFIED proposal:** poll durable notifications at one-second intervals. No delivery latency or reconnect performance has been verified.\n*** Update File: C:\\project\\Doubtflow\\docs/GCP-DEPLOYMENT.md\n@@\n-Initial Cloud Run connection envelope (a test input, not a production setting): 20 API instances × pool maximum 4 = 80 connections; 4 worker instances × pool maximum 2 = 8; reserve 12 for migrations, monitoring, and administration; total application/operations budget 100. Keep this at or below 70% of Cloud SQL `max_connections`, so the proposed minimum is 143. Configure a Cloud Run max-instance cap and Prisma pool limits together; Cloud SQL connector/proxy does not remove database connection limits. If the measured safe Cloud SQL limit is below the envelope, reduce instance/pool caps or introduce PgBouncer only after validating session/transaction semantics for Prisma and `SET LOCAL`.\n+**UNVERIFIED initial Cloud Run connection envelope (test input, not a production setting):** 20 API instances × pool maximum 4 = 80 connections; 4 worker instances × pool maximum 2 = 8; reserve 12 for migrations, monitoring, and administration; total application/operations budget 100. Keep this at or below 70% of Cloud SQL `max_connections`, so the proposed minimum is 143. Configure a Cloud Run max-instance cap and Prisma pool limits together; Cloud SQL connector/proxy does not remove database connection limits. If the measured safe Cloud SQL limit is below the envelope, reduce instance/pool caps or introduce PgBouncer only after validating session/transaction semantics for Prisma and `SET LOCAL`. No safe capacity has yet been demonstrated.\n@@\n-Define recovery objectives before production. Starting proposal: RPO ≤5 minutes and RTO ≤4 hours for database recovery, subject to Cloud SQL tier/region capabilities and cost approval. Use automated encrypted daily backups with at least 35-day retention and PITR for at least 7 days; protect backup administration separately from runtime identity. Enable object versioning/soft-delete for at least 35 days where policy allows, with lifecycle cleanup. These values are not verified; test actual restore and object/database consistency in an isolated environment. Maintain a written restore runbook, named incident owner, and periodic restore drills.\n+Define recovery objectives before production. **UNVERIFIED starting proposals:** RPO ≤5 minutes and RTO ≤4 hours for database recovery, subject to Cloud SQL tier/region capabilities and cost approval; encrypted daily backups with at least 35-day retention and PITR for at least 7 days; object versioning/soft-delete for at least 35 days where policy allows, with lifecycle cleanup. Protect backup administration separately from runtime identity. These are not verified; test actual restore and object/database consistency in an isolated environment. Maintain a written restore runbook, named incident owner, and periodic restore drills. Retention and deletion obligations can conflict: document legal/contract requirements before enabling version retention. Maintain an access-controlled deletion ledger outside the database restore point and replay it against restored database/object data before reopening traffic, so a restore cannot silently resurrect deleted content. The ledger’s storage, retention, and recovery owner are unresolved.\n*** End Patch"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\docs\REALTIME-ARCHITECTURE.md:
+Notifications have stable opaque IDs and reference only the authorized question/resume and event type; they do not contain question text, private answers, internal notes, or file URLs. The SSE API checks the authenticated user, active organization membership, recipient notification ownership, and current resource authorization before emitting an event. Do not trust a client-supplied tenant ID or cursor as authorization.
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"
+}
+
+Read , lines 1 to 200
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\GCP-DEPLOYMENT.md",
+  "view_range": [
+    1,
+    200
+  ]
+}
+
+Edit , 
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\LOAD-TEST-ACCEPTANCE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\QUESTION-LIFECYCLE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\AUTHORIZATION-MATRIX.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\README.md"
+}
+
+Search for `Invitation|Payment|Domain|Entitlement|UsageRecord|AuditLog|UploadIntent|Quest...`
+
+Ran terminal command: Get-ChildItem -LiteralPath 'C:\project\Doubtflow' -Recurse -File | Select-Object -ExpandProperty FullName
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-DECISIONS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-REVIEW-RESOLUTION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\MULTI-TENANCY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PRODUCT-REQUIREMENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SECURITY-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SYSTEM-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\TESTING-STRATEGY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\AGENTS.md"
+}
+
+Read , lines 1 to 88
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    1,
+    88
+  ]
+}
+
+Edit 
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md\n@@\n | GET/POST | `/organizations/{orgId}/enrollments` | — |\n*** End Patch"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\docs\API-SPECIFICATION.md:
+| GET/POST | `/organizations/{orgId}/enrollments` | — |
+
+Edit , 
+
+Edit , , , , 
+
+Edit , , , 
+
+Edit , 
+
+Search for `\b\d+\s*(seconds?|seconds|s|minutes?|hours?|days?|years?|instances?|connectio...`
+
+Edit , , , 
+
+Edit , 
+
+Edit 
+
+Edit , , , 
+
+Search for `User|global|OrganizationInvitation|PlatformRoleGrant|role`
+
+"Apply Patch" failed
+Completed with input: {"path":"C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"}
+Tool execution failed: Error: Failed to find expected lines in C:\project\Doubtflow\docs\ARCHITECTURE-DECISIONS.md:
+- **Owner-proposed defaults incorporated:** Class and private question prompts/threads are visible only to the submitting student and assigned instructors. A class question permits a separate sanitized, student-safe answer to the batch. A private question cannot be class-published. Internal notes are never student-visible. Resume originals are private to the owner and authorized instructors; students see their own feedback.
+
+Edit 
+
+Edit 
+
+Read , lines 45 to 90
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-DECISIONS.md",
+  "view_range": [
+    45,
+    90
+  ]
+}
+
+Edit , 
+
+Edit 
+
+Edit 
+
+Edit 
+
+Edit 
+
+Edit 
+
+Ran terminal command: @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+files = sorted(root.rglob('*.md'))
+errors = []
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fence_counts = {}
+    for line_no, line in enumerate(text.splitlines(), 1):
+        match = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if match:
+            marker = match.group(1)[0]
+            fence_counts[marker] = fence_counts.get(marker, 0) + 1
+    for marker, count in fence_counts.items():
+        if count % 2:
+            errors.append(f'{path.relative_to(root)}:{marker} has odd fence count {count}')
+    for line_no, match in enumerate(re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text), 1):
+        target = match.group(1).split('#', 1)[0].strip()
+        if not target or target.startswith(('http://', 'https://', 'mailto:', 'tel:')) or target.startswith('#'):
+            continue
+        resolved = (path.parent / target).resolve()
+        if not resolved.exists():
+            errors.append(f'{path.relative_to(root)}: broken link target {target}')
+print(f'Markdown files checked: {len(files)}')
+print(f'Broken links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+Edit 
+
+Edit , 
+
+Edit 
+
+Edit 
+
+Search for `idempotent if already seen|question-level assignment|after the cursor|30-seco...`
+
+Search for `resume-upload-intents|attachments/.*/download|PlatformRoleGrant|OrganizationI...`
+
+Search for `UNVERIFIED`
+
+Edit 
+
+Ran terminal command: @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+files = sorted(root.rglob('*.md'))
+errors = []
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = {}
+    for number, line in enumerate(text.splitlines(), 1):
+        match = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if match:
+            marker = match.group(1)[0]
+            fences[marker] = fences.get(marker, 0) + 1
+    for marker, count in fences.items():
+        if count % 2:
+            errors.append(f'{path.relative_to(root)}: unbalanced {marker} fence ({count})')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if not target or target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            continue
+        if not (path.parent / target).resolve().exists():
+            errors.append(f'{path.relative_to(root)}: missing link target {target}')
+print(f'Files checked: {len(files)} Markdown files')
+print(f'Validation errors: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+Read , lines 54 to 162
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    54,
+    162
+  ]
+}
+
+Read , lines 174 to 204
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    174,
+    204
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md"
+}
+
+Read , lines 20 to 125
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md",
+  "view_range": [
+    20,
+    125
+  ]
+}
+
+Edit , , 
+
+Edit 
+
+Ran terminal command: @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+files = sorted(root.rglob('*.md'))
+errors = []
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    seen = {}
+    for number, line in enumerate(text.splitlines(), 1):
+        match = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if match:
+            fence = match.group(1)[0]
+            seen[fence] = seen.get(fence, 0) + 1
+    errors += [f'{path.relative_to(root)}: unbalanced {fence} fences ({count})' for fence, count in seen.items() if count % 2]
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if not target or target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            continue
+        if not (path.parent / target).resolve().exists():
+            errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Validated {len(files)} Markdown files; errors: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+# DoubtFlow final consistency audit
+
+**Recommendation: Phase 1 NO-GO.** The 17 original documents were cross-audited, and a new owner decision register was created. The core question-submission and notification designs are now more consistent, but security and product decisions remain open, and none of the proposed controls or operating targets has been implemented or tested.
+
+## Assessment
+
+At the documentation level, the central data, API, authorization, lifecycle, realtime, and deployment contracts now align on these points:
+
+- Question creation, its initial event, idempotency result, outbox event, and instructor notifications commit atomically. Retries with matching keys return the original result.
+- Notification replay uses the same proposed 30-second overlap across the API and realtime design. PostgreSQL polling is the initial SSE discovery path; Pub/Sub is not the replay source or a direct API fanout mechanism.
+- Class-question prompts and threads remain private to the author and assigned instructors. A sanitized class answer is a separate resource; the initial design does not broadcast classwide alerts.
+- Resume upload completion and download routes are specified, with private quarantine, scanning before release, and batch-scoped reviewer access as the proposed default.
+- Every listed tenant table—including invitations—has explicit forced-RLS coverage. Global `User`, `Plan`, `PlanFeature`, and `PlatformRoleGrant` are identified as exceptions with limited-access requirements.
+- Database roles explicitly prohibit `BYPASSRLS`; migration access and the owner role’s policy-changing power are called out.
+
+The final integrity check found **18 Markdown files**—the original 17 plus the register—with **no broken relative links or unbalanced code fences**. This was documentation validation only; no application, RLS, load, or restore tests ran.
+
+## Critical and high-risk findings
+
+**Critical — Tenant-context and privileged migration risk remains an owner/security gate.** The proposed `app.tenant_id` GUC design does not protect against a compromised runtime that can set another tenant’s context. The controlled migrator can assume `df_owner`, set tenant context, and alter policies. The docs now require forced RLS, `NOSUPERUSER`/`NOBYPASSRLS`, migration assertions, and tightly controlled data migrations, but the residual risk is not yet accepted or tested. RLS must not be represented as protection against arbitrary runtime compromise.
+
+**High — Membership roles and provisioning are not fully settled.** `Membership` currently supports one organization role, while admin review as an instructor is still an open possibility. Organization creation/bootstrap and invitation role rules also need definition. The proposed API and matrix now prohibit self-elevation, but the role model and grant authority need owner approval.
+
+**High — Resume authorization depends on an unapproved scope choice.** The proposed default binds each resume to one active batch so only instructors assigned to that batch can review it. Whether resumes should instead be organization-wide or reusable across batches remains open.
+
+**High — Recovery and deletion need an operational owner.** The docs propose replaying a deletion ledger after restore to prevent deleted content from reappearing, but its storage, retention, recovery owner, and legal compatibility are unresolved.
+
+**High — 200-student/150-submission capacity is not verified.** The architecture has a testable design—stateless Cloud Run services, bounded database pools, idempotent writes, and durable notification replay—but no test demonstrates capacity or zero-loss behavior. Every threshold is marked **UNVERIFIED**.
+
+Other pending controls include identity/account lifecycle, file types and scanning, legal retention and residency, support access, rate limits, realtime settings, Cloud SQL tier and budget, backup objectives, custom-domain operations, billing, and integration credentials.
+
+## 200-concurrent-student design target
+
+The proposal combines stateless horizontal scaling with bounded Cloud Run/Prisma pools, atomic PostgreSQL writes, request idempotency, and durable notification replay after disconnects. Its **UNVERIFIED** test envelope is 20 API instances × 4 connections, 4 workers × 2 connections, and 12 reserved connections: 100 total, targeted at no more than 70% of Cloud SQL’s connection limit (143 minimum for that envelope). The load criteria include 200 authenticated sessions and 150 submissions released within two seconds.
+
+This is a plausible architecture to test—not evidence of measured performance, a capacity guarantee, or proof that no submissions will be lost.
+
+## Owner decisions and readiness
+
+The full options, security impacts, recommended defaults, owners, and status are in `OWNER-DECISION-REGISTER.md`. The most immediate gates are the RLS threat boundary, organization and membership role model, resume scope, support/control-plane access, legal retention, and approval of the load and recovery targets.
+
+No Phase 1 work was started. **Phase 1 remains NO-GO pending owner decisions and explicit approval.**
