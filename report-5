@@ -1,0 +1,467 @@
+I’ll first inspect only `C:\project\Doubtflow` for its current files, frontend, repository instructions, and any existing tracker. Then I’ll reconcile the three requested artifacts with the approved docs before deciding what implementation is safe and supported by the repository.
+
+Ran terminal command: $root = 'C:\project\Doubtflow'; Write-Output '--- Root ---'; Get-Item -LiteralPath $root | Select-Object FullName,Attributes; Write-Output '--- Files ---'; Get-ChildItem -LiteralPath $root -Force -Recurse -File | Select-Object -ExpandProperty FullName; Write-Output '--- Directories ---'; Get-ChildItem -LiteralPath $root -Force -Recurse -Directory | Select-Object -ExpandProperty FullName; Write-Output '--- Git ---'; git -C $root rev-parse --show-toplevel 2>$null; if ($LASTEXITCODE -ne 0) { Write-Output 'No Git repository detected' }
+
+Track design authorization work
+Completed with input: {
+  "description": "Track design authorization work",
+  "query": "INSERT INTO todos (id, title, description, status) VALUES ('discover-doubtflow-repository', 'Discover DoubtFlow repository', 'Inspect only C:\\project\\Doubtflow for source, frontend, instructions, trackers, and existing product documentation.', 'in_progress'), ('reconcile-approved-architecture', 'Reconciling approved architecture', 'Cross-check the authorized architecture blueprint and design decisions against existing approved DoubtFlow documentation and owner decision register.', 'pending'), ('create-project-governance-docs', 'Creating governance documents', 'Create docs/ARCHITECTURE.md, SKILL.md, and docs/UI-UX-DESIGN.md consistent with the existing requirements and repository instructions.', 'pending'), ('validate-project-governance-docs', 'Validating governance documents', 'Validate internal consistency, links, diagrams, and requirements coverage across the three new documents and existing project documentation.', 'pending'), ('plan-authorized-ui-implementation', 'Planning authorized UI implementation', 'After repository inspection and UX specification, define a dependency-aware implementation roadmap and implement only if an existing frontend is present and product decisions support a safe change.', 'pending');"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\AGENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\README.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PRODUCT-REQUIREMENTS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SYSTEM-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\AUTHORIZATION-MATRIX.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\QUESTION-LIFECYCLE.md"
+}
+
+Advance repository discovery
+Completed with input: {
+  "description": "Advance repository discovery",
+  "query": "UPDATE todos SET status='done' WHERE id='discover-doubtflow-repository'; UPDATE todos SET status='in_progress' WHERE id='reconcile-approved-architecture';"
+}
+
+The workspace contains only Markdown planning files—no frontend source, manifest, or Git repository—and `AGENTS.md` still gates implementation on explicit phase approval. Your new authorization covers design and frontend work, but does not settle several registered security/product decisions. I’m reconciling the remaining architecture and UX constraints now so the new documents preserve those boundaries rather than presenting proposals as approved or implemented.
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\MULTI-TENANCY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SECURITY-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\GCP-DEPLOYMENT.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\TESTING-STRATEGY.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-DECISIONS.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\LOAD-TEST-ACCEPTANCE.md"
+}
+
+Read skill `typescript-setup`
+Completed with input: {"skill":"typescript-setup"}
+
+The existing architecture is a proposal, not an implementation, and its open decisions remain authoritative. I’ll mark the new blueprint and UX as proposals where choices are still pending, and keep auth, private-question visibility, instructor assignment, and resume access aligned with the approved matrix. The frontend is absent, so I’m checking the local toolchain and visual-validation options before deciding the smallest useful implementation slice.
+
+Ran terminal command: node --version; npm --version; Get-Command node,npm -ErrorAction SilentlyContinue | Select-Object Name,Source
+
+Advance document creation
+Completed with input: {
+  "description": "Advance document creation",
+  "query": "UPDATE todos SET status='done' WHERE id='reconcile-approved-architecture'; UPDATE todos SET status='in_progress' WHERE id='create-project-governance-docs';"
+}
+
+Search Tools
+
+Edit , `SKILL.md`, , , , 
+
+The three governance artifacts are drafted, and the repository guardrails and roadmap now distinguish the authorized UI preview from blocked backend and production work. I’m validating those documents before scaffolding; the local machine has Node 26 while the architecture specifies Node 24 LTS, so I’ll preserve that discrepancy as a gate rather than silently redefining the supported runtime.
+
+Ran terminal command: @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+files = sorted(root.rglob('*.md'))
+errors = []
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = {}
+    for number, line in enumerate(text.splitlines(), 1):
+        match = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if match:
+            fence = match.group(1)[0]
+            fences[fence] = fences.get(fence, 0) + 1
+    errors += [f'{path.relative_to(root)}: unbalanced {fence} fences ({count})' for fence, count in fences.items() if count % 2]
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if not target or target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            continue
+        if not (path.parent / target).resolve().exists():
+            errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Markdown files: {len(files)}')
+print(f'Broken links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+Edit 
+
+Track governance docs
+Completed with input: {
+  "description": "Track governance docs",
+  "query": "UPDATE todos SET status='done' WHERE id='create-project-governance-docs'; UPDATE todos SET status='in_progress' WHERE id='validate-project-governance-docs';"
+}
+
+Ran terminal command: foreach ($name in 'nvm','fnm','volta','nvs') { $cmd = Get-Command $name -ErrorAction SilentlyContinue; if ($cmd) { Write-Output "$name`: $($cmd.Source)" } }; where.exe node
+
+The architecture, skill, and UX specs are written and cross-checked against the existing contracts. I’m now implementing the authorized bounded UI foundation: a new React/Vite/Tailwind preview with shared semantic tokens and reusable components, synthetic data only, and no backend/auth behavior. I’ll keep Node 24 as the project target; the available host is Node 26, so verification will explicitly report which runtime it used.
+
+Edit , , , , , , 
+
+Edit , , 
+
+Edit 
+
+"Apply Patch" failed
+Completed with input: {"path":"C:\\project\\Doubtflow\\apps\\web\\src\\components\\app-shell.tsx"}
+Tool execution failed: Error: Failed to find expected lines in C:\project\Doubtflow\apps\web\src\pages.tsx:
+  type InputHTMLAttributes,
+
+Read , lines 1 to 38
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\pages.tsx",
+  "view_range": [
+    1,
+    38
+  ]
+}
+
+Edit , , , 
+
+Edit 
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\main.tsx"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\package.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\package.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\tsconfig.json"
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 270
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\components\\app-shell.tsx",
+  "view_range": [
+    1,
+    270
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\pages.tsx"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\components\\ui.tsx"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\vite.config.ts"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\index.html"
+}
+
+Search Tools
+
+Search for `^export function (AskQuestionPage|AuditPage|AuthenticationPreviewPage|Billing...`
+
+Ran terminal command: npm install
+Tool execution failed with exit code -4058
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm install
+Tool execution failed with exit code -4058
+
+Ran terminal command: Set-Location C:\project\Doubtflow; Get-ChildItem Env: | Where-Object { $_.Name -match 'npm|shell|comspec|path' } | Sort-Object Name | Format-Table -AutoSize; npm config get script-shell; npm config get node-gyp; Get-ChildItem -Force | Select-Object Name,Mode
+
+Search for `"script-shell"|terraform_1\.16|npm_config_script_shell`
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm install
+
+The preview scaffold is now in place. I’m checking its type safety, focused privacy/route tests, and production build before I record the actual status in the roadmap.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+Tool execution failed with exit code 2
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+Tool execution failed with exit code 1
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run dev --workspace @doubtflow/web -- --host 127.0.0.1
+
+Search Tools
+
+Read Terminal
+Completed with input: {
+  "shellId": "24",
+  "delay": 5
+}
+
+Ran terminal command: Invoke-WebRequest -Uri http://127.0.0.1:5173/ -TimeoutSec 10 | Select-Object -ExpandProperty StatusCode
+
+Opened `Browser`
+
+Opened `Browser`
+
+Captured screenshot of Student dashboard desktop preview
+Completed with input: {
+  "pageId": "6c8f78e4-667d-4452-89c1-8e25ddc01878",
+  "element": "Student dashboard desktop preview"
+}
+
+Ran Playwright code
+Completed with input: await page.setViewportSize({ width: 390, height: 844 }); await page.reload(); return { mobileMenuVisible: await page.getByRole('button', { name: 'Open navigation' }).isVisible(), viewportWidth: await page.evaluate(() => window.innerWidth) };
+
+Browser action failed
+Completed with input: await page.getByRole('button', { name: 'Open navigation' }).click(); return { drawerVisible: await page.getByRole('navigation', { name: 'Primary navigation' }).isVisible(), closeButtonVisible: await page.getByRole('button', { name: 'Close navigation' }).isVisible() };
+Tool execution failed: locator.isVisible: Error: strict mode violation: getByRole('button', { name: 'Close navigation' }) resolved to 2 elements:
+    1) <button type="button" aria-expanded="true" aria-label="Close navigation" class="icon-button mobile-menu-button">…</button> aka getByRole('button', { name: 'Close navigation', exact: true })
+    2) <button type="button" class="mobile-backdrop" aria-label="Close navigation overlay"></button> aka getByRole('button', { name: 'Close navigation overlay' })
+
+Call log:
+[2m    - checking visibility of getByRole('button', { name: 'Close navigation' })[22m
+
+
+Ran Playwright code
+Completed with input: return { drawerVisible: await page.getByRole('navigation', { name: 'Primary navigation' }).isVisible(), closeButtonVisible: await page.getByRole('button', { name: 'Close navigation', exact: true }).isVisible() };
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm audit --omit=dev
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm audit
+Tool execution failed with exit code 1
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm install
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; if ($LASTEXITCODE -eq 0) { npm audit }; exit $LASTEXITCODE
+
+List Shell Sessions
+Completed with input: {}
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'vite --host 127\.0\.0\.1|npm run dev --workspace' -and $_.CommandLine -match 'Doubtflow' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'node|cmd|npm|vite' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine
+
+Ran terminal command: Stop-Process -Id 293492; Start-Sleep -Seconds 2; Get-Process -Id 293492 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName
+Tool execution failed with exit code 1
+
+`Start local frontend preview server` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "24",
+  "delay": 0
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\README.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 200
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\AGENTS.md",
+  "view_range": [
+    1,
+    200
+  ]
+}
+
+Read , lines 1 to 130
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\UI-UX-DESIGN.md",
+  "view_range": [
+    1,
+    130
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\.gitignore"
+}
+
+Ran Playwright code
+Completed with input: await page.setViewportSize({ width: 360, height: 800 }); return { viewport: await page.evaluate(() => window.innerWidth), documentWidth: await page.evaluate(() => document.documentElement.scrollWidth), mainWidth: await page.locator('main').evaluate(el => el.getBoundingClientRect().width) };
+
+Edit , , , , 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; if ($LASTEXITCODE -eq 0) { npm audit }; exit $LASTEXITCODE
+Tool execution failed with exit code 1
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; if ($LASTEXITCODE -eq 0) { npm audit }; exit $LASTEXITCODE
+
+The final typecheck, four focused tests, build, and dependency audit pass. I’ve also recorded that validation used Node 26 rather than the declared Node 24 target; I’m rechecking the final responsive styling before closing out.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run dev --workspace @doubtflow/web -- --host 127.0.0.1
+
+Read Terminal
+Completed with input: {
+  "shellId": "35",
+  "delay": 5
+}
+
+Opened `Browser`
+
+Ran Playwright code
+Completed with input: await page.setViewportSize({ width: 360, height: 800 }); return { viewport: await page.evaluate(() => window.innerWidth), documentWidth: await page.evaluate(() => document.documentElement.scrollWidth), mobileMenuVisible: await page.getByRole('button', { name: 'Open navigation' }).isVisible(), titleVisible: await page.getByRole('heading', { name: 'Your learning, in one place' }).isVisible() };
+
+Captured screenshot of Student dashboard mobile preview
+Completed with input: {
+  "pageId": "942bb8a7-247b-4788-93f2-5fd79fd56c5c",
+  "element": "Student dashboard mobile preview"
+}
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'Doubtflow' -and $_.CommandLine -match 'vite --host 127\.0\.0\.1|npm run dev' } | Select-Object ProcessId,ParentProcessId,Name
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('node.exe','cmd.exe') } | Select-Object ProcessId,ParentProcessId,Name,CommandLine
+
+Ran terminal command: Stop-Process -Id 253476; Start-Sleep -Seconds 2; Get-Process -Id 253476 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName
+Tool execution failed with exit code 1
+
+`Start final responsive preview check` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "35",
+  "delay": 0
+}
+
+Ran Playwright code
+Completed with input: await page.getByRole('button', { name: 'Open navigation' }).click(); return { drawerVisible: await page.getByRole('navigation', { name: 'Primary navigation' }).isVisible(), viewport: await page.evaluate(() => window.innerWidth), noHorizontalOverflow: await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth) };
+
+Edit , , 
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; if ($LASTEXITCODE -eq 0) { npm audit }; exit $LASTEXITCODE
+
+Edit , 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run dev --workspace @doubtflow/web -- --host 127.0.0.1
+
+Read Terminal
+Completed with input: {
+  "shellId": "40",
+  "delay": 5
+}
+
+Opened `Browser`
+
+Ran Playwright code
+Completed with input: await page.setViewportSize({ width: 360, height: 800 }); const menu = page.getByRole('button', { name: 'Open navigation' }); await menu.click(); const drawerVisible = await page.getByRole('navigation', { name: 'Primary navigation' }).isVisible(); const overflowFree = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth); await page.keyboard.press('Escape'); return { drawerVisible, closedOnEscape: await page.getByRole('button', { name: 'Open navigation' }).getAttribute('aria-expanded') === 'false', focusRestored: await page.getByRole('button', { name: 'Open navigation' }).evaluate(el => el === document.activeElement), overflowFree };
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'C:\\project\\Doubtflow\\node_modules\\\.bin.*vite' } | Select-Object ProcessId,ParentProcessId,Name
+
+Ran terminal command: Stop-Process -Id 309684; Start-Sleep -Seconds 2; Get-Process -Id 309684 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName
+Tool execution failed with exit code 1
+
+`Start preview for final mobile drawer validation` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "40",
+  "delay": 0
+}
+
+Completed the **authorized preview-only frontend foundation**. The preview has role-specific synthetic screens for students, instructors, organization admins, and platform admins. Forms and uploads remain disabled; role selection is not authentication or authorization.
+
+Added the app routes, responsive styles, shared shell updates, and five focused tests. The student view omits instructor-only notes; tests cover the instructor view, invalid-role redirects, and Escape-key behavior for mobile navigation. Updated the roadmap and project guidance to reflect the implementation.
+
+**Validation passed:** typecheck, 5 tests, production build, and `npm audit` (0 vulnerabilities). Browser checks confirmed the mobile drawer opens and closes with focus restored, with no horizontal overflow at 360px. Validation used Node 26.13.1; the declared Node 24 target remains unverified.
+
+Key files: `App.tsx`, `styles.css`, `App.test.tsx`, `README.md`, `DEVELOPMENT-ROADMAP.md`.
+
+Backend, real authentication, database work, cloud provisioning, deployment, and load testing remain gated. No Phase 1 work was started.
