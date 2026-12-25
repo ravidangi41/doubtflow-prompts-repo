@@ -1,0 +1,341 @@
+I’ll formalize Foundation First as a scope decision, narrow ODR-12 away from question retries, and add executable dependency gates without changing any decision status or implementation state.
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PHASE-1-OWNER-APPROVAL-PACKAGE.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 175
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REVIEW.md",
+  "view_range": [
+    1,
+    175
+  ]
+}
+
+Read , lines 1 to 30
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md",
+  "view_range": [
+    1,
+    30
+  ]
+}
+
+Read , lines 1 to 100
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md",
+  "view_range": [
+    1,
+    100
+  ]
+}
+
+Read , lines 85 to 150
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\DOUBTFLOW-EXECUTION-TRACKER.md",
+  "view_range": [
+    85,
+    150
+  ]
+}
+
+Read `SKILL.md`, lines 1 to 130
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\SKILL.md",
+  "view_range": [
+    1,
+    130
+  ]
+}
+
+Read , lines 1 to 100
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\AGENTS.md",
+  "view_range": [
+    1,
+    100
+  ]
+}
+
+Read , lines 1 to 100
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\README.md",
+  "view_range": [
+    1,
+    100
+  ]
+}
+
+Read , lines 35 to 150
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    35,
+    150
+  ]
+}
+
+Read , lines 1 to 120
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\AUTHORIZATION-MATRIX.md",
+  "view_range": [
+    1,
+    120
+  ]
+}
+
+Search for `ODR-05|ODR-12|seven|question|retry|Question`
+
+Search for `ODR-05|ODR-12|Question`
+
+Search for `critical|ODR-05|ODR-12|Phase 1`
+
+Search for `ODR-05|ODR-12|Phase 1 owner`
+
+Edit 
+
+The package now reflects Foundation First and leaves ODR-12 scoped to foundation writes. I’m updating the review and roadmap/tracker so deferred question work is not mistaken for an approval or a blocking Phase 1 item.
+
+Edit , 
+
+Edit 
+
+Read , lines 300 to 380
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REVIEW.md",
+  "view_range": [
+    300,
+    380
+  ]
+}
+
+Edit 
+
+Read , lines 325 to 350
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REVIEW.md",
+  "view_range": [
+    325,
+    350
+  ]
+}
+
+Read , lines 350 to 370
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REVIEW.md",
+  "view_range": [
+    350,
+    370
+  ]
+}
+
+Read , lines 368 to 390
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REVIEW.md",
+  "view_range": [
+    368,
+    390
+  ]
+}
+
+Edit 
+
+Edit , , 
+
+Read , lines 20 to 45
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md",
+  "view_range": [
+    20,
+    45
+  ]
+}
+
+Read , lines 45 to 55
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md",
+  "view_range": [
+    45,
+    55
+  ]
+}
+
+"Apply Patch" failed
+Completed with input: {"path":"C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md"}
+Tool execution failed: Error: Failed to find expected lines in C:\project\Doubtflow\DOUBTFLOW-EXECUTION-TRACKER.md:
+## Phase 1 owner approval package — 2026-12-26
+
+Edit 
+
+I’m running a focused consistency check now: no question lifecycle or question retry policy should be presented as part of Foundation First, and every ODR status must remain pending.
+
+Search for `ODR-05|question submission|question retry|24-hour|7-day|Question lifecycle|qu...`
+
+Search for `APPROVED BY OWNER|APPROVED|Owner approval|authorization`
+
+Search for `^## [0-9]+\.|^### Gate|PENDING OWNER APPROVAL`
+
+Search for `Foundation First|OPTION A|ODR-05|ODR-12`
+
+Edit 
+
+Read , lines 138 to 155
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REVIEW.md",
+  "view_range": [
+    138,
+    155
+  ]
+}
+
+Edit 
+
+Edit 
+
+The scope and dependency documents are aligned. I’m doing the final Markdown and gate-status validation; no implementation or infrastructure checks are being started.
+
+Search for `ODR-01|ODR-02|ODR-03|ODR-10|ODR-11|ODR-12`
+
+Search for `ODR-05|24-hour|7-day|question submission|question lifecycle`
+
+Search for `ODR-05|ODR-12|seven decisions|24-hour|7-day`
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors = []
+files = [p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = sum(bool(re.match(r'^\s*([`~]{3,})', line)) for line in text.splitlines())
+    if fences % 2:
+        errors.append(f'{path.relative_to(root)}: unbalanced fences')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if target and not target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            if not (path.parent / target).resolve().exists():
+                errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+Read , lines 1 to 260
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PHASE-1-DEPENDENCY-GATES.md",
+  "view_range": [
+    1,
+    260
+  ]
+}
+
+Read , lines 38 to 58
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md",
+  "view_range": [
+    38,
+    58
+  ]
+}
+
+## Final report
+
+### 1. Confirmed Phase 1 scope
+
+`OPTION A — FOUNDATION FIRST` is recorded as scope selection only.
+
+It is not:
+
+- ODR approval.
+- Backend implementation authorization.
+- Authorization to provision PostgreSQL or GCP resources.
+
+### 2. In scope
+
+- Identity adapter and internal user resolution.
+- Sessions, recovery, MFA, account linking, and revocation.
+- Platform-controlled organizations and invitation lifecycle.
+- Membership lifecycle and organization roles.
+- PostgreSQL/Prisma foundation entities.
+- Transaction-local tenant context and forced RLS.
+- Migration and runtime identity separation.
+- Foundation-only invitation and membership duplicate/retry handling.
+
+### 3. Deferred
+
+- ODR-05 and question lifecycle implementation.
+- Question submission and question retry windows.
+- Class answers, resumes, realtime, billing, custom domains, integrations, and production GCP.
+- ODR-12 excludes the 24-hour question retry and 7-day tombstone proposals.
+
+### 4. Six approval gates
+
+- ODR-01 — Identity and sessions.
+- ODR-02 — Organizations and invitations.
+- ODR-03 — Membership roles and grants.
+- ODR-10 — Tenant isolation and RLS.
+- ODR-11 — Migration governance.
+- ODR-12 — Foundation invitation/membership writes only.
+
+All six remain `PENDING OWNER APPROVAL`.
+
+### 5. Dependency graph
+
+Identity → Organization → Roles → Tenant RLS → Migration Governance → Foundation Write Safety → Implementation Authorization.
+
+A failed gate blocks dependent work. Gate 7 additionally requires a separate explicit implementation authorization.
+
+### 6. Security test plan
+
+The package specifies proposed tests for:
+
+- Identity mismatch and revoked sessions.
+- Invitation replay, expiry, and revocation.
+- Cross-organization membership denial.
+- Unauthorized role assignment.
+- Missing/malformed tenant context.
+- Cross-tenant reads and writes.
+- RLS pool leakage.
+- DDL denial for runtime roles.
+- Migration identity permissions.
+- Concurrent invitation redemption.
+- Duplicate membership prevention.
+
+No proposed test is represented as executed evidence.
+
+### 7. Documentation changed
+
+- Added `PHASE-1-DEPENDENCY-GATES.md`.
+- Updated `PHASE-1-OWNER-APPROVAL-PACKAGE.md`.
+- Updated `OWNER-DECISION-REVIEW.md`.
+- Updated `OWNER-DECISION-REGISTER.md`.
+- Updated `DEVELOPMENT-ROADMAP.md`.
+- Updated `DOUBTFLOW-EXECUTION-TRACKER.md`.
+
+Markdown validation found 25 project documentation files with zero broken project links or unbalanced fences.
+
+### 8. Remaining owner decisions
+
+The owner must explicitly approve or change:
+
+- ODR-01 provider and session lifecycle.
+- ODR-02 organization and invitation policy.
+- ODR-03 role cardinality and grant model.
+- ODR-10 shared-schema RLS trust boundary.
+- ODR-11 migration and rollback governance.
+- Foundation-only ODR-12 invitation/membership retry semantics.
+
+### 9. Implementation authorization
+
+**Still blocked.**
+
+The exact next action is for the owner to review and record explicit decisions for the six Foundation First ODRs, then separately authorize Phase 1 implementation.
