@@ -1,0 +1,177 @@
+DOUBTFLOW — FRONTEND MILESTONE INDEPENDENT AUDIT & PHASE 1 READINESS
+
+You are working in the existing repository:
+
+"C:\project\Doubtflow"
+
+Act as a Senior Software Architect, Frontend QA Engineer, Application Security Reviewer, and Technical Auditor.
+
+1. Mission
+
+Independently audit the completed synthetic frontend preview and determine whether the repository is ready to begin Phase 1 backend implementation.
+
+Do not restart the project. Do not rebuild completed frontend features. Preserve the existing architecture, product scope, governance rules, and owner decisions.
+
+2. Inspect Before Changing Anything
+
+Read:
+
+- README.md
+- AGENTS.md
+- SKILL.md
+- docs/ARCHITECTURE.md
+- docs/UI-UX-DESIGN.md
+- docs/OWNER-DECISION-REGISTER.md
+- docs/DEVELOPMENT-ROADMAP.md
+- docs/TESTING-STRATEGY.md
+- docs/SECURITY-ARCHITECTURE.md
+- docs/DATABASE-DESIGN.md
+- docs/API-SPECIFICATION.md
+- docs/AUTHORIZATION-MATRIX.md
+- docs/MULTI-TENANCY.md
+- docs/QUESTION-LIFECYCLE.md
+- docs/REALTIME-ARCHITECTURE.md
+- docs/GCP-DEPLOYMENT.md
+- docs/LOAD-TEST-ACCEPTANCE.md
+- docs/DOUBTFLOW-EXECUTION-TRACKER.md
+
+Also inspect the complete frontend source, package configuration, tests, routes, components, and Git status.
+
+If any listed file is missing, report it. Do not invent its contents.
+
+3. Frontend Audit
+
+Verify:
+
+- Every declared route exists and renders correctly.
+- Navigation and role-specific UI are consistent.
+- Student, instructor, organization admin, and platform admin screens respect documented boundaries.
+- Synthetic data is clearly identified.
+- No frontend-only role selector is treated as real authentication.
+- No disabled feature is presented as operational.
+- No sensitive data or secrets are exposed.
+- Forms and uploads do not falsely claim backend persistence.
+- Responsive layouts work on mobile and desktop.
+- Accessibility basics: labels, keyboard navigation, focus handling, semantic headings, and accessible controls.
+
+Run the existing checks:
+
+- npm run typecheck
+- npm test
+- npm run build
+- npm audit
+
+Use the repository's declared Node version if available. If Node 24 is required, explicitly test with Node 24 or record it as NOT VERIFIED.
+
+4. Architecture Consistency Audit
+
+Compare the actual frontend against:
+
+- Product requirements
+- Architecture
+- Authorization matrix
+- Question lifecycle
+- Multi-tenancy
+- Security architecture
+- Database design
+- API specification
+
+Identify mismatches, missing screens, incorrect assumptions, and features that appear implemented but are only synthetic.
+
+Do not silently change owner-approved decisions.
+
+5. Phase 1 Backend Readiness
+
+Create a clear dependency checklist covering:
+
+1. Authentication and session strategy.
+2. User identity and role model.
+3. Organization and tenant isolation.
+4. Database schema and Prisma design.
+5. Migration and rollback strategy.
+6. Row-Level Security (RLS).
+7. API authorization and validation.
+8. Question lifecycle and access boundaries.
+9. File upload and storage security.
+10. Audit logging and sensitive data protection.
+11. Rate limiting and abuse protection.
+12. Automated backend and security tests.
+13. Backup and restore strategy.
+14. GCP architecture and cost controls.
+
+For every item, report:
+
+- Status: PASS / FAIL / BLOCKED / NOT VERIFIED.
+- Evidence from repository.
+- Missing owner decision, if any.
+- Dependency.
+- Recommended next action.
+
+Do not make up thresholds, security guarantees, or owner approvals.
+
+6. Owner Decisions
+
+Read OWNER-DECISION-REGISTER.md.
+
+Separate decisions into:
+
+- Approved
+- Pending
+- Proposed
+- Requires clarification
+
+Do not convert proposals into approvals.
+
+If any critical decision is missing, explain why it blocks implementation.
+
+7. Documentation Updates
+
+Update only documentation that is genuinely inconsistent or missing.
+
+Update:
+
+- DOUBTFLOW-EXECUTION-TRACKER.md
+- DEVELOPMENT-ROADMAP.md
+- ARCHITECTURE.md, only if necessary
+
+Record exact commands, results, dates, environment versions, and limitations.
+
+Do not fabricate evidence.
+
+8. Strict Restrictions
+
+- Do not deploy anything.
+- Do not provision GCP resources.
+- Do not create paid infrastructure.
+- Do not implement backend or database code.
+- Do not run destructive migrations.
+- Do not weaken security controls.
+- Do not change owner decisions.
+- Do not remove existing functionality.
+- Do not modify unrelated files.
+- Do not claim production readiness.
+
+9. Final Report
+
+Return:
+
+1. Overall frontend audit result.
+2. Exact repository commit and working-tree status.
+3. Test and build results.
+4. Route-by-route audit.
+5. Accessibility findings.
+6. Architecture mismatches.
+7. Security concerns.
+8. Owner decisions still pending.
+9. Phase 1 dependency matrix.
+10. Files changed and reasons.
+11. Remaining blockers.
+12. Final recommendation:
+
+- READY FOR PHASE 1
+- READY WITH CONDITIONS
+- NOT READY
+
+Explain the decision using repository evidence.
+
+Stop after this audit. Do not begin backend implementation.
