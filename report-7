@@ -1,0 +1,464 @@
+I’ll establish repository state and available runtimes first, then run the four required checks and audit source/routes against the existing contracts.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; git --no-pager status --short --branch 2>&1; git --no-pager rev-parse --show-toplevel 2>&1; git --no-pager rev-parse HEAD 2>&1
+Tool execution failed with exit code 128
+
+Ran terminal command: Set-Location C:\project\Doubtflow; node --version; npm --version; Get-Command node,npm -ErrorAction SilentlyContinue | Select-Object Name,Source
+
+Find files matching `**/*`
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\package.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\package.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\.nvmrc"
+}
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $paths=@('README.md','AGENTS.md','SKILL.md','docs\ARCHITECTURE.md','docs\UI-UX-DESIGN.md','docs\OWNER-DECISION-REGISTER.md','docs\DEVELOPMENT-ROADMAP.md','docs\TESTING-STRATEGY.md','docs\SECURITY-ARCHITECTURE.md','docs\DATABASE-DESIGN.md','docs\API-SPECIFICATION.md','docs\AUTHORIZATION-MATRIX.md','docs\MULTI-TENANCY.md','docs\QUESTION-LIFECYCLE.md','docs\REALTIME-ARCHITECTURE.md','docs\GCP-DEPLOYMENT.md','docs\LOAD-TEST-ACCEPTANCE.md','DOUBTFLOW-EXECUTION-TRACKER.md','docs\DOUBTFLOW-EXECUTION-TRACKER.md','docs\PRODUCT-REQUIREMENTS.md','package-lock.json'); foreach($p in $paths){[pscustomobject]@{Path=$p;Exists=Test-Path -LiteralPath $p}} | Format-Table -AutoSize
+Tool execution failed with exit code 1
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\DOUBTFLOW-EXECUTION-TRACKER.md"
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\TESTING-STRATEGY.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\SECURITY-ARCHITECTURE.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\API-SPECIFICATION.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\AUTHORIZATION-MATRIX.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 180
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PRODUCT-REQUIREMENTS.md",
+  "view_range": [
+    1,
+    180
+  ]
+}
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $paths = @('README.md','AGENTS.md','SKILL.md','docs/ARCHITECTURE.md','docs/UI-UX-DESIGN.md','docs/OWNER-DECISION-REGISTER.md','docs/DEVELOPMENT-ROADMAP.md','docs/TESTING-STRATEGY.md','docs/SECURITY-ARCHITECTURE.md','docs/DATABASE-DESIGN.md','docs/API-SPECIFICATION.md','docs/AUTHORIZATION-MATRIX.md','docs/MULTI-TENANCY.md','docs/QUESTION-LIFECYCLE.md','docs/REALTIME-ARCHITECTURE.md','docs/GCP-DEPLOYMENT.md','docs/LOAD-TEST-ACCEPTANCE.md','DOUBTFLOW-EXECUTION-TRACKER.md','docs/DOUBTFLOW-EXECUTION-TRACKER.md','docs/PRODUCT-REQUIREMENTS.md','package-lock.json'); foreach ($p in $paths) { Write-Output ("{0}|{1}" -f $p,(Test-Path -LiteralPath $p)) }
+
+Ran terminal command: foreach ($name in 'nvm','fnm','volta','nvs') { $cmd = Get-Command $name -ErrorAction SilentlyContinue; if ($cmd) { Write-Output ($name+': '+$cmd.Source) } }; Get-ChildItem 'C:\Program Files\nodejs' -Filter node.exe -ErrorAction SilentlyContinue | Select-Object FullName
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\App.tsx"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\App.test.tsx"
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\components\\app-shell.tsx",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 100
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md",
+  "view_range": [
+    1,
+    100
+  ]
+}
+
+Search for `(?i)(password|secret|token|firebase|api[_-]?key|authorization|bearer|credenti...`
+
+Search for `fetch\(|axios|XMLHttpRequest|localStorage|sessionStorage|window\.location|doc...`
+
+I’ve confirmed the repository is not a Git checkout and has no Node 24 runtime manager or alternate Node executable. I’m running the required npm checks under the observed Node 26 runtime; results will be explicitly marked, not inferred.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm test
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run build
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm audit
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run dev --workspace @doubtflow/web -- --host 127.0.0.1
+
+Read Terminal
+Completed with input: {
+  "shellId": "60",
+  "delay": 5
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\QUESTION-LIFECYCLE.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\REALTIME-ARCHITECTURE.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\GCP-DEPLOYMENT.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\LOAD-TEST-ACCEPTANCE.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\MULTI-TENANCY.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 180
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md",
+  "view_range": [
+    1,
+    180
+  ]
+}
+
+Read , lines 220 to 330
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE.md",
+  "view_range": [
+    220,
+    330
+  ]
+}
+
+Opened `Browser`
+
+Browser action failed
+Tool execution failed: Code execution failed: Page "d5fc566d-d9c7-4aba-9cc1-4d63d0894050" not found
+
+Opened `Browser`
+
+Ran Playwright code
+Completed with input: const routes=['/','/auth','/onboarding','/app/student','/app/instructor','/app/organization','/app/platform','/app/student/ask','/app/student/questions','/app/student/questions/sample','/app/student/class-answers','/app/student/resumes','/app/student/notifications','/app/instructor/questions','/app/instructor/questions/sample','/app/instructor/class-answers','/app/instructor/resumes','/app/instructor/notifications','/app/organization/catalog','/app/organization/members','/app/organization/branding','/app/organization/billing','/app/organization/settings','/app/organization/audit','/app/platform/organizations','/app/platform/support','/app/platform/audit','/app/unknown','/missing-preview']; const results=[]; for(const route of routes){await page.setViewportSize({width:1280,height:800}); await page.goto('http://127.0.0.1:5173'+route); await page.waitForLoadState('domcontentloaded'); results.push({route,h1:await page.locator('h1').first().textContent().catch(()=>null),overflow:await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth)});} await page.setViewportSize({width:360,height:800}); const mobileRoutes=['/','/auth','/onboarding','/app/student','/app/instructor','/app/organization','/app/platform','/app/student/ask','/app/student/questions/sample','/app/organization/settings','/app/platform/organizations']; for(const route of mobileRoutes){await page.goto('http://127.0.0.1:5173'+route); await page.waitForLoadState('domcontentloaded'); results.push({route:route+' @360',h1:await page.locator('h1').first().textContent().catch(()=>null),overflow:await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth)});} return results;
+
+The audit found a few documentation contradictions that are real repository state changes, not owner-policy changes. I’m updating only the tracker, roadmap, testing status, and the outdated frontend statement in the architecture.
+
+Edit , , , 
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'C:\\project\\Doubtflow\\node_modules\\\.bin.*vite' } | Select-Object ProcessId,ParentProcessId,Name
+
+Ran terminal command: Stop-Process -Id 343892; Start-Sleep -Seconds 2
+
+`Start local preview for route audit` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "60",
+  "delay": 0
+}
+
+The server is stopped after the browser audit. I’m checking the final documentation edits for broken links/fences, then I’ll provide the independent readiness decision.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors = []
+files = [p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = sum(bool(re.match(r'^\s*([`~]{3,})', line)) for line in text.splitlines())
+    if fences % 2:
+        errors.append(f'{path.relative_to(root)}: unbalanced fences')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if target and not target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            if not (path.parent / target).resolve().exists():
+                errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+# Independent Frontend and Phase 1 Readiness Audit
+
+**Audit date:** 2026-12-25  
+**Recommendation:** **NOT READY**
+
+The synthetic frontend milestone is materially complete, but backend implementation gates and owner decisions remain open.
+
+## 1. Overall frontend audit result
+
+**Frontend preview:** PASS with conditions.
+
+- React/Vite/Tailwind preview renders consistently.
+- Synthetic data and disabled mutations are clearly identified.
+- Role-specific routes and navigation are separated visually.
+- No authentication, backend, database, file, or billing behavior is falsely presented as operational.
+- Frontend role selection is explicitly labeled as a preview selector.
+- No secrets or backend credentials were found in the frontend source.
+- Browser route sweep and responsive checks passed.
+
+The frontend is suitable as a presentation foundation, but it is not evidence of authentication or authorization readiness.
+
+## 2. Repository state
+
+- Repository root: `C:\project\Doubtflow`
+- Git repository: **NOT A GIT REPOSITORY**
+- Exact commit: **UNAVAILABLE**
+- Working-tree status: **UNAVAILABLE**
+- `docs/DOUBTFLOW-EXECUTION-TRACKER.md`: missing
+- Canonical tracker: `DOUBTFLOW-EXECUTION-TRACKER.md`
+
+All requested principal documents exist except for the incorrectly located `docs/DOUBTFLOW-EXECUTION-TRACKER.md`. The existing root tracker is the correct repository file.
+
+## 3. Test and build results
+
+Environment:
+
+- Node.js: `v26.13.1`
+- npm: `11.20.0`
+- Declared runtime: Node.js `24.x`
+- `.nvmrc`: `24`
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | PASS |
+| `npm test` | PASS — 9/9 Vitest tests |
+| `npm run build` | PASS |
+| `npm audit` | PASS — 0 vulnerabilities |
+| Node 24 compatibility | NOT VERIFIED |
+| Automated accessibility engine | NOT VERIFIED |
+| Backend/API tests | NOT VERIFIED |
+| RLS tests | NOT VERIFIED |
+| Load tests | NOT VERIFIED |
+| Backup/restore drills | NOT VERIFIED |
+
+Test execution occurred under Node 26 rather than the declared Node 24 runtime.
+
+## 4. Route-by-route audit
+
+| Route | Result | Assessment |
+|---|---|---|
+| `/` | PASS | Public landing and privacy messaging |
+| `/auth` | PASS | Sign-in/register preview, credentials disabled |
+| `/onboarding` | PASS | Provisioning preview, controls disabled |
+| `/app/student` | PASS | Student dashboard |
+| `/app/instructor` | PASS | Instructor dashboard |
+| `/app/organization` | PASS | Organization dashboard |
+| `/app/platform` | PASS | Platform dashboard |
+| `/app/student/ask` | PASS | Submission preview only |
+| `/app/student/questions` | PASS | Student question list |
+| `/app/student/questions/sample` | PASS | Student-safe question detail |
+| `/app/student/class-answers` | PASS | Synthetic publication view |
+| `/app/student/resumes` | PASS | Synthetic upload/status view |
+| `/app/student/notifications` | PASS | Synthetic recipient notification view |
+| `/app/instructor/questions` | PASS | Assigned-batch inbox view |
+| `/app/instructor/questions/sample` | PASS | Staff visibility variant |
+| `/app/instructor/class-answers` | PASS | Sanitized publication preview |
+| `/app/instructor/resumes` | PASS | Synthetic review inbox |
+| `/app/instructor/notifications` | PASS | Synthetic notification view |
+| `/app/organization/catalog` | PASS | Synthetic catalog |
+| `/app/organization/members` | PASS | Synthetic member controls |
+| `/app/organization/branding` | PASS | Synthetic branding/domain screen |
+| `/app/organization/billing` | PASS | No billing provider or charge flow |
+| `/app/organization/settings` | PASS | Controls disabled |
+| `/app/organization/audit` | PASS | Synthetic redacted audit events |
+| `/app/platform/organizations` | PASS | Synthetic organization inventory |
+| `/app/platform/support` | PASS | Synthetic support-grant state |
+| `/app/platform/audit` | PASS | Synthetic redacted audit events |
+| `/app/unknown` | PASS | Redirected safely to student preview |
+| Unknown paths | PASS | Static not-found preview |
+
+Desktop routing and 360px representative route sweeps showed no horizontal overflow.
+
+## 5. Accessibility findings
+
+Passing basics:
+
+- Skip link.
+- Semantic landmarks and headings.
+- Labelled form fields.
+- Visible focus indicators.
+- Disabled controls use native `disabled`.
+- Mobile navigation has `aria-expanded` and `aria-controls`.
+- Escape closes the drawer and restores menu-button focus.
+- Mobile navigation is hidden using `visibility: hidden` when closed.
+- Statuses are paired with text and icons.
+
+Remaining findings:
+
+- Medium: mobile drawer lacks focus containment and a modal scroll lock.
+- Medium: closing through the backdrop does not explicitly restore focus to the menu button.
+- Medium: no automated axe/contrast verification was executed.
+- Medium: no comprehensive screen-reader or keyboard-only route audit was executed.
+- Low: theme and organization branding contrast require tenant-specific contrast testing.
+- Low: some dense metadata is visually small; it should be verified against the declared 14px minimum.
+
+## 6. Architecture mismatches
+
+- `ARCHITECTURE.md` previously claimed there was no frontend source or package manifest. This has been corrected.
+- `TESTING-STRATEGY.md` previously claimed no tests or tooling. This has been corrected.
+- `/onboarding` is publicly reachable as synthetic UI. It does not create or provision anything and is consistent with the unresolved organization-bootstrap decision.
+- The notification route is available to every role. This is presentation-only; server authorization must remain mandatory.
+- Student profile, detailed batch setup, and course/batch detail screens are not represented as standalone routes. They remain part of the broader UI specification or synthetic parent screens, not implemented backend functionality.
+- The frontend correctly avoids implying that organization admins receive question or resume access.
+- No actual API calls, authentication, persistence, or authorization were found.
+
+## 7. Security concerns
+
+- The preview role selector is client-only and is not a security boundary.
+- `RoleOnly` and route guards are UI-only; they must never replace server authorization.
+- No credentials, bearer tokens, provider secrets, or session data were found.
+- No backend persistence or upload logic creates a false security guarantee.
+- No environment files or frontend secret stores were found.
+- Dependency audit passed with 0 vulnerabilities.
+- Production security controls remain **NOT VERIFIED**, including RLS, session handling, uploads, rate limits, audit logging, SSE, and backup recovery.
+
+## 8. Owner decisions
+
+### Approved
+No owner decisions are explicitly recorded as approved in `OWNER-DECISION-REGISTER.md`.
+
+### Pending
+All ODR-01 through ODR-22 remain pending.
+
+### Proposed
+The register contains recommended defaults for all 22 decisions. They remain proposals, not approvals.
+
+### Requires clarification before implementation
+- ODR-01: identity provider and account lifecycle.
+- ODR-02: organization provisioning and invitations.
+- ODR-03: role cardinality and dual roles.
+- ODR-04: platform support and break-glass.
+- ODR-05: lifecycle reopen and resolve rules.
+- ODR-09: file types, limits, scanner, and retention.
+- ODR-10: shared-schema RLS residual risk.
+- ODR-11: migration and deployment controls.
+- ODR-12: idempotency and retry retention.
+- ODR-13: SSE authentication and replay.
+- ODR-14: load-test acceptance.
+- ODR-15: GCP topology and limits.
+- ODR-16: RPO, RTO, retention, and restore.
+- ODR-17: custom-domain lifecycle.
+- ODR-18: distributed abuse controls.
+- ODR-22: resume batch scope.
+
+## 9. Phase 1 dependency matrix
+
+| Dependency | Status | Evidence / blocker | Next action |
+|---|---|---|---|
+| Authentication/session strategy | BLOCKED | ODR-01; no identity or session implementation | Approve provider, MFA, account linking, and session model |
+| User and membership model | BLOCKED | ODR-01–03; no backend schema | Approve multi-org and role cardinality |
+| Organization/tenant isolation | BLOCKED | ODR-10; RLS proposed only | Approve shared-schema threat model |
+| PostgreSQL/Prisma schema | BLOCKED | Database design only | Design reviewed migrations and entities |
+| Migration/rollback | BLOCKED | ODR-11; no migrations | Define migration identity and rollback strategy |
+| RLS | BLOCKED | SQL proposal only | Implement and adversarially test runtime roles |
+| API authorization/validation | BLOCKED | API specification only | Implement server policy and validation |
+| Question lifecycle | BLOCKED | ODR-05–06; lifecycle proposed | Close reopen/publication decisions |
+| File security | BLOCKED | ODR-09/22; no storage implementation | Approve scanner and upload policy |
+| Audit logging | BLOCKED | No audit implementation | Define actor, resource, retention, and alerting |
+| Rate limiting | BLOCKED | ODR-18 | Approve shared store and fail-safe behavior |
+| Backend/security tests | NOT VERIFIED | No backend exists | Implement test-first after Phase 1 approval |
+| Backup/restore | BLOCKED | ODR-16 | Approve objectives and restore cadence |
+| GCP architecture/cost | BLOCKED | ODR-15/17/21 | Approve topology, budget, region, and quotas |
+
+## 10. Files changed
+
+- `DOUBTFLOW-EXECUTION-TRACKER.md`
+  - Added independent audit evidence and exact runtime/test limitations.
+- `DEVELOPMENT-ROADMAP.md`
+  - Added the independent audit milestone and browser sweep evidence.
+- `ARCHITECTURE.md`
+  - Removed the outdated statement that no frontend existed.
+- `TESTING-STRATEGY.md`
+  - Recorded actual Vitest evidence and remaining test gaps.
+
+No application source, migrations, dependencies, infrastructure, or cloud configuration was changed.
+
+## 11. Remaining blockers
+
+- Explicit Phase 1 approval.
+- Closure of mandatory identity, role, support, and tenant decisions.
+- Prisma/RLS transaction verification under PostgreSQL.
+- Node 24 compatibility validation.
+- Approved file, lifecycle, realtime, retention, and GCP policies.
+- Real backend implementation and automated security testing.
+
+## Final recommendation
+
+**NOT READY**
+
+The frontend milestone passes as a synthetic preview. It does not establish backend or security readiness. Phase 1 must not begin until the owner closes mandatory decisions and explicitly authorizes implementation.
