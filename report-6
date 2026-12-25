@@ -1,0 +1,269 @@
+I’m starting with a repository and route inventory, then I’ll complete the missing synthetic screens and use the existing preview shell rather than duplicating navigation or components.
+
+Search for `^export function `
+
+Search for `<Route|path=`
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read `SKILL.md`, lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\SKILL.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+"Read" failed
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\DOUBTFLOW-EXECUTION-TRACKER.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+Tool execution failed: Path does not exist
+
+Find files matching `**/*`
+
+Read , lines 100 to 210
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\pages.tsx",
+  "view_range": [
+    100,
+    210
+  ]
+}
+
+Read , lines 214 to 420
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\pages.tsx",
+  "view_range": [
+    214,
+    420
+  ]
+}
+
+Read , lines 420 to 695
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\pages.tsx",
+  "view_range": [
+    420,
+    695
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\App.test.tsx"
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Search for `function RoleOnly|SectionTitle|not found|QuestionItem`
+
+Read , lines 1 to 100
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\pages.tsx",
+  "view_range": [
+    1,
+    100
+  ]
+}
+
+Edit , , 
+
+Read , lines 690 to 760
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\web\\src\\pages.tsx",
+  "view_range": [
+    690,
+    760
+  ]
+}
+
+Edit , 
+
+Search for `OrganizationOnboardingPage|OrganizationSettingsPage|auth-mode-switch|onboardi...`
+
+Edit , , , 
+
+Edit 
+
+The remaining screens are now represented as synthetic routes. Before the final audit, I’m adding route-level tests and documenting the exact route/component inventory and backend readiness plan so the repository state—not chat history—is the source of truth.
+
+Edit , `SKILL.md`, , 
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; if ($LASTEXITCODE -eq 0) { npm audit }; exit $LASTEXITCODE
+
+The expanded route suite passes. I’m now running a final local browser sweep across the public, authentication, organization, platform, and mobile navigation surfaces, then I’ll stop the server and update the tracker with evidence.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec = "$env:SystemRoot\System32\cmd.exe"; npm run dev --workspace @doubtflow/web -- --host 127.0.0.1
+
+Read Terminal
+Completed with input: {
+  "shellId": "44",
+  "delay": 5
+}
+
+"Opening canvas" failed
+Completed with input: {"input":null,"canvasId":"not-real","instanceId":"noop"}
+Tool execution failed: Request session.canvas.open failed with message: No canvas "not-real" is registered.
+
+"Opening canvas" failed
+Completed with input: {"input":null,"canvasId":"not-real","instanceId":"noop2"}
+Tool execution failed: Request session.canvas.open failed with message: No canvas "not-real" is registered.
+
+"Opening canvas" failed
+Completed with input: {"input":null,"canvasId":"not-real","instanceId":"noop3"}
+Tool execution failed: Request session.canvas.open failed with message: No canvas "not-real" is registered.
+
+"Opening canvas" failed
+Completed with input: {"input":null,"canvasId":"not-real","instanceId":"noop"}
+Tool execution failed: Request session.canvas.open failed with message: No canvas "not-real" is registered.
+
+"Opening canvas" failed
+Completed with input: {"input":null,"canvasId":"not-real","instanceId":"noop"}
+Tool execution failed: Request session.canvas.open failed with message: No canvas "not-real" is registered.
+
+Search Tools
+
+Opened `Browser`
+
+Ran Playwright code
+Completed with input: const routes = ['/auth','/onboarding','/app/student','/app/instructor','/app/organization','/app/platform','/app/organization/settings','/app/platform/organizations']; const results=[]; for (const route of routes) { await page.goto('http://127.0.0.1:5173'+route); await page.waitForLoadState('domcontentloaded'); results.push({route,title:await page.title(),h1:await page.locator('h1').first().textContent().catch(()=>null),overflow:await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)}); } await page.setViewportSize({width:360,height:800}); await page.goto('http://127.0.0.1:5173/app/instructor'); const menu=page.getByRole('button',{name:'Open navigation'}); await menu.click(); results.push({route:'360px mobile instructor',drawerVisible:await page.getByRole('navigation',{name:'Primary navigation'}).isVisible(),overflow:await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),escapeRestored:await (async()=>{await page.keyboard.press('Escape'); return await page.getByRole('button',{name:'Open navigation'}).evaluate(el=>el===document.activeElement)})()}); return results;
+
+Captured screenshot of Authentication preview
+Completed with input: {
+  "pageId": "3437b5a6-db7e-4a18-8f95-a994f4306e34",
+  "element": "Authentication preview"
+}
+
+Opened `Browser`
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'C:\\project\\Doubtflow\\node_modules\\\.bin.*vite' } | Select-Object ProcessId,ParentProcessId,Name
+
+Ran terminal command: Stop-Process -Id 316032; Start-Sleep -Seconds 2; Get-Process -Id 316032 -ErrorAction SilentlyContinue | Select-Object Id,ProcessName
+Tool execution failed with exit code 1
+
+`Start preview for final browser route sweep` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "44",
+  "delay": 0
+}
+
+Edit , 
+
+Edit , 
+
+I’ve completed the implementation pass and am doing one final Markdown/route consistency check before reporting exactly what is ready versus gated.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'`nfrom pathlib import Path`nimport re, sys`nroot = Path(r"C:\project\Doubtflow")`nerrors = []`nfiles = sorted(root.rglob("*.md"))`nfor path in files:`n    text = path.read_text(encoding="utf-8")`n    fences = 0`n    for line in text.splitlines():`n        if re.match(r"^\s*(`{3,}|~{3,})", line):`n            fences += 1`n    if fences % 2:`n        errors.append(f"{path.relative_to(root)}: unbalanced fences")`n    for match in re.finditer(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", text):`n        target = match.group(1).split("#", 1)[0].strip()`n        if not target or target.startswith(("http://", "https://", "mailto:", "tel:", "#")):`n            continue`n        resolved = (path.parent / target).resolve()`n        if not resolved.exists():`n            errors.append(f"{path.relative_to(root)}: missing link {target}")`nprint(f"Markdown files: {len(files)}")`nprint(f"Broken links/fences: {len(errors)}")`nfor error in errors:`n    print(error)`nsys.exit(bool(errors))`n'@ | python -
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; python -c "from pathlib import Path; import re,sys; root=Path(r'C:\project\Doubtflow'); files=sorted(root.rglob('*.md')); errors=[]
+for p in files:
+ t=p.read_text(encoding='utf-8'); fences=sum(bool(re.match(r'^\s*(`{3,}|~{3,})',l)) for l in t.splitlines())
+ if fences%2: errors.append(f'{p.relative_to(root)}: unbalanced fences')
+ for m in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)',t):
+  target=m.group(1).split('#',1)[0].strip()
+  if target and not target.startswith(('http://','https://','mailto:','tel:','#')) and not (p.parent/target).resolve().exists(): errors.append(f'{p.relative_to(root)}: missing link {target}')
+print(f'Markdown files: {len(files)}'); print(f'Broken links/fences: {len(errors)}'); print('\n'.join(errors)); sys.exit(bool(errors))"
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors = []
+files = sorted(root.rglob('*.md'))
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = sum(bool(re.match(r'^\s*([`~]{3,})', line)) for line in text.splitlines())
+    if fences % 2:
+        errors.append(f'{path.relative_to(root)}: unbalanced fences')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if target and not target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            if not (path.parent / target).resolve().exists():
+                errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Markdown files: {len(files)}')
+print(f'Broken links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors = []
+files = [p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = sum(bool(re.match(r'^\s*([`~]{3,})', line)) for line in text.splitlines())
+    if fences % 2:
+        errors.append(f'{path.relative_to(root)}: unbalanced fences')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if target and not target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            if not (path.parent / target).resolve().exists():
+                errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+## Completed
+
+- Finished the synthetic React/TypeScript/Vite UI preview.
+- Added sign-in/register, organization onboarding, organization settings, platform organization inventory, and role-specific navigation.
+- Preserved all private-question, resume, class-answer, and instructor-boundary guidance.
+- Updated `ARCHITECTURE.md`, `SKILL.md`, `UI-UX-DESIGN.md`, `DEVELOPMENT-ROADMAP.md`, and `DOUBTFLOW-EXECUTION-TRACKER.md`.
+
+## Validation evidence
+
+- TypeScript typecheck: passed.
+- Vitest: 9 tests passed.
+- Production build: passed.
+- `npm audit`: 0 vulnerabilities.
+- Browser route sweep passed for authentication, onboarding, all four dashboards, organization settings, and platform organizations.
+- 360px mobile navigation:
+  - Drawer opened correctly.
+  - Escape closed it.
+  - Focus returned to the menu button.
+  - No horizontal overflow detected.
+- Project Markdown: 22 files checked, no broken links or unbalanced fences.
+
+## Remaining blockers
+
+- Backend, authentication, Prisma, migrations, RLS, and API implementation remain unapproved.
+- No GCP resources or paid infrastructure were provisioned.
+- Node 24 compatibility remains unverified; validation used Node 26.13.1.
+- Load testing, RLS adversarial testing, restore drills, and automated accessibility-engine testing remain outstanding.
+- Owner decisions remain pending in `OWNER-DECISION-REGISTER.md`.
+
+No deployment or production operation was performed.
