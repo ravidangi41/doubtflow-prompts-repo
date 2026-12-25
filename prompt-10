@@ -1,0 +1,303 @@
+DOUBTFLOW — PHASE 1 FOUNDATION FIRST
+
+OWNER APPROVAL PACKAGE & IMPLEMENTATION DEPENDENCY GATES
+
+Repository: C:\project\Doubtflow
+
+Role:
+Act as Principal SaaS Architect, PostgreSQL Security Architect, Identity Architect, DevSecOps Engineer and Technical Governance Lead.
+
+MISSION
+
+Prepare DoubtFlow Phase 1 exclusively for Foundation First.
+
+The owner has selected:
+
+OPTION A — FOUNDATION FIRST
+
+This is a scope decision, NOT approval of individual ODR decisions and NOT authorization to start implementation.
+
+Your task is to update the owner approval package, dependency gates and roadmap to reflect this scope.
+
+Do not start backend coding.
+
+---
+
+1. INSPECT EXISTING DOCUMENTATION
+
+Read:
+
+- docs/OWNER-DECISION-REGISTER.md
+- docs/OWNER-DECISION-REVIEW.md
+- docs/PHASE-1-OWNER-APPROVAL-PACKAGE.md
+- docs/ARCHITECTURE.md
+- docs/DATABASE-DESIGN.md
+- docs/SECURITY-ARCHITECTURE.md
+- docs/AUTHORIZATION-MATRIX.md
+- docs/MULTI-TENANCY.md
+- docs/DEVELOPMENT-ROADMAP.md
+- DOUBTFLOW-EXECUTION-TRACKER.md
+- SKILL.md
+- README.md
+- AGENTS.md
+
+Respect repository-specific instructions.
+
+If a file is missing, report it. Never invent its contents.
+
+2. FORMALIZE PHASE 1 SCOPE
+
+Include:
+
+A. Identity foundation
+
+- Authentication provider adapter.
+- Stable provider subject.
+- Account linking policy.
+- Verified identity.
+- Session creation and revocation.
+- Password recovery or provider-managed recovery.
+- MFA requirements for privileged roles.
+
+B. Organization foundation
+
+- Platform-controlled organization provisioning.
+- Organization lifecycle.
+- Invitation creation and redemption.
+- Single-use hashed invitation tokens.
+- Verified identity matching.
+- Invitation expiration and revocation.
+
+C. Membership and roles
+
+- User-to-organization membership.
+- Membership lifecycle.
+- Organization admin role.
+- Instructor role model.
+- Role grant and revocation authority.
+- No implicit role escalation.
+- No implicit instructor content access.
+
+D. Database foundation
+
+- PostgreSQL.
+- Prisma schema.
+- User and organization entities.
+- Membership and invitation entities.
+- Role/grant model.
+- Referential integrity.
+- Composite tenant-aware foreign keys where appropriate.
+
+E. Tenant security
+
+- Transaction-local tenant context.
+- Forced RLS on tenant-owned tables.
+- Least-privilege runtime role.
+- Parameterized SQL.
+- Cross-tenant negative tests.
+- Connection-pool context leakage tests.
+- Explicit documentation of residual runtime-compromise risk.
+
+F. Migration security
+
+- Separate runtime and migration identities.
+- Reviewed migration process.
+- Restricted production DDL.
+- Migration role membership review.
+- RLS policy assertion gates.
+- Audited emergency migration process.
+
+G. Foundation write safety
+
+- Invitation and membership retry semantics.
+- Scoped idempotency where needed.
+- Atomic database operations.
+- Duplicate request handling.
+- No silent reprocessing of expired identifiers.
+
+3. EXPLICITLY DEFERRED FEATURES
+
+Do not implement:
+
+- Question submission.
+- Question lifecycle APIs.
+- Instructor question workflows.
+- Class-answer publication.
+- Resume uploads and scanning.
+- Notifications.
+- SSE/WebSockets.
+- Billing.
+- Custom domains.
+- External integrations.
+- Production GCP deployment.
+
+Record ODR-05 as deferred to the Question Lifecycle milestone.
+
+Keep ODR-06, ODR-09, ODR-13 through ODR-20 and ODR-22 outside the current implementation scope unless a foundational dependency is identified.
+
+Do not mark deferred decisions as approved.
+
+4. ODR APPROVAL REQUIREMENTS
+
+Prepare detailed approval gates for:
+
+- ODR-01
+- ODR-02
+- ODR-03
+- ODR-10
+- ODR-11
+- ODR-12
+
+For every decision provide:
+
+1. Existing proposal.
+2. Recommended option.
+3. Technical rationale.
+4. Security implications.
+5. Alternatives.
+6. Dependencies.
+7. Risks of approval.
+8. Risks of rejection.
+9. Risks of deferral.
+10. Explicit owner approval field.
+11. Approval date field.
+12. Conditions and limitations.
+
+ODR-12 must be narrowed to foundation operations for this phase. Do not approve question-submission retry windows as part of this decision.
+
+All decisions must remain PENDING OWNER APPROVAL until explicitly approved by the owner.
+
+5. DEPENDENCY GATES
+
+Build the following ordered gates:
+
+GATE 0 — Governance
+
+- Phase 1 scope recorded.
+- Required owner decisions identified.
+- Explicit implementation authorization pending.
+
+GATE 1 — Identity
+
+- ODR-01 approval.
+- Identity lifecycle design.
+- Session and revocation design.
+- Identity threat model.
+
+GATE 2 — Organization
+
+- ODR-02 approval.
+- Organization provisioning.
+- Invitation and redemption policy.
+- Membership lifecycle.
+
+GATE 3 — Authorization
+
+- ODR-03 approval.
+- Role and grant model.
+- Permission matrix.
+- No implicit privilege escalation.
+
+GATE 4 — Database Security
+
+- ODR-10 approval.
+- RLS threat model.
+- Runtime database privileges.
+- Tenant context propagation.
+- Negative isolation test plan.
+
+GATE 5 — Migration Governance
+
+- ODR-11 approval.
+- Migration identity.
+- Runtime/migration role separation.
+- Policy assertion checks.
+- Rollback and restore safety.
+
+GATE 6 — Foundation Write Safety
+
+- ODR-12 approval for foundation operations.
+- Invitation retry semantics.
+- Membership retry semantics.
+- Atomicity and conflict behavior.
+
+GATE 7 — Implementation Authorization
+
+- All mandatory decisions approved.
+- Cross-decision consistency reviewed.
+- Threat model reviewed.
+- Test strategy approved.
+- Owner explicitly authorizes implementation.
+
+A failed gate blocks dependent implementation.
+
+6. TECHNICAL VALIDATION PLAN
+
+Specify tests before implementation:
+
+- Authentication identity mismatch.
+- Unverified identity rejection.
+- Revoked session rejection.
+- Unauthorized organization invitation.
+- Invitation replay rejection.
+- Expired invitation rejection.
+- Cross-organization membership denial.
+- Unauthorized role assignment denial.
+- Tenant context missing rejection.
+- Cross-tenant read/write denial.
+- Connection pool tenant context leakage.
+- RLS policy missing/disabled detection.
+- Runtime role cannot perform DDL.
+- Migration identity permission validation.
+- Concurrent invitation redemption.
+- Duplicate membership prevention.
+
+Distinguish proposed tests from executed tests.
+
+7. DOCUMENTATION DELIVERABLES
+
+Create or update:
+
+- docs/PHASE-1-OWNER-APPROVAL-PACKAGE.md
+- docs/PHASE-1-DEPENDENCY-GATES.md
+- docs/OWNER-DECISION-REVIEW.md
+- docs/DEVELOPMENT-ROADMAP.md
+- DOUBTFLOW-EXECUTION-TRACKER.md
+
+Preserve existing ODR proposals and owner-supplied defaults.
+
+Record the owner's Option A scope selection without converting it into technical decision approval.
+
+8. STRICT RESTRICTIONS
+
+- No backend implementation.
+- No Prisma code generation.
+- No database migrations.
+- No PostgreSQL provisioning.
+- No GCP resources.
+- No paid services.
+- No production deployment.
+- No authentication provider setup.
+- No secret creation or modification.
+- No frontend redesign.
+- No removal of completed work.
+- No fabricated approvals or test evidence.
+
+9. FINAL REPORT
+
+Return:
+
+1. Confirmed Phase 1 scope.
+2. In-scope components.
+3. Deferred components.
+4. Six ODR approval gates.
+5. Dependency graph.
+6. Security test plan.
+7. Documentation changed.
+8. Remaining owner decisions.
+9. Whether implementation authorization is still blocked.
+10. Exact next owner action.
+
+STOP after preparing the documents.
+
+Do not start implementation until the owner separately authorizes it.
