@@ -1,0 +1,165 @@
+I’ll preserve every existing register proposal and add a separate recommendation record, with no approval inference. The review will separate implementation-blocking decisions from later production decisions.
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\OWNER-DECISION-REGISTER.md"
+}
+
+Read , lines 1 to 180
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DEVELOPMENT-ROADMAP.md",
+  "view_range": [
+    1,
+    180
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\DOUBTFLOW-EXECUTION-TRACKER.md"
+}
+
+Read , lines 1 to 180
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\QUESTION-LIFECYCLE.md",
+  "view_range": [
+    1,
+    180
+  ]
+}
+
+Read , lines 176 to 360
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\DATABASE-DESIGN.md",
+  "view_range": [
+    176,
+    360
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\ARCHITECTURE-DECISIONS.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Edit , , , 
+
+The owner review is drafted. I’m validating that all 22 ODR references appear and that no project Markdown links or fences were broken.
+
+Search for `^### ODR-[0-9]{2}`
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors = []
+files = [p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = sum(bool(re.match(r'^\s*([`~]{3,})', line)) for line in text.splitlines())
+    if fences % 2:
+        errors.append(f'{path.relative_to(root)}: unbalanced fences')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if target and not target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            if not (path.parent / target).resolve().exists():
+                errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+Ran terminal command: Set-Location C:\project\Doubtflow; Get-Item 'docs\OWNER-DECISION-REVIEW.md','docs\OWNER-DECISION-REGISTER.md','docs\DEVELOPMENT-ROADMAP.md','DOUBTFLOW-EXECUTION-TRACKER.md' | Select-Object FullName,Length,LastWriteTime
+
+## Final report
+
+### 1. Decisions reviewed
+
+All ODR-01 through ODR-22 were reviewed in `OWNER-DECISION-REVIEW.md`.
+
+The review documents:
+
+- Existing proposal
+- Recommended option
+- Alternatives
+- Technical, security, cost, and operational implications
+- Dependencies
+- Deferral consequences
+- Phase 1 blocking status
+
+No recommendation was converted into an owner approval.
+
+### 2. Critical blocking decisions
+
+Phase 1 must remain blocked until explicit owner decisions cover:
+
+- ODR-01 — Identity provider and session/account lifecycle
+- ODR-02 — Organization provisioning and invitations
+- ODR-03 — Organization role cardinality
+- ODR-10 — Shared-schema RLS trust boundary
+- ODR-11 — Migration identities and rollback controls
+- ODR-12 — Idempotency and retry semantics
+- ODR-05 — Lifecycle transitions and reopen behavior
+
+Additional feature blocks:
+
+- ODR-06 — Class-answer publication
+- ODR-09 — File security
+- ODR-22 — Resume scope
+- ODR-04 — Platform support access
+- ODR-07 and ODR-08 — Real student data, retention, and deletion
+
+### 3. Decision dependencies
+
+Recommended implementation sequence:
+
+1. Identity and sessions
+2. Organization provisioning and membership
+3. Role and permission model
+4. Tenant isolation and RLS
+5. Prisma schema and migrations
+6. API authorization kernel
+7. Question lifecycle and idempotency
+8. File quarantine and scanning
+9. Audit logging
+10. Backend automated and negative isolation tests
+
+Realtime, GCP, load testing, backup restore, billing, custom domains, and external integrations follow the foundational stages.
+
+### 4. Files changed
+
+- Added `OWNER-DECISION-REVIEW.md`
+- Updated `OWNER-DECISION-REGISTER.md`
+- Updated `DEVELOPMENT-ROADMAP.md`
+- Updated `DOUBTFLOW-EXECUTION-TRACKER.md`
+
+Project Markdown validation found 23 documentation files with zero broken project links or unbalanced fences.
+
+### 5. Remaining owner questions
+
+The owner must explicitly approve or change:
+
+- Identity/session strategy
+- Organization bootstrap and invitation rules
+- Role and instructor grant model
+- Tenant isolation residual risk
+- Migration and database deployment controls
+- Retry and retention windows
+- Lifecycle resolve/reopen rules
+- Publication and resume policy
+- File scanning policy
+- Production operations and support access
+
+No backend, migration, database, GCP, infrastructure, or frontend code was changed.
+
+### 6. Readiness recommendation
+
+**NOT READY FOR PHASE 1 IMPLEMENTATION**
+
+Explicit owner decisions and separate Phase 1 authorization are required before implementation begins.
