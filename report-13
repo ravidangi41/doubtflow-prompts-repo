@@ -1,0 +1,431 @@
+I’ll re-run the baseline from clean evidence, inspect the runtime/container options, and stabilize only gaps found; no deferred features or deployment work will be touched.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; Write-Output "node=$(node --version)"; Write-Output "npm=$(npm --version)"; Get-Command node,npm -ErrorAction SilentlyContinue | Select-Object Name,Source
+
+Ran terminal command: Set-Location C:\project\Doubtflow; Get-Content .nvmrc; Get-Content apps/api/package.json; Get-Content apps/web/package.json
+
+Ran terminal command: foreach ($name in 'nvm','fnm','volta','nvs','npx') { $cmd=Get-Command $name -ErrorAction SilentlyContinue; if($cmd){Write-Output "$name=$($cmd.Source)"} }; Get-ChildItem 'C:\Program Files\nodejs' -Filter node.exe -ErrorAction SilentlyContinue | Select-Object FullName
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker --version; docker compose version; docker compose ps
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\identity.ts"
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\app.ts",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 260
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\test\\foundation.test.ts",
+  "view_range": [
+    1,
+    260
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\package.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\package.json"
+}
+
+I’ve identified the concrete stabilization gaps and am prioritizing reproducible Node 24 evidence plus Firebase and test hardening. I’ll use Docker for Node 24 because no local version manager is available.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose run --rm --network doubtflow_default -v C:/project/Doubtflow:/workspace -w /workspace node:24-alpine sh -lc 'node --version && npm --version && npm ci && npm run prisma:generate --workspace @doubtflow/api'
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker run --rm --network doubtflow_default -v C:/project/Doubtflow:/workspace -w /workspace node:24-alpine sh -lc 'node --version && npm --version && npm ci && npm run prisma:generate --workspace @doubtflow/api'
+
+The stabilization pass found implementation details worth hardening: identity linking, explicit Firebase claim checks, mock isolation, tenant transaction tests, and role migration ownership. I’m applying those surgical changes without touching deferred product features.
+
+Edit , , , 
+
+Read , lines 85 to 180
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\identity.ts",
+  "view_range": [
+    85,
+    180
+  ]
+}
+
+Read , lines 180 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\identity.ts",
+  "view_range": [
+    180,
+    220
+  ]
+}
+
+Read , lines 220 to 260
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\identity.ts",
+  "view_range": [
+    220,
+    260
+  ]
+}
+
+Edit , 
+
+Read , lines 85 to 145
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\app.ts",
+  "view_range": [
+    85,
+    145
+  ]
+}
+
+Edit , , 
+
+Edit 
+
+Edit , , 
+
+The stabilization pass is adding a few concrete security assertions: Firebase claims, provider identity linking, migration ownership, append-only audit grants, and `/me` membership visibility through a separate user-context RLS policy.
+
+Edit 
+
+Edit , 
+
+Edit , 
+
+Read Terminal
+Completed with input: {
+  "shellId": "178",
+  "delay": 0
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "178",
+  "delay": 30
+}
+
+Node 24.24.0 and npm 11.21.3 have passed clean install and Prisma generation in Docker. I’m correcting the migration reset and hardening tests now, then will rerun Node 24 against PostgreSQL 16.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run db:reset; for ($i=0;$i -lt 30;$i++){docker compose exec -T postgres pg_isready -U postgres -d doubtflow 2>$null;if($LASTEXITCODE -eq 0){break};Start-Sleep -Seconds 2}; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+Tool execution failed with exit code 1
+
+The Node 24 bind mount contaminated the host `node_modules` with Linux binaries. I’m restoring a clean Windows install before continuing, then I’ll isolate all Node 24 validation in a container copy.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm ci
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run prisma:generate --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { npm run migrate:deploy --workspace @doubtflow/api }; exit $LASTEXITCODE
+Tool execution failed with exit code 1
+
+The reset replay exposed a real migration-ownership defect: `df_owner` could not create in `public` after migration files began using `SET ROLE`. I’m fixing the role bootstrap grant and rerunning clean replay.
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run db:reset; for ($i=0;$i -lt 30;$i++){docker compose exec -T postgres pg_isready -U postgres -d doubtflow 2>$null;if($LASTEXITCODE -eq 0){break};Start-Sleep -Seconds 2}; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+
+The clean replay now passes all four migrations. I’m rerunning the 12+ test suite and checking role/migration/RLS behavior on the hardened database.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run prisma:generate --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { npm run build --workspace @doubtflow/api }; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+Tool execution failed with exit code 2
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U postgres -d doubtflow -c "SELECT rolname,rolsuper,rolbypassrls,rolinherit FROM pg_roles WHERE rolname LIKE 'df_%' ORDER BY rolname;"
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U postgres -d doubtflow -c "SELECT c.relname,r.rolname,c.relrowsecurity,c.relforcerowsecurity FROM pg_class c JOIN pg_roles r ON r.oid=c.relowner WHERE c.relname IN ('Organization','Membership','OrganizationInvitation','AuditLog','User','IdentityProvider','Session','PlatformRoleGrant') ORDER BY c.relname;"
+
+Read , lines 76 to 106
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\identity.ts",
+  "view_range": [
+    76,
+    106
+  ]
+}
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run prisma:generate --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { npm run build --workspace @doubtflow/api }; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+
+Before Node 24 validation, I’m resetting PostgreSQL once more so the Node 24 container performs clean migration replay and all API tests over the Docker network.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run db:reset; for ($i=0;$i -lt 30;$i++){docker compose exec -T postgres pg_isready -U postgres -d doubtflow 2>$null;if($LASTEXITCODE -eq 0){break};Start-Sleep -Seconds 2}; docker run --rm --network doubtflow_default -v C:/project/Doubtflow:/source:ro node:24-alpine sh -lc 'cp -a /source/. /workspace-does-not-exist 2>/dev/null || true'
+
+Read Terminal
+Completed with input: {
+  "shellId": "187",
+  "delay": 30
+}
+
+Stop Terminal Session
+Completed with input: {
+  "shellId": "187"
+}
+
+Ran terminal command: docker run --rm --network doubtflow_default -v C:/project/Doubtflow:/source:ro node:24-alpine sh -lc 'mkdir -p /workspace && cp -a /source/. /workspace/ && cd /workspace && node --version && npm --version && npm ci && npm run prisma:generate --workspace @doubtflow/api && DATABASE_URL="postgresql://postgres:postgres@postgres:5432/doubtflow?schema=public" npm run migrate:deploy --workspace @doubtflow/api && TEST_DATABASE_ROOT_URL="postgresql://postgres:postgres@postgres:5432/doubtflow" TEST_DATABASE_API_URL="postgresql://df_api:api@postgres:5432/doubtflow" TEST_DATABASE_MIGRATOR_URL="postgresql://df_migrator:migrator@postgres:5432/doubtflow" DATABASE_URL="postgresql://postgres:postgres@postgres:5432/doubtflow?schema=public" DATABASE_API_URL="postgresql://df_api:api@postgres:5432/doubtflow?schema=public" npm run test:api && npm run build --workspace @doubtflow/api && npm run typecheck --workspace @doubtflow/web && npm test --workspace @doubtflow/web && npm run build --workspace @doubtflow/web'
+
+Node 24.24.0 validation passed cleanly for install, Prisma generation, migration replay, 13 API tests, 9 frontend tests, and frontend build. I’m preserving the complete npm audit JSON and mapping the remaining advisories now.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $auditFile='C:\Users\RUBY\.copilot\session-state\dee026cf-e081-43c1-a72e-fbbe229cfe10\files\npm-audit.json'; npm audit --json *> $auditFile; if (Test-Path $auditFile) { node -e "const fs=require('fs');const x=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify({auditReportVersion:x.auditReportVersion,metadata:x.metadata,vulnerabilities:Object.entries(x.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,via:v.via,nodes:v.nodes,effects:v.effects,fixAvailable:v.fixAvailable}))},null,2)" $auditFile"
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $auditFile='C:\Users\RUBY\.copilot\session-state\dee026cf-e081-43c1-a72e-fbbe229cfe10\files\npm-audit.json'; npm audit --json > $auditFile; $auditExit=$LASTEXITCODE; node -e "const fs=require('fs');const x=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));console.log(JSON.stringify({auditReportVersion:x.auditReportVersion,metadata:x.metadata,vulnerabilities:Object.entries(x.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,via:v.via,nodes:v.nodes,effects:v.effects,fixAvailable:v.fixAvailable}))},null,2)" $auditFile; Write-Output "AUDIT_EXIT=$auditExit"
+
+Ran terminal command: node -e "const fs=require('fs');const x=JSON.parse(fs.readFileSync('C:/Users/RUBY/.copilot/session-state/dee026cf-e081-43c1-a72e-fbbe229cfe10/files/npm-audit.json','utf8'));console.log(JSON.stringify({auditReportVersion:x.auditReportVersion,metadata:x.metadata,vulnerabilities:Object.entries(x.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,via:v.via,nodes:v.nodes,effects:v.effects,fixAvailable:v.fixAvailable}))},null,2))"
+
+I’ve got the Node 24 evidence and complete audit findings. Before documentation, I’m tightening the final test set with explicit missing-Firebase configuration and audit-record assertions.
+
+Edit , 
+
+Edit 
+
+Edit 
+
+I’ve added explicit Firebase configuration and audit assertions. I’m running the final host suite once more, then documenting exact statuses and dependency findings.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run prisma:generate --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { npm run build --workspace @doubtflow/api }; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $auditFile='C:\Users\RUBY\.copilot\session-state\dee026cf-e081-43c1-a72e-fbbe229cfe10\files\npm-audit-final.json'; npm audit --json > $auditFile; $auditExit=$LASTEXITCODE; Write-Output "AUDIT_EXIT=$auditExit"
+
+I’m rerunning the containerized Node 24 matrix once more against the final source, including the two added security assertions, so the compatibility evidence matches the final code.
+
+Ran terminal command: docker run --rm --network doubtflow_default -v C:/project/Doubtflow:/source:ro node:24-alpine sh -lc 'mkdir -p /workspace && cp -a /source/. /workspace/ && cd /workspace && node --version && npm --version && npm ci && npm run prisma:generate --workspace @doubtflow/api && DATABASE_URL="postgresql://postgres:postgres@postgres:5432/doubtflow?schema=public" npm run migrate:deploy --workspace @doubtflow/api && TEST_DATABASE_ROOT_URL="postgresql://postgres:postgres@postgres:5432/doubtflow" TEST_DATABASE_API_URL="postgresql://df_api:api@postgres:5432/doubtflow" TEST_DATABASE_MIGRATOR_URL="postgresql://df_migrator:migrator@postgres:5432/doubtflow" DATABASE_URL="postgresql://postgres:postgres@postgres:5432/doubtflow?schema=public" DATABASE_API_URL="postgresql://df_api:api@postgres:5432/doubtflow?schema=public" npm run test:api && npm run build --workspace @doubtflow/api && npm run typecheck --workspace @doubtflow/web && npm test --workspace @doubtflow/web && npm run build --workspace @doubtflow/web'
+
+The final Node 24 matrix passes. I’m recording the exact runtime, audit residual, Firebase mock/live boundary, and PostgreSQL hardening evidence in the project governance files.
+
+Edit , 
+
+"Apply Patch" failed
+Completed with input: {"path":"C:\\project\\Doubtflow\\apps\\api\\README.md"}
+Tool execution failed: Error: Failed to find expected lines in C:\project\Doubtflow\docs\TESTING-STRATEGY.md:
+The complete audit ... 
+
+Read , lines 1 to 40
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\TESTING-STRATEGY.md",
+  "view_range": [
+    1,
+    40
+  ]
+}
+
+Edit 
+
+Edit 
+
+Search for `5 focused|9/9|11/11|14/14|Node 26|Node 24|0 vulnerabilities|0 vul`
+
+"Apply Patch" failed
+Completed with input: "*** Begin Patch\n*** Update File: C:\\project\\Doubtflow\\DOUBTFLOW-EXECUTION-TRACKER.md\n@@\n-- `npm audit`: passed with 0 vulnerabilities.\n+- `npm audit`: FAILED with 4 high-severity Prisma CLI transitive findings.\n@@\n-- `npm audit`: passed, 0 vulnerabilities.\n+- `npm audit`: FAILED with 4 high-severity Prisma CLI transitive findings.\n@@\n-- API suite: 11/11 tests.\n+- API suite: 14/14 tests.\n*** End Patch\n"
+Tool execution failed: Failed to apply patch: Error: Failed to find expected lines in C:\project\Doubtflow\DOUBTFLOW-EXECUTION-TRACKER.md:
+- API suite: 11/11 tests.
+
+Read , lines 20 to 45
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\DOUBTFLOW-EXECUTION-TRACKER.md",
+  "view_range": [
+    20,
+    45
+  ]
+}
+
+Edit 
+
+Edit 
+
+Edit 
+
+Search for `5 focused|11/11|0 vulnerabilities|Node.js 24 compatibility|NOT VERIFIED`
+
+Edit , 
+
+Edit 
+
+Edit 
+
+Edit 
+
+Edit 
+
+Ran terminal command: Copy-Item 'C:\Users\RUBY\.copilot\session-state\dee026cf-e081-43c1-a72e-fbbe229cfe10\files\npm-audit-final.json' 'C:\project\Doubtflow\docs\npm-audit-final.json'
+
+Edit 
+
+I’ve documented Node 24, Firebase, RLS, and npm audit residual risk. I’m doing one final post-hardening local startup/health smoke test and then stopping it.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:NODE_ENV='development'; $env:IDENTITY_ADAPTER='mock'; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; $env:DATABASE_API_URL='postgresql://df_api:[api@127.0.0.1](mailto:api@127.0.0.1):5433/doubtflow?schema=public'; $env:DF_DEV_BOOTSTRAP_TOKEN='test-bootstrap-token-32'; $env:DF_MOCK_PLATFORM_SUBJECTS='platform-one'; npm run start --workspace @doubtflow/api
+
+Read Terminal
+Completed with input: {
+  "shellId": "198",
+  "delay": 5
+}
+
+Ran terminal command: $health=Invoke-RestMethod -Uri http://127.0.0.1:3001/api/v1/health; $h=@{'x-doubtflow-dev-bootstrap'='test-bootstrap-token-32'}; $session=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/dev/session -Headers $h -ContentType 'application/json' -Body (@{subject='hardening-final';email='[hardening@example.com](mailto:hardening@example.com)';displayName='Hardening Final'}|ConvertTo-Json) -SessionVariable sv; [pscustomobject]@{health=$health;sessionProvider=$session.provider;liveFirebase=$session.liveFirebase} | ConvertTo-Json -Compress
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'dist/server.js|apps\\api' } | Select-Object ProcessId,CommandLine
+
+Ran terminal command: Stop-Process -Id 569468
+
+`Start hardened API build locally for final smoke test` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "198",
+  "delay": 0
+}
+
+The post-hardening smoke test passed and the server was stopped. I’m running one final Markdown consistency check and recording the exact last evidence.
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors = []
+files = [p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = sum(bool(re.match(r'^\s*([`~]{3,})', line)) for line in text.splitlines())
+    if fences % 2:
+        errors.append(f'{path.relative_to(root)}: unbalanced fences')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if target and not target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            if not (path.parent / target).resolve().exists():
+                errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+Record stabilization completion
+Completed with input: {
+  "description": "Record stabilization completion",
+  "query": "INSERT OR REPLACE INTO todos (id,title,description,status) VALUES ('stabilization-hardening','Completed stabilization hardening','Node 24 Docker matrix, Firebase boundary, PostgreSQL RLS hardening, dependency audit preservation, and final regression checks completed','done')"
+}
+
+## Executive status
+
+Stabilization and security hardening completed for local Foundation First scope.
+
+- Node.js 24.24.0: **PASSED**
+- API build: **PASSED**
+- API tests: **14/14 PASSED**
+- Frontend typecheck: **PASSED**
+- Frontend tests: **9/9 PASSED**
+- Frontend production build: **PASSED**
+- PostgreSQL migrations: **4 migrations applied and replayed**
+- PostgreSQL RLS and isolation: **PASSED**
+- Live Firebase: **NOT VERIFIED**
+- Production readiness: **NOT READY**
+
+## Node.js 24 compatibility
+
+Verified using Docker:
+
+- Node.js `24.24.0`
+- npm `11.21.3`
+- Clean `npm ci`
+- Prisma 6.19.3 generation
+- Migration deployment
+- API build and 14 tests
+- Frontend typecheck and 9 tests
+- Frontend production build
+
+Host Node.js 26.13.1/npm 11.20.0 checks also passed but do not replace Node 24 evidence.
+
+## Dependency audit
+
+Final `npm audit --json` exit: `1`
+
+Four high findings remain:
+
+- `deepmerge-ts@7.1.5`
+  - Advisory: `GHSA-ggr8-5vv4-36mx`
+  - Affected: `<8.0.0`
+- `effect@3.21.0`
+  - Advisory: `GHSA-7589-6fvf-x4pw`
+  - Affected: `<=3.22.0`
+- `@prisma/config@6.19.3`
+  - Transitive advisory chain
+- `prisma@6.19.3`
+  - Affected Prisma range includes the installed 6.x CLI
+
+No safe fix was established without a major Prisma upgrade. Prisma 6.19.3 remains pinned because migration compatibility was verified.
+
+Complete machine-readable result:
+
+- `npm-audit-final.json`
+- `DEPENDENCY-AUDIT.md`
+
+## Firebase
+
+- Mock adapter is blocked by production configuration.
+- Missing Firebase project or credential settings fail configuration validation.
+- Firebase uses `verifyIdToken(token, true)`.
+- Project audience, issuer, verified email and expiry claims are checked.
+- Firebase UID is only a provider subject.
+- Internal users receive separately generated UUIDs.
+- Live Firebase verification remains blocked by unavailable credentials.
+
+## PostgreSQL and security
+
+Passed:
+
+- Missing and malformed tenant context denial.
+- Cross-tenant read/write denial.
+- Pooled tenant-context cleanup.
+- Runtime DDL denial.
+- Migrator `NOINHERIT/NOSUPERUSER/NOBYPASSRLS`.
+- `FORCE RLS` policies.
+- Append-only audit privileges.
+- Invitation and redeemed-membership tenant checks.
+- Concurrent invitation redemption.
+- Duplicate pending invitations.
+- Revoked, expired and replayed invitation behavior.
+
+Residual runtime compromise remains documented: RLS does not protect against arbitrary SQL or an attacker able to set another tenant context.
+
+## Final validation commands
+
+- `docker run ... node:24-alpine ... npm ci`
+- `npm run prisma:generate --workspace @doubtflow/api`
+- `npm run migrate:deploy --workspace @doubtflow/api`
+- `npm run test:api`
+- `npm run build --workspace @doubtflow/api`
+- `npm run typecheck`
+- `npm test`
+- `npm run build`
+- `npm audit --json`
+
+## Files changed
+
+- `identity.ts`
+- `config.ts`
+- `foundation.test.ts`
+- `foundation_security_hardening migration`
+- `DEPENDENCY-AUDIT.md`
+- `DOUBTFLOW-EXECUTION-TRACKER.md`
+- `SECURITY-ARCHITECTURE.md`
+- `TESTING-STRATEGY.md`
+- `README.md`
+- `apps/api/README.md`
+
+Production deployment, production credentials, paid infrastructure, question workflows and real student data were not used.
