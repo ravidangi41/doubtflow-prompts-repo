@@ -1,0 +1,218 @@
+DOUBTFLOW — PHASE 1 STABILIZATION & SECURITY HARDENING
+
+You are continuing the existing DoubtFlow project.
+
+1. Current verified baseline
+
+Phase 1 — Foundation First has been implemented locally.
+
+Reported baseline:
+
+- API build passed.
+- API tests: 11/11 passed.
+- Frontend typecheck passed.
+- Frontend tests: 9/9 passed.
+- Frontend production build passed.
+- Three PostgreSQL migrations applied successfully.
+- PostgreSQL RLS and cross-tenant tests passed.
+- Runtime DDL denial passed.
+- Concurrent invitation redemption passed.
+- Local health and mock-session smoke tests passed.
+
+Known limitations:
+
+- Node.js 26.13.1 was used; Node.js 24 compatibility is unverified.
+- Live Firebase credentials are not configured.
+- npm audit reports four high-severity Prisma CLI transitive advisories.
+- Prisma 6.19.3 is currently retained because migration compatibility was established on this version.
+- Production is NOT READY.
+
+Treat these as reported baseline evidence. Re-run checks where necessary; do not assume they still pass.
+
+2. Objective
+
+Perform a stabilization and security-hardening pass without expanding product scope.
+
+Do not restart or rebuild completed Phase 1 modules.
+
+Do not implement deferred features.
+
+3. Workstream A — Node.js 24 compatibility
+
+1. Inspect ".nvmrc", root "package.json", workspace manifests and lockfile.
+2. Determine the exact Node.js 24 target.
+3. Run a clean dependency installation under Node.js 24.
+4. Run Prisma generation.
+5. Run API build and tests.
+6. Run frontend typecheck, tests and production build.
+7. Run migration deployment against a disposable PostgreSQL database.
+8. Record exact runtime versions and command outcomes.
+
+If Node.js 24 is unavailable, report BLOCKED. Do not claim compatibility.
+
+4. Workstream B — Dependency and npm audit
+
+1. Run "npm audit --json" and preserve the complete findings.
+2. Identify all four Prisma CLI transitive advisories by package, installed version, affected range, severity and advisory identifier.
+3. Check whether patched compatible releases exist.
+4. Determine whether the issue is fixable without a Prisma major upgrade.
+5. Never force an incompatible "overrides" entry.
+6. Never leave root-level extraneous dependencies or inconsistent workspace declarations.
+7. Keep Prisma CLI and @prisma/client versions aligned.
+8. If a safe fix is unavailable, retain the tested toolchain and document the residual risk with evidence.
+
+Do not describe an audit as clean unless "npm audit" actually exits successfully with zero findings.
+
+5. Workstream C — Firebase identity boundary
+
+Review:
+
+- Provider adapter.
+- Firebase Admin initialization.
+- Token verification.
+- Issuer and audience validation.
+- Expiration and relevant claims.
+- Internal user resolution.
+- Session creation and revocation.
+- Provider identity linking.
+- Mock adapter isolation.
+
+Ensure:
+
+- Mock authentication cannot run in production.
+- Missing or invalid Firebase configuration fails closed.
+- A Firebase UID is not used as the internal primary user ID.
+- No token, secret or sensitive authentication data is logged.
+- Tests cover invalid, expired and incorrectly scoped tokens.
+
+Do not claim live Firebase integration without actual credentials and successful verification.
+
+6. Workstream D — PostgreSQL security review
+
+Review:
+
+- Runtime database identity.
+- Migration database identity.
+- Role memberships and SET ROLE permissions.
+- NOINHERIT, NOSUPERUSER and NOBYPASSRLS.
+- Forced RLS policies.
+- Transaction-local tenant context.
+- Connection pooling and transaction cleanup.
+- Tenant-aware foreign keys.
+- Runtime DDL restrictions.
+- Migration rollback and clean replay.
+
+Add or improve tests where justified.
+
+Explicitly analyze the residual risk of a compromised runtime executing arbitrary SQL and setting tenant context.
+
+Do not claim RLS is an absolute security boundary.
+
+7. Workstream E — Authorization and invitation safety
+
+Verify:
+
+- Platform-only organization provisioning.
+- Organization-scoped membership authorization.
+- No self-assigned privileged roles.
+- Organization-admin role protection.
+- Hashed, single-use invitation tokens.
+- Expiry and revocation.
+- Duplicate pending invitation prevention.
+- Atomic redemption.
+- Concurrent redemption conflict handling.
+- Audit record creation.
+
+Do not expand ODR-12 beyond invitation and membership write safety.
+
+8. Workstream F — Regression and documentation
+
+Run the complete available test suite.
+
+Verify:
+
+- API.
+- Frontend.
+- Prisma generation.
+- Migration replay.
+- Tenant isolation.
+- Local startup and health check.
+
+Update:
+
+- "DOUBTFLOW-EXECUTION-TRACKER.md"
+- "README.md"
+- "apps/api/README.md"
+- Relevant security and dependency documentation.
+
+Every completion claim must include actual command output or a test reference.
+
+Clearly distinguish:
+
+- PASSED
+- FAILED
+- BLOCKED
+- NOT VERIFIED
+- NOT APPLICABLE
+
+9. Scope restrictions
+
+Do NOT implement:
+
+- Question lifecycle or question retry windows.
+- Class answers.
+- Resume uploads.
+- Realtime.
+- Billing.
+- Custom domains.
+- External integrations.
+- Production GCP infrastructure.
+- Production deployment.
+
+Do not change approved ODR scope or silently approve deferred decisions.
+
+Do not use real student data.
+
+10. Safety and execution permissions
+
+You may:
+
+- Modify local source code and tests.
+- Update local documentation.
+- Use disposable local PostgreSQL databases.
+- Run local Docker services.
+- Install compatible dependencies.
+- Generate Prisma clients and run local migrations.
+- Execute automated tests and security checks.
+
+You may NOT:
+
+- Deploy to production.
+- Modify production databases.
+- Provision paid infrastructure.
+- Use production credentials.
+- Publish services publicly.
+- Delete production data.
+- Change production authentication or access settings.
+
+Stop and report before any operation outside these boundaries.
+
+11. Final deliverable
+
+Return a factual report containing:
+
+1. Executive status.
+2. Node.js 24 compatibility result.
+3. Dependency audit findings.
+4. Firebase verification result.
+5. PostgreSQL/RLS security findings.
+6. Invitation and authorization test results.
+7. Full API/frontend test results.
+8. Files changed.
+9. Remaining risks and blockers.
+10. Exact commands and evidence.
+11. Production readiness decision.
+
+Do not report success based on intentions or planned commands.
+
+The goal is a stable, reproducible, locally verified Foundation First release — not an unsupported production-ready claim.
