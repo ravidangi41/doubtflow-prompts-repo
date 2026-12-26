@@ -1,0 +1,117 @@
+DOUBTFLOW — SECURITY REMEDIATION PHASE 1
+
+The independent security review is complete.
+
+Source code must now be remediated based on confirmed findings in:
+
+"docs/PHASE-1-INDEPENDENT-SECURITY-REVIEW.md"
+
+Stage 1 — Finding reconciliation
+
+Before changing code:
+
+1. Read the complete independent security review.
+2. Extract all findings and their IDs, severities, affected files and evidence.
+3. Separate confirmed vulnerabilities from suspected risks and unverified controls.
+4. Identify any finding that is incorrectly classified or lacks reproducible evidence.
+5. Resolve the staging NO-GO verdict against the actual Critical/High finding list.
+6. Create "docs/PHASE-1-SECURITY-REMEDIATION-TRACKER.md".
+
+Do not invent findings or silently downgrade severity.
+
+Stage 2 — Remediate confirmed security weaknesses
+
+Prioritize:
+
+1. Production mock-authentication isolation.
+2. Firebase token revocation and server-session lifecycle.
+3. CSRF and Origin protection for cookie-authenticated requests.
+4. Invitation token exposure, hashing and replay protection.
+5. Least-privilege runtime access to global identity/session tables.
+6. Authentication and invitation rate limiting.
+7. Dependency vulnerability exposure.
+
+Preserve provider-neutral identity architecture.
+
+Do not introduce live Firebase requirements into local development tests.
+
+Stage 3 — PostgreSQL security
+
+Verify:
+
+- Runtime and migration role boundaries.
+- Global table access.
+- RLS coverage.
+- Audit immutability.
+- Transaction-local tenant context.
+- Connection pooling cleanup.
+- Role membership and SET ROLE.
+- Tenant-aware foreign keys.
+
+Do not claim RLS prevents a compromised runtime from selecting another tenant context.
+
+Stage 4 — Regression tests
+
+Add tests for:
+
+- Mock adapter rejected in production.
+- Revoked Firebase identity.
+- Expired/revoked application sessions.
+- Cross-origin state-changing requests.
+- Missing and invalid Origin.
+- Invitation token leakage.
+- Duplicate and concurrent invitation redemption.
+- Unauthorized global-table access.
+- Privilege escalation.
+- Rate-limit behavior.
+
+Use real disposable PostgreSQL for database security tests.
+
+Stage 5 — Dependency remediation
+
+Inspect all four npm audit findings.
+
+Determine:
+
+- Production versus development exposure.
+- Affected dependency paths.
+- Patched compatible versions.
+- Whether a Prisma upgrade is genuinely required.
+
+Do not force incompatible dependency overrides.
+
+Execution boundaries
+
+Authorized:
+
+- Local source changes.
+- Local tests.
+- Disposable PostgreSQL.
+- Local Docker.
+- Documentation updates.
+
+Not authorized:
+
+- Production deployment.
+- Production database changes.
+- Paid infrastructure.
+- Production credentials.
+- Public exposure.
+- Deferred product features.
+
+Final evidence
+
+Return:
+
+1. Original finding ID.
+2. Remediation performed.
+3. Files changed.
+4. Tests added.
+5. Exact test results.
+6. Remaining risks.
+7. Updated staging decision.
+8. Updated production-readiness decision.
+
+Do not declare a finding fixed without a regression test or direct verification.
+
+Do not start Phase 2.
