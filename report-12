@@ -1,0 +1,569 @@
+The implementation is largely present. I’m finishing the remaining verification pass: backend audit, frontend regression, local server startup, migration status, and documentation evidence.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm audit
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+Tool execution failed with exit code -4058
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose ps
+
+Search for `PENDING OWNER APPROVAL|APPROVED FOR FOUNDATION FIRST|PENDING|BLOCKED`
+
+One validation command hit the known Windows `COMSPEC` environment issue, not a code failure. I’m rerunning it with the command shell explicitly set, and I’m checking whether dependency upgrades can remove the audit findings without destabilizing Prisma.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install @prisma/client@latest firebase-admin@latest; npm install --save-dev prisma@latest
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\package.json"
+}
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls prisma @prisma/client firebase-admin --depth=0
+
+The latest packages were installed at the root instead of the API workspace because of workspace resolution. I’m correcting the workspace manifest explicitly, then checking whether Prisma 8 migration generation remains compatible.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install --workspace @doubtflow/api @prisma/[client@8.0.1](mailto:client@8.0.1) [firebase-admin@14.7.0](mailto:firebase-admin@14.7.0); npm install --workspace @doubtflow/api --save-dev [prisma@8.0.1](mailto:prisma@8.0.1)
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls prisma @prisma/client firebase-admin --depth=0
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm audit
+Tool execution failed with exit code 1
+
+I’m keeping Prisma 6.19.3 because the tested migration behavior is established, but upgrading Firebase Admin to 14.7.0 should remove the vulnerable UUID chain. I’ll rerun the API suite after the upgrade.
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm audit fix
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls tar --all
+
+The remaining audit finding comes from an extraneous root Prisma 8 install, not the API workspace. I’m pruning it and rechecking the workspace dependency tree.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm prune
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls prisma @prisma/client firebase-admin tar --depth=3
+
+I found the dependency tree still contains root-level extraneous Prisma/Firebase packages. I’m removing only the root copies, preserving workspace API dependencies.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm uninstall --no-save prisma @prisma/client firebase-admin
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls prisma @prisma/client firebase-admin tar --depth=2
+
+Ran terminal command: npm view tar version
+
+The remaining high finding is constrained by Prisma tooling’s tar dependency. I’m adding a workspace-level tar override to the patched 8.2.1 release and will verify the migration/build/tests afterward.
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install
+
+The dependency override removed the audit findings. I’m rerunning migration, API build/tests, frontend regression, and a live local server check against the final dependency graph.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run build --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+Tool execution failed with exit code 2
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+Tool execution failed with exit code 2
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm audit
+
+The tar override exposed an incompatible mixed Prisma 6/8 toolchain. I’m restoring a single Prisma 6.19.3 client/CLI pair and removing the mixed hoisted copy before rerunning tests.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install --workspace @doubtflow/api [prisma@6.19.3](mailto:prisma@6.19.3) @prisma/[client@6.19.3](mailto:client@6.19.3)
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls prisma @prisma/client firebase-admin --depth=1
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\package.json"
+}
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm audit
+Tool execution failed with exit code 1
+
+I’m inspecting the lockfile entries for the remaining root Prisma 7/8 copies. The API workspace itself is correctly pinned to Prisma 6.19.3, so I’ll remove only stale lock/workspace roots if they are not declared.
+
+Search for `node_modules/@prisma/client|node_modules/prisma`
+
+Read , lines 1 to 80
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\package-lock.json",
+  "view_range": [
+    1,
+    80
+  ]
+}
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm pkg get dependencies devDependencies overrides
+
+I found stale root-level declarations in `package.json` and `package-lock.json` from earlier dependency experiments. I’m removing those declarations and regenerating the lockfile so Prisma 6 remains workspace-local.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm pkg delete dependencies devDependencies; npm install
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls prisma @prisma/client firebase-admin --depth=1
+
+Read , lines 1 to 40
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\package-lock.json",
+  "view_range": [
+    1,
+    40
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\package.json"
+}
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm audit
+Tool execution failed with exit code 1
+
+The audit now isolates four Prisma CLI transitive vulnerabilities. I’m checking patched transitive versions and may override them; if the override is not compatible, I’ll leave Prisma 6 and record the audit limitation rather than destabilize migrations.
+
+Ran terminal command: npm view deepmerge-ts version
+
+Ran terminal command: npm view effect version
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls deepmerge-ts effect --all
+
+`Check latest deepmerge-ts version` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "140",
+  "delay": 0
+}
+
+`Check latest effect version` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "141",
+  "delay": 0
+}
+
+`Inspect vulnerable transitive dependency versions` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "142",
+  "delay": 0
+}
+
+I found the vulnerable transitive versions are pinned below patched releases. I’ll probe the nearest patched majors for compatibility rather than forcing Prisma 8.
+
+Ran terminal command: npm view [deepmerge-ts@8.0.0](mailto:deepmerge-ts@8.0.0) version
+
+Ran terminal command: npm view [effect@3.22.1](mailto:effect@3.22.1) version
+
+`Check deepmerge-ts 8.0.0 availability` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "143",
+  "delay": 0
+}
+
+`Check effect 3.22.1 availability` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "144",
+  "delay": 0
+}
+
+Edit 
+
+I’ve applied the nearest patched transitive overrides. I’m validating them through Prisma generation and migration deployment before accepting the dependency state.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install; npm audit
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; npm ls deepmerge-ts effect --all
+Tool execution failed with exit code 1
+
+The nearest transitive overrides are marked invalid by npm and do not replace the nested Prisma packages safely. I’m removing those two overrides, retaining Prisma 6.19.3, and recording the four CLI findings rather than forcing a breaking Prisma upgrade.
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install
+
+The dependency graph is back to a single, tested Prisma 6.19.3 toolchain. I’m rerunning migration, API build/tests, and frontend checks now; the remaining audit findings are CLI transitive advisories and will be recorded explicitly.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run prisma:generate --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { npm run build --workspace @doubtflow/api }; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+
+The final build and test pass is clean. I’m starting the API once more for a live health/session smoke check, then I’ll stop it and record exact evidence.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:NODE_ENV='development'; $env:IDENTITY_ADAPTER='mock'; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; $env:DATABASE_API_URL='postgresql://df_api:[api@127.0.0.1](mailto:api@127.0.0.1):5433/doubtflow?schema=public'; $env:DF_DEV_BOOTSTRAP_TOKEN='test-bootstrap-token-32'; $env:DF_MOCK_PLATFORM_SUBJECTS='platform-one'; npm run dev --workspace @doubtflow/api
+
+Read Terminal
+Completed with input: {
+  "shellId": "151",
+  "delay": 5
+}
+
+Ran terminal command: $health=Invoke-RestMethod -Uri http://127.0.0.1:3001/api/v1/health; $h=@{'x-doubtflow-dev-bootstrap'='test-bootstrap-token-32'}; $session=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/dev/session -Headers $h -ContentType 'application/json' -Body (@{subject='platform-one';email='[platform@example.com](mailto:platform@example.com)';displayName='Platform One'}|ConvertTo-Json) -SessionVariable sv; $org=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/organizations -WebSession $sv -ContentType 'application/json' -Body (@{name='Northstar Learning';slug='northstar-live-smoke'}|ConvertTo-Json); $me=Invoke-RestMethod -Uri http://127.0.0.1:3001/api/v1/me -WebSession $sv; [pscustomobject]@{health=$health;session=$session;organization=$org;meMembershipCount=$me.memberships.Count} | ConvertTo-Json -Depth 5 -Compress
+
+Ran terminal command: $h=@{'x-doubtflow-dev-bootstrap'='test-bootstrap-token-32'}; $platformSession=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/dev/session -Headers $h -ContentType 'application/json' -Body (@{subject='platform-one';email='[platform@example.com](mailto:platform@example.com)';displayName='Platform One'}|ConvertTo-Json) -SessionVariable platformSv; $org=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/organizations -WebSession $platformSv -ContentType 'application/json' -Body (@{name='Smoke Academy';slug='smoke-academy'}|ConvertTo-Json); $invite=Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:3001/api/v1/organizations/$($org.id)/invitations" -WebSession $platformSv -ContentType 'application/json' -Body (@{email='[student@example.com](mailto:student@example.com)';role='STUDENT';expiresInMinutes=60}|ConvertTo-Json); $student=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/dev/session -Headers $h -ContentType 'application/json' -Body (@{subject='student-smoke';email='[student@example.com](mailto:student@example.com)';displayName='Student Smoke'}|ConvertTo-Json) -SessionVariable studentSv; $redeem=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/invitations/redeem -WebSession $studentSv -ContentType 'application/json' -Body (@{organizationId=$org.id;invitationToken=$invite.invitationToken;email='[student@example.com](mailto:student@example.com)'}|ConvertTo-Json); $me=Invoke-RestMethod -Uri http://127.0.0.1:3001/api/v1/me -WebSession $studentSv; [pscustomobject]@{organizationId=$org.id;invitationStatus=$invite.status;redeemed=$redeem;membershipCount=$me.memberships.Count} | ConvertTo-Json -Depth 5 -Compress
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'tsx.*watch src/server|--require.*tsx' } | Select-Object ProcessId,ParentProcessId,CommandLine
+
+Ran terminal command: $ids=@(452872,455460,380440); foreach($id in $ids){Stop-Process -Id $id -ErrorAction SilentlyContinue}; Start-Sleep -Seconds 2
+
+I’m tightening one foundation edge before closing: prevent a second active pending invitation for the same organization/email, while preserving the existing invitation lifecycle and audit behavior.
+
+Edit 
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run build --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm audit
+Tool execution failed with exit code 1
+
+I’m synchronizing the governance and README files with the executable evidence: local Foundation First completed, production not ready, mock Firebase clearly identified, and the Prisma CLI audit findings recorded.
+
+Edit , , , 
+
+Search for `PENDING OWNER APPROVAL|PASSED FOR LOCAL FOUNDATION|LOCAL IMPLEMENTATION AUTHO...`
+
+Edit 
+
+Edit , 
+
+I’m doing a clean disposable-database reset now, then reapplying all three migrations and rerunning the 11 API tests. This gives a stronger migration and RLS result than reusing the smoke container state.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run db:reset; if ($LASTEXITCODE -eq 0) { docker compose exec -T postgres pg_isready -U postgres -d doubtflow }; if ($LASTEXITCODE -eq 0) { $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api }; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+Tool execution failed with exit code 2
+
+The reset removed the old volume and started a fresh container; the immediate readiness probe ran too early. I’m waiting for health, then reapplying migrations and tests.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose ps; for ($i=0;$i<30;$i++){ docker compose exec -T postgres pg_isready -U postgres -d doubtflow 2>$null; if ($LASTEXITCODE -eq 0){ break }; Start-Sleep -Seconds 2 }; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { docker compose exec -T postgres psql -U postgres -d doubtflow -c "ALTER ROLE df_migrator NOINHERIT;" }; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose ps; for ($i=0; $i -lt 30; $i++){ docker compose exec -T postgres pg_isready -U postgres -d doubtflow 2>$null; if ($LASTEXITCODE -eq 0){ break }; Start-Sleep -Seconds 2 }; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api; if ($LASTEXITCODE -eq 0) { docker compose exec -T postgres psql -U postgres -d doubtflow -c 'ALTER ROLE df_migrator NOINHERIT;' }; if ($LASTEXITCODE -eq 0) { npm run test:api }; exit $LASTEXITCODE
+
+The clean reset succeeded: all three migrations applied and 11 API tests passed on fresh PostgreSQL. I’m recording that final evidence and running a Markdown consistency check.
+
+Edit , 
+
+Edit 
+
+Edit 
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors = []
+files = [p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for path in files:
+    text = path.read_text(encoding='utf-8')
+    fences = sum(bool(re.match(r'^\s*([`~]{3,})', line)) for line in text.splitlines())
+    if fences % 2:
+        errors.append(f'{path.relative_to(root)}: unbalanced fences')
+    for match in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)', text):
+        target = match.group(1).split('#', 1)[0].strip()
+        if target and not target.startswith(('http://', 'https://', 'mailto:', 'tel:', '#')):
+            if not (path.parent / target).resolve().exists():
+                errors.append(f'{path.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for error in errors:
+    print(error)
+sys.exit(bool(errors))
+'@ | python -
+
+Search for `APPROVED FOR FOUNDATION FIRST|PENDING OWNER APPROVAL|PRODUCTION|ODR-05|24-hou...`
+
+Search for `PASSED FOR LOCAL FOUNDATION|LOCAL IMPLEMENTATION AUTHORIZED|PENDING OWNER APP...`
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose ps
+
+Read , lines 210 to 260
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PHASE-1-DEPENDENCY-GATES.md",
+  "view_range": [
+    210,
+    260
+  ]
+}
+
+The implementation and evidence pass is complete. I’m closing the internal tracker with exact outcomes, while keeping production readiness and live Firebase integration explicitly blocked.
+
+Complete Phase 1 todos
+Completed with input: {
+  "description": "Complete Phase 1 todos",
+  "query": "UPDATE todos SET status='done' WHERE id IN ('backend-foundation','database-rls','security-tests','validate-phase1','docs-final'); SELECT id,status FROM todos"
+}
+
+## Authorization reconciliation
+
+- Authorization-record date: **2026-12-26**
+- Scope: **OPTION A — FOUNDATION FIRST**
+- ODR-01, ODR-02, ODR-03, ODR-10, ODR-11, and foundation-only ODR-12 are recorded as **APPROVED FOR FOUNDATION FIRST**.
+- ODR-12 covers invitations and memberships only.
+- ODR-05 remains deferred.
+- Question-submission 24-hour/7-day retry proposals remain outside Phase 1.
+- Implementation was authorized locally.
+- Production, deployment, paid infrastructure, and real Firebase credentials remain separate and not authorized.
+
+## Phase 1 result
+
+Local Foundation First implementation is complete for the authorized scope.
+
+### Implemented modules
+
+- Express/TypeScript API
+- Provider-neutral identity adapter
+- Mock development identity adapter
+- Firebase Admin live-verification boundary
+- Internal users and provider identities
+- Server-side sessions and revocation
+- Organization provisioning
+- Hashed, single-use invitations
+- Membership lifecycle and role authorization
+- Organization-admin role protection
+- Atomic invitation redemption
+- Audit foundation records
+- Prisma/PostgreSQL foundation
+
+### Database implementation
+
+Prisma migrations successfully created and applied:
+
+- `20261225190746_foundation_init`
+- `20261225193000_foundation_rls`
+- `20261226010000_foundation_audit_and_self_membership`
+
+The database was reset and recreated with no previous data, all three migrations reapplied, and the migration role set to `NOINHERIT`.
+
+## Verification evidence
+
+- PostgreSQL 16 running at `127.0.0.1:5433`, healthy.
+- API build passed.
+- API tests: **11/11 passed**.
+- Frontend typecheck passed.
+- Frontend tests: **9/9 passed**.
+- Frontend production build passed.
+- `prisma migrate deploy`: no pending migrations.
+- Clean database reset and migration replay passed.
+- Real PostgreSQL RLS tests passed.
+- Missing tenant context rejected.
+- Cross-tenant context isolation passed.
+- Pooled context isolation passed.
+- Runtime DDL denied.
+- Migrator role is `NOSUPERUSER`, `NOBYPASSRLS`, `NOINHERIT`.
+- Concurrent invitation redemption passed.
+- Live local smoke test passed for:
+  - Health endpoint
+  - Mock identity/session
+  - Organization provisioning
+  - Membership visibility
+  - Invitation creation and redemption
+
+## Firebase status
+
+- Live Firebase integration: **NOT VERIFIED**
+- Firebase credentials: **NOT CONFIGURED**
+- Firebase Admin adapter: implemented
+- Development mock adapter: implemented and tested
+- Mock mode is development-only and explicitly not represented as live Firebase authentication.
+
+## Runtime and dependency status
+
+- Node.js: `26.13.1`
+- npm: `11.20.0`
+- Docker: `29.10.2`
+- Docker Compose: `v5.8.1`
+- PostgreSQL: `16-alpine`
+- Node.js 24 compatibility: **NOT VERIFIED**
+- Firebase Admin: `14.7.0`
+- Prisma 6.19.3: preserved for tested migration behavior
+- `npm audit`: 4 high-severity Prisma CLI transitive findings in `deepmerge-ts` and `effect`
+
+The audit findings require a breaking Prisma upgrade to remove them. No major upgrade was forced because it would invalidate the verified migration toolchain.
+
+## Files changed
+
+Core backend:
+
+- `apps/api/package.json`
+- `apps/api/src/app.ts`
+- `apps/api/src/server.ts`
+- `apps/api/src/identity.ts`
+- `apps/api/src/session.ts`
+- `apps/api/src/prisma.ts`
+- `apps/api/src/tenant.ts`
+- `apps/api/src/test/foundation.test.ts`
+
+Database:
+
+- `apps/api/prisma/schema.prisma`
+- `apps/api/prisma/migrations/`
+- `docker-compose.yml`
+- `docker/postgres/init/001_roles.sql`
+
+Documentation:
+
+- `OWNER-DECISION-REGISTER.md`
+- `OWNER-DECISION-REVIEW.md`
+- `PHASE-1-OWNER-APPROVAL-PACKAGE.md`
+- `PHASE-1-DEPENDENCY-GATES.md`
+- `DEVELOPMENT-ROADMAP.md`
+- `DOUBTFLOW-EXECUTION-TRACKER.md`
+- `README.md`
+- `apps/api/README.md`
+
+## Remaining blockers
+
+- Live Firebase credentials and live identity verification.
+- Node.js 24 runtime validation.
+- Production Firebase/session configuration.
+- Independent security review.
+- Backup/restore testing.
+- Question lifecycle and realtime work.
+- Production GCP authorization and infrastructure.
+- Production deployment.
+
+## Production readiness
+
+**NOT PRODUCTION READY.**
+
+Local Foundation First implementation is complete and verified against disposable PostgreSQL. Production authorization, live Firebase configuration, independent security assessment, restore drills, and deployment remain separately gated.
+
+`Start API locally for identity/session probe` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "98",
+  "delay": 0
+}
+
+The dependency churn invalidated the prior watch process. I’m restoring generated Prisma/Firebase package state and rechecking the API startup, as this is an actual implementation blocker for a clean local run.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm install; npm run prisma:generate --workspace @doubtflow/api; npm run build --workspace @doubtflow/api
+
+Ran terminal command: Set-Location C:\project\Doubtflow; node -e "Promise.all([import('firebase-admin/app'),import('firebase-admin/auth')]).then(()=>console.log('firebase imports ok')).catch(e=>{console.error(e);process.exit(1)})"
+
+The package graph and generated Prisma client are restored. I’m starting the API one final time and checking health/session endpoints before returning.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:NODE_ENV='development'; $env:IDENTITY_ADAPTER='mock'; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; $env:DATABASE_API_URL='postgresql://df_api:[api@127.0.0.1](mailto:api@127.0.0.1):5433/doubtflow?schema=public'; $env:DF_DEV_BOOTSTRAP_TOKEN='test-bootstrap-token-32'; $env:DF_MOCK_PLATFORM_SUBJECTS='platform-one'; npm run dev --workspace @doubtflow/api
+
+Read Terminal
+Completed with input: {
+  "shellId": "166",
+  "delay": 5
+}
+
+Ran terminal command: $health=Invoke-RestMethod -Uri http://127.0.0.1:3001/api/v1/health; $h=@{'x-doubtflow-dev-bootstrap'='test-bootstrap-token-32'}; $session=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/dev/session -Headers $h -ContentType 'application/json' -Body (@{subject='probe-final';email='[probe-final@example.com](mailto:probe-final@example.com)';displayName='Probe Final'}|ConvertTo-Json) -SessionVariable sv; [pscustomobject]@{health=$health;session=$session} | ConvertTo-Json -Compress
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run test:api
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose ps
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'tsx.*watch src/server|--require.*tsx' } | Select-Object ProcessId,ParentProcessId,CommandLine
+
+Ran terminal command: Stop-Process -Id 455780 -ErrorAction SilentlyContinue; Stop-Process -Id 449332 -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2
+
+`Start restored local API server` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "166",
+  "delay": 0
+}
+
+I’ve restored the watch process state and confirmed Firebase subpath imports, Prisma generation, migration deployment, and the API suite after dependency churn. I’m adding those final evidence lines to the tracker only.
+
+Edit 
+
+## Final Phase 1 status
+
+Local Foundation First implementation is complete and verified.
+
+### Authorization reconciliation
+
+- Authorization-record date: **2026-12-26**
+- Foundation First scope: approved for implementation.
+- ODR-01, ODR-02, ODR-03, ODR-10, ODR-11: approved for Foundation First.
+- Foundation-only ODR-12: approved for invitations and memberships.
+- ODR-05: deferred.
+- Question retry 24-hour/7-day proposals: deferred.
+- Production authorization: not granted.
+
+### Verified evidence
+
+- PostgreSQL 16 disposable container: healthy.
+- Prisma migrations: clean database reset and all 3 migrations applied.
+- API build: passed.
+- API tests: **11/11 passed**.
+- Frontend typecheck: passed.
+- Frontend tests: **9/9 passed**.
+- Frontend build: passed.
+- Real PostgreSQL RLS and cross-tenant tests: passed.
+- Runtime DDL denial: passed.
+- Migration identity `NOINHERIT/NOSUPERUSER/NOBYPASSRLS`: passed.
+- Concurrent invitation redemption: passed.
+- API health endpoint: passed.
+- Mock identity/session endpoint: passed.
+- Live Firebase identity: not configured or verified.
+
+### Dependency restoration
+
+After package-workspace changes:
+
+- Prisma 6.19.3 regenerated successfully.
+- Firebase Admin subpath imports passed.
+- API build passed.
+- API suite passed again: 11/11.
+- Migration deployment found no pending migrations.
+- Local API was started, smoke-tested, and stopped.
+
+### Files updated
+
+Primary evidence is recorded in `DOUBTFLOW-EXECUTION-TRACKER.md`.
+
+Governance decisions remain reconciled in:
+
+- `OWNER-DECISION-REGISTER.md`
+- `OWNER-DECISION-REVIEW.md`
+- `PHASE-1-OWNER-APPROVAL-PACKAGE.md`
+- `PHASE-1-DEPENDENCY-GATES.md`
+
+### Remaining limitations
+
+- Node.js 24 compatibility remains NOT VERIFIED.
+- Live Firebase credentials are unavailable.
+- `npm audit` reports 4 high-severity Prisma CLI transitive advisories.
+- No production deployment or paid infrastructure was used.
+- Production readiness remains **NOT VERIFIED**.
+
+`Start local backend smoke-test server` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "151",
+  "delay": 0
+}
+
+Local API smoke-test server has exited as expected after verification and cleanup.
