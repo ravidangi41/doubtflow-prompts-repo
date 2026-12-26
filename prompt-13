@@ -1,0 +1,110 @@
+DOUBTFLOW — INDEPENDENT PHASE 1 SECURITY REVIEW
+
+Phase 1 Foundation First and the stabilization pass are reported complete locally.
+
+Your task is now an independent security review, NOT a new implementation phase.
+
+Rules
+
+1. Inspect the actual current source code, migrations, tests, dependency manifests and documentation.
+2. Do not rely on previous completion reports as proof.
+3. Do not modify application source code during the initial audit.
+4. Do not deploy or access production.
+5. Do not provision paid infrastructure.
+6. Do not use real student data.
+7. Do not implement deferred features.
+8. Preserve all approved ODR boundaries.
+
+Review areas
+
+A. Identity and authentication
+
+- Firebase Admin initialization.
+- Token issuer, audience, expiry and revocation.
+- Provider identity linking.
+- Internal user identity.
+- Session revocation and expiration.
+- Mock adapter production isolation.
+- Privileged authentication requirements.
+
+B. Authorization
+
+- Platform administrator boundaries.
+- Organization administrator boundaries.
+- Membership role escalation.
+- Self-assignment attacks.
+- Cross-organization access.
+- Invitation creation and redemption authorization.
+
+C. PostgreSQL security
+
+- Runtime and migration role membership.
+- SET ROLE permissions.
+- NOINHERIT, NOSUPERUSER, NOBYPASSRLS.
+- FORCE ROW LEVEL SECURITY.
+- Transaction-local tenant context.
+- Connection pooling and context cleanup.
+- Tenant-aware foreign keys.
+- Audit log mutation permissions.
+- Arbitrary SQL and compromised-runtime residual risk.
+
+D. Invitation and write safety
+
+- Token hashing.
+- Expiration.
+- Revocation.
+- Replay protection.
+- Duplicate pending invitations.
+- Concurrent redemption.
+- Atomic membership creation.
+- Audit record completeness.
+
+E. Dependencies
+
+- Inspect npm-audit-final.json.
+- Confirm the four high-severity findings.
+- Determine whether each affects production runtime or only development tooling.
+- Identify safe compatible fixes.
+- Do not force Prisma major upgrades.
+
+F. Test quality
+
+- Verify that security tests genuinely exercise PostgreSQL.
+- Check for mocks that could hide authorization defects.
+- Inspect negative test coverage.
+- Identify untested attack paths.
+- Check migration replay and rollback evidence.
+
+Deliverable
+
+Create "docs/PHASE-1-INDEPENDENT-SECURITY-REVIEW.md".
+
+For every finding include:
+
+- Finding ID.
+- Severity: Critical / High / Medium / Low / Informational.
+- Affected file and line.
+- Attack scenario.
+- Evidence.
+- Business/security impact.
+- Recommended remediation.
+- Whether the issue is confirmed or only suspected.
+
+Provide:
+
+1. Executive verdict.
+2. Critical/high findings.
+3. Medium/low findings.
+4. Verified controls.
+5. Untested controls.
+6. Dependency exposure assessment.
+7. Production-readiness decision.
+8. Prioritized remediation plan.
+
+Use PASS, FAIL, BLOCKED and NOT VERIFIED accurately.
+
+Do not claim a clean security audit unless every relevant check has evidence.
+
+At the end, report whether Phase 1 is suitable for continued local development, staging preparation, or production. These are separate decisions.
+
+Do not begin Phase 2 implementation.
