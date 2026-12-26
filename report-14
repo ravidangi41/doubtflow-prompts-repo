@@ -1,0 +1,393 @@
+I’ll perform a read-only security review first, tracing source, migrations, tests, lock/audit artifacts, and exact line references before writing the review report.
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\identity.ts"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\config.ts"
+}
+
+Read , lines 1 to 430
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\app.ts",
+  "view_range": [
+    1,
+    430
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\session.ts"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\tenant.ts"
+}
+
+Read , lines 1 to 330
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\test\\foundation.test.ts",
+  "view_range": [
+    1,
+    330
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\prisma\\schema.prisma"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docker\\postgres\\init\\001_roles.sql"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\prisma\\migrations\\20261226120000_foundation_security_hardening\\migration.sql"
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\npm-audit-final.json",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+The initial read shows several areas needing exact evidence rather than assumptions. I’m tracing remaining routes, migration ownership, test assertions, session behavior, and dependency versions before assigning severity.
+
+Read , lines 220 to 430
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\app.ts",
+  "view_range": [
+    220,
+    430
+  ]
+}
+
+Read , line 250 to the end
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\src\\test\\foundation.test.ts",
+  "view_range": [
+    250,
+    -1
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\prisma\\migrations\\20261225190746_foundation_init\\migration.sql",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\prisma\\migrations\\20261225193000_foundation_rls\\migration.sql",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 1 to 180
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\prisma\\migrations\\20261226010000_foundation_audit_and_self_membership\\migration.sql",
+  "view_range": [
+    1,
+    180
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\apps\\api\\package.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\package.json"
+}
+
+Search for `(?i)(console\.|log\(|token|secret|password|cors|csrf|helmet|rate.?limit|autho...`
+
+Search for `(?i)(delete|update|alter|set role|bypassrls|superuser|grant|revoke|security d...`
+
+I’ve identified mock bearer authentication, server-session revocation, raw invitation-token response, and rate-limit/CSRF gaps as likely findings. I’m now validating the migrator replay, audit privileges, and RLS tables directly before writing confirmed severity.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run db:reset; for ($i=0;$i -lt 30;$i++){docker compose exec -T postgres pg_isready -U postgres -d doubtflow 2>$null;if($LASTEXITCODE -eq 0){break};Start-Sleep -Seconds 2}; $env:DATABASE_URL='postgresql://df_migrator:[migrator@127.0.0.1](mailto:migrator@127.0.0.1):5433/doubtflow?schema=public'; npm run migrate:deploy --workspace @doubtflow/api
+
+Migrator replay passed. I’m checking runtime/global-table grants, audit mutability, RLS table coverage, and trigger behavior with direct SQL.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U postgres -d doubtflow -c "SELECT rolname, rolsuper, rolbypassrls, rolinherit FROM pg_roles WHERE rolname LIKE 'df_%' ORDER BY rolname;"
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U postgres -d doubtflow -c "SELECT grantee,table_name,privilege_type FROM information_schema.role_table_grants WHERE grantee='df_api' ORDER BY table_name,privilege_type;"
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U postgres -d doubtflow -c "SELECT c.relname,r.rolname,c.relrowsecurity,c.relforcerowsecurity FROM pg_class c JOIN pg_roles r ON r.oid=c.relowner WHERE c.relkind='r' AND c.relnamespace='public'::regnamespace ORDER BY c.relname;"
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c 'SELECT count(*) FROM "User";'
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c 'SELECT count(*) FROM "IdentityProvider"; SELECT count(*) FROM "Session"; SELECT count(*) FROM "PlatformRoleGrant";'
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c 'INSERT INTO "AuditLog" ("id","organizationId","actorUserId","action","resourceType","redactedMetadata","createdAt") VALUES (gen_random_uuid(),gen_random_uuid(),NULL,''TEST'',''Test'','{}'',NOW()) ON CONFLICT DO NOTHING;'
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c 'CREATE TABLE "df_api_ddl_probe" (id uuid);'
+Tool execution failed with exit code 1
+
+The direct role checks confirm runtime DDL denial and table ownership, while also showing global identity/session/grant tables have no RLS. I’m distinguishing confirmed privilege exposure from mitigated application-route exposure before severity assignment.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; node -e "const {Client}=require('pg');(async()=>{const c=new Client({connectionString:'postgresql://df_api:[api@127.0.0.1](mailto:api@127.0.0.1):5433/doubtflow'});await c.connect();await c.query('BEGIN');await c.query('SELECT set_config($1,$2,true)',['app.tenant_id','11111111-1111-1111-1111-111111111111']);for(const sql of ['INSERT INTO \"AuditLog\" (\"id\",\"organizationId\",\"actorUserId\",\"action\",\"resourceType\",\"redactedMetadata\",\"createdAt\") VALUES (gen_random_uuid(),$1,NULL,$2,$3,$4,NOW())',[''], 'UPDATE \"AuditLog\" SET \"action\=$1', ['X'],'DELETE FROM \"AuditLog\"']){}console.log(await c.query('SELECT current_setting($1,true)',['app.tenant_id']));await c.query('ROLLBACK');await c.end()})().catch(e=>{console.error(e.code||e.message);process.exit(1)})"
+Tool execution failed with exit code 1
+
+Search for `createIdentityAdapter|verifyIdToken|validateFirebaseClaims|resolveInternalUse...`
+
+Search for `setSessionCookie|resolveSession|createSession|SameSite|secure|revokedAt|expir...`
+
+Search for `platformGrant|invitations|rawToken|FOR UPDATE|status ===|membership.findUniqu...`
+
+Search for `set_config|withTenantContext|withUserContext`
+
+Search for `ENABLE ROW LEVEL|FORCE ROW LEVEL|CREATE POLICY|GRANT|REVOKE|SET ROLE|CREATE F...`
+
+Search for `it\(`
+
+Search for `deepmerge-ts|effect|prisma|@prisma/config`
+
+Search for `cors|csrf|helmet|rate.?limit|origin|trust proxy`
+
+Ran terminal command: node -e "const {Client}=require('pg');(async()=>{const c=new Client({connectionString:'postgresql://df_api:[api@127.0.0.1](mailto:api@127.0.0.1):5433/doubtflow'});await c.connect();await c.query('BEGIN');await c.query('SELECT set_config($1,$2,true)',['app.tenant_id','11111111-1111-1111-1111-111111111111']);try{const r=await c.query('UPDATE \"AuditLog\" SET \"action\"=$1',['FORGED']);console.log('UPDATE_RESULT='+r.rowCount)}catch(e){console.log('UPDATE_ERROR='+e.code)}try{const r=await c.query('DELETE FROM \"AuditLog\"');console.log('DELETE_RESULT='+r.rowCount)}catch(e){console.log('DELETE_ERROR='+e.code)}await c.query('ROLLBACK');await c.end()})().catch(e=>{console.error(e);process.exit(1)})"
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c "BEGIN; SELECT set_config('app.tenant_id','11111111-1111-1111-1111-111111111111',true); UPDATE \"AuditLog\" SET \"action\"='FORGED'; ROLLBACK;"
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c "BEGIN; SELECT set_config('app.tenant_id','11111111-1111-1111-1111-111111111111',true); DELETE FROM \"AuditLog\"; ROLLBACK;"
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c 'BEGIN; SELECT set_config('"'"'app.tenant_id'"'"','"'"'11111111-1111-1111-1111-111111111111'"'"',true); INSERT INTO "AuditLog" ("id","organizationId","actorUserId","action","resourceType","redactedMetadata","createdAt") VALUES (gen_random_uuid(),'"'"'11111111-1111-1111-1111-111111111111'"'"',NULL,'"'"'TEST'"'"','"'"'Test'"'"','"'"'{}'"'"',NOW()); ROLLBACK;'
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+BEGIN;
+SELECT set_config('app.tenant_id','11111111-1111-1111-1111-111111111111',true);
+UPDATE "AuditLog" SET "action"='FORGED';
+ROLLBACK;
+'@ | docker compose exec -T postgres psql -U df_api -d doubtflow
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+BEGIN;
+SELECT set_config('app.tenant_id','11111111-1111-1111-1111-111111111111',true);
+DELETE FROM "AuditLog";
+ROLLBACK;
+'@ | docker compose exec -T postgres psql -U df_api -d doubtflow
+
+Confirmed audit UPDATE/DELETE are denied. I’m checking audit insert and trigger/role behavior, then I’ll classify findings and produce the report.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+BEGIN;
+SELECT set_config('app.tenant_id','11111111-1111-1111-1111-111111111111',true);
+INSERT INTO "AuditLog" ("id","organizationId","actorUserId","action","resourceType","redactedMetadata","createdAt") VALUES (gen_random_uuid(),'11111111-1111-1111-1111-111111111111',NULL,'TEST','Test','{}',NOW());
+ROLLBACK;
+'@ | docker compose exec -T postgres psql -U df_api -d doubtflow
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U postgres -d doubtflow -c "SELECT p.relname,p.relrowsecurity,p.relforcerowsecurity FROM pg_class p WHERE p.relname IN ('User','IdentityProvider','Session','PlatformRoleGrant','Organization','Membership','OrganizationInvitation','AuditLog') ORDER BY p.relname;"
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U postgres -d doubtflow -c "SELECT pg_get_functiondef(p.oid) FROM pg_proc p WHERE p.proname='df_assert_invitation_membership_tenant';"
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose exec -T postgres psql -U df_api -d doubtflow -c "SELECT count(*) FROM \"User\"; SELECT count(*) FROM \"IdentityProvider\"; SELECT count(*) FROM \"Session\"; SELECT count(*) FROM \"PlatformRoleGrant\";"
+Tool execution failed with exit code 1
+
+I’m running one final live local probe for mock bearer isolation and session revocation behavior, then I’ll stop and write only the independent review.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; $env:NODE_ENV='development'; $env:IDENTITY_ADAPTER='mock'; $env:DATABASE_URL='postgresql://postgres:[postgres@127.0.0.1](mailto:postgres@127.0.0.1):5433/doubtflow?schema=public'; $env:DATABASE_API_URL='postgresql://df_api:[api@127.0.0.1](mailto:api@127.0.0.1):5433/doubtflow?schema=public'; $env:DF_DEV_BOOTSTRAP_TOKEN='test-bootstrap-token-32'; $env:DF_MOCK_PLATFORM_SUBJECTS='platform-one'; npm run start --workspace @doubtflow/api
+
+Read Terminal
+Completed with input: {
+  "shellId": "222",
+  "delay": 5
+}
+
+Ran terminal command: $h=@{Authorization='Bearer mock:platform-one'}; try{$r=Invoke-RestMethod -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/session -Headers $h -ContentType 'application/json' -Body '{}' -SessionVariable sv; [pscustomobject]@{status='accepted';userId=$r.user.id} | ConvertTo-Json -Compress}catch{$e=$_.ErrorDetails.Message;[pscustomobject]@{status='rejected';body=$e}|ConvertTo-Json -Compress
+Tool execution failed with exit code 1
+
+The live probe script failed due PowerShell response handling, not the API. I’m using raw HTTP status/content to confirm whether mock bearer authentication is accepted.
+
+Ran terminal command: try{$response=Invoke-WebRequest -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/session -Headers @{Authorization='Bearer mock:platform-one'} -ContentType 'application/json' -Body '{}'; Write-Output ($response.StatusCode); Write-Output $response.Content}catch{Write-Output $_.Exception.Response.StatusCode.value__; if($_.ErrorDetails.Message){Write-Output $_.ErrorDetails.Message}}
+
+Ran terminal command: try{$login=Invoke-WebRequest -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/session -Headers @{Authorization='Bearer mock:platform-one'} -ContentType 'application/json' -Body '{}' -SessionVariable sv; $meBefore=Invoke-RestMethod -Uri http://127.0.0.1:3001/api/v1/me -WebSession $sv; $logout=Invoke-WebRequest -Method Post -Uri http://127.0.0.1:3001/api/v1/auth/logout -WebSession $sv -ContentType 'application/json' -Body '{}'; $meAfter=try{Invoke-RestMethod -Uri http://127.0.0.1:3001/api/v1/me -WebSession $sv}catch{$_.ErrorDetails.Message}; [pscustomobject]@{loginStatus=$login.StatusCode;meBefore=$meBefore.id;logoutStatus=$logout.StatusCode;meAfter=$meAfter}|ConvertTo-Json -Compress}catch{Write-Output $_.Exception.Message}
+
+Ran terminal command: $cookies=Join-Path $env:TEMP 'doubtflow-review-cookies.txt'; Remove-Item $cookies -ErrorAction SilentlyContinue; curl.exe -s -i -c $cookies -H 'Authorization: Bearer mock:platform-one' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:3001/api/v1/auth/session | Select-String 'HTTP|Set-Cookie|"id"'; curl.exe -s -i -b $cookies -c $cookies -X POST http://127.0.0.1:3001/api/v1/auth/logout | Select-String 'HTTP|Set-Cookie'; curl.exe -s -i -b $cookies http://127.0.0.1:3001/api/v1/me | Select-String 'HTTP|"id"|UNAUTHENTICATED'; Remove-Item $cookies -ErrorAction SilentlyContinue
+
+Ran terminal command: Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'dist/server.js|apps\\api' } | Select-Object ProcessId,CommandLine
+
+Ran terminal command: Stop-Process -Id 564192
+
+`Start local API for mock bearer isolation probe` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "222",
+  "delay": 0
+}
+
+The live mock probe confirmed `mock:platform-one` is accepted through `/auth/session` in development and cookie logout rejects `/me` afterward. I’m rerunning the actual suite on the migrator-replayed database, then the report can cite final evidence.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run test:api
+
+Ran terminal command: Set-Location C:\project\Doubtflow; $env:ComSpec="$env:SystemRoot\System32\cmd.exe"; npm run typecheck; if ($LASTEXITCODE -eq 0) { npm test }; if ($LASTEXITCODE -eq 0) { npm run build }; exit $LASTEXITCODE
+
+Ran terminal command: Set-Location C:\project\Doubtflow; docker compose ps
+
+Search for `^  app\.post|^  app\.use|^  app\.get|^export function createApp`
+
+Search for `^export async function withTenantContext|^export async function withUserConte...`
+
+Search for `^export async function createSession|^export async function resolveSession|^e...`
+
+Search for `createSession|resolveSession|setSessionCookie|secure:|sameSite:|revokedAt|exp...`
+
+I’ve completed the evidence pass and am drafting the independent review with confirmed, suspected, and untested findings separated. The report will not modify source or approve production.
+
+Search for `^  app\.post\("/api/v1/auth/session|^  app\.post\("/api/v1/auth/dev/session|^...`
+
+Search for `rawToken|invitationToken: invitation.rawToken|FOR UPDATE|status === "REDEEMED...`
+
+Search for `target.id === actor.id|target.role|adminCount|body.role|membership.update`
+
+Search for `MockIdentityAdapter|ensureMockIdentityAllowed|verifyIdToken|validateFirebaseC...`
+
+Search for `createSession|resolveSession|setSessionCookie|secure:|sameSite:|revokedAt`
+
+Search for `GRANT SELECT, INSERT, UPDATE, DELETE|REVOKE DELETE|REVOKE UPDATE|GRANT SELECT...`
+
+Search for `ENABLE ROW LEVEL|FORCE ROW LEVEL|CREATE POLICY`
+
+Search for `allows exactly one concurrent|expired|revoked|logout|audit update|audit delet...`
+
+Search for `NODE_ENV|IDENTITY_ADAPTER|FIREBASE_PROJECT_ID|GOOGLE_APPLICATION_CREDENTIALS`
+
+Search for `POSTGRES_PASSWORD|migrator|df_api|df_auditor|df_migrator`
+
+Search for `cors|csrf|helmet|rate|origin|Content-Security|X-Content`
+
+Search for `FIREBASE_PROJECT_ID|GOOGLE_APPLICATION_CREDENTIALS|IDENTITY_ADAPTER`
+
+I’ve separated confirmed findings from untested controls and am writing the independent report now. It will leave source unchanged and stop at review-only documentation.
+
+Edit 
+
+The independent report is written. I’m validating Markdown integrity and that it contains all 15 findings plus the required decision sections.
+
+Search for `^### PSR-[0-9]+|^## [0-9]+\. `
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root = Path(r'C:\project\Doubtflow')
+errors=[]
+files=[p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for p in files:
+ t=p.read_text(encoding='utf-8')
+ fences=sum(bool(re.match(r'^\s*([`~]{3,})',l)) for l in t.splitlines())
+ if fences%2: errors.append(f'{p.relative_to(root)}: unbalanced fences')
+ for m in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)',t):
+  target=m.group(1).split('#',1)[0].strip()
+  if target and not target.startswith(('http://','https://','mailto:','tel:','#')) and not (p.parent/target).resolve().exists(): errors.append(f'{p.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for e in errors: print(e)
+sys.exit(bool(errors))
+'@ | python -
+Tool execution failed with exit code 1
+
+Read , lines 1 to 80
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PHASE-1-INDEPENDENT-SECURITY-REVIEW.md",
+  "view_range": [
+    1,
+    80
+  ]
+}
+
+Search for `Executive verdict|Critical/high|Medium/low|Verified controls|Untested|Depende...`
+
+The report is complete, but the Markdown checker found absolute-link formatting issues. I’m converting those references to workspace-relative links and adding explicit severity summary sections.
+
+Edit 
+
+Edit 
+
+I’ve converted the report references and added explicit severity summaries. I’m checking links again and then stopping with no further source changes.
+
+Ran terminal command: Set-Location C:\project\Doubtflow; @'
+from pathlib import Path
+import re, sys
+root=Path(r'C:\project\Doubtflow')
+errors=[]
+files=[p for p in root.rglob('*.md') if 'node_modules' not in p.parts and 'dist' not in p.parts]
+for p in files:
+ t=p.read_text(encoding='utf-8')
+ fences=sum(bool(re.match(r'^\s*([`~]{3,})',l)) for l in t.splitlines())
+ if fences%2: errors.append(f'{p.relative_to(root)}: unbalanced fences')
+ for m in re.finditer(r'(?<!!)\[[^\]]+\]\(([^)]+)\)',t):
+  target=m.group(1).split('#',1)[0].strip()
+  if target and not target.startswith(('http://','https://','mailto:','tel:','#')) and not (p.parent/target).resolve().exists(): errors.append(f'{p.relative_to(root)}: missing link {target}')
+print(f'Project Markdown files: {len(files)}')
+print(f'Broken project links/fences: {len(errors)}')
+for e in errors: print(e)
+sys.exit(bool(errors))
+'@ | python -
+
+Search for `^### PSR-[0-9]+|Critical/high|Medium/low|Verified controls|Untested|Productio...`
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PHASE-1-INDEPENDENT-SECURITY-REVIEW.md",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , line 220 to the end
+Completed with input: {
+  "path": "C:\\project\\Doubtflow\\docs\\PHASE-1-INDEPENDENT-SECURITY-REVIEW.md",
+  "view_range": [
+    220,
+    -1
+  ]
+}
+
+## Independent security review complete
+
+Created `PHASE-1-INDEPENDENT-SECURITY-REVIEW.md`.
+
+### Executive verdict
+
+- **Production:** NOT READY
+- **Staging:** NO-GO until critical remediation
+- **Continued local development:** SUITABLE
+
+### Principal confirmed findings
+
+- Mock bearer authentication bypass in development
+- Server-cookie session does not revalidate Firebase provider revocation
+- Raw invitation tokens returned in API responses
+- Broad `df_api` access to global identity/session/grant tables
+- Compromised-runtime tenant-context residual risk
+- Missing explicit CSRF/Origin/rate-limit controls
+- Live Firebase integration unverified
+- 4 high npm audit findings remain
+
+No application source code was modified during the audit. Markdown documentation passed link and fence validation.
