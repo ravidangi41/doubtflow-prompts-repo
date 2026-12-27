@@ -1,0 +1,77 @@
+DoubtFlow — Autonomous Pre-Staging Hardening
+
+Written for: Ravi (Owner)
+
+Use the latest DoubtFlow implementation and the existing release-readiness, test-report and owner-decisions documents.
+
+Your objective is to complete every safe engineering task that does not require owner decisions, external accounts or paid services.
+
+1. Database security
+
+- Inspect the current database container, network bindings and credentials.
+- Preserve the existing backup and all owner data.
+- Restrict database access to localhost only.
+- Replace well-known development credentials with safe local development credentials where appropriate.
+- Verify that the application still works after the changes.
+- Do not reset, drop or recreate user data.
+- Document the exact changes and verification evidence.
+
+2. Git and CI
+
+- Inspect the current repository state before initializing or changing Git.
+- Preserve all existing files and owner work.
+- Establish a proper Git repository only if safe and not already present.
+- Add CI workflows for clean Node 24 installation, API tests, frontend tests, ATS tests, linting and security checks.
+- Run the workflows locally where possible.
+- Clearly distinguish a local CI simulation from a real hosted CI run.
+
+3. Multi-tenant security
+
+- Review all 13 privileged database functions.
+- Verify organization isolation, authorization boundaries and instructor/admin permissions.
+- Add negative tests for cross-organization access.
+- Prepare an independent-review package.
+- Do not approve ODR-10 on the owner's behalf.
+
+4. ATS security and accuracy
+
+- Investigate hidden white text and other PDF manipulation techniques.
+- Add tests for suspicious PDF content.
+- Prepare a validation plan using independent, representative resumes.
+- Do not claim real-world ATS accuracy without independent validation.
+
+5. Privacy and data lifecycle
+
+- Prepare proposed privacy, retention, export and deletion workflows.
+- Keep resume deletion disabled until the owner approves the workflow.
+- Document what personal data is collected, stored, accessed and retained.
+
+6. Release documentation
+
+Update the release-readiness report, test report and owner-decision register.
+Separate:
+
+- Verified PASS
+- Failed checks
+- Inconclusive checks
+- External dependencies
+- Owner decisions
+
+Strict restrictions
+
+- No deployment to staging or production.
+- No real student data.
+- No Firebase account creation using the owner's identity.
+- No paid subscriptions or API purchases.
+- No acceptance of ODR-10 risk.
+- No deletion of existing data or backups.
+- No fabricated test results or security approvals.
+- Do not modify unrelated RU ZARA AI 2.0 or RU ZARA AI 3.0 work.
+
+Continue all independent safe tasks without repeatedly asking the owner for permission. Stop only at genuine external dependencies or owner decisions.
+
+Final report
+
+Provide exact changed files, commits, test counts, security findings, remaining blockers and the precise owner decisions required before staging.
+
+Target: complete all safe local hardening first. Staging and production remain NO-GO.
