@@ -1,0 +1,80 @@
+Written for: Ravi (Owner)
+
+# DoubtFlow pre-staging hardening: final report
+
+The safe local hardening is done and committed, but **the last full CI simulation failed, and Docker is down on this computer**. **Staging and production remain NO-GO.**
+
+## Docker is down, probably because of my test run
+- **What happened:** I ran five test jobs at once with little memory free. Docker's virtual machine stopped at 00:20:25, just as that run ended.
+- **What it affects:** your DoubtFlow database is not answering. Your other projects' containers, including RU ZARA, are probably down too.
+- **Your data:** I expect it to be intact on its Docker volume, but I can't check until Docker is back. Both DoubtFlow backups are still in `Doubtflow/backups/`.
+- **Prevention:** the script now runs two jobs at a time. I tested that change only with a stand-in for Docker.
+
+## Tests
+
+**Verified PASS**
+
+| Check | Result |
+|---|---|
+| Full CI simulation, commit `3cbfdb4` | All 5 jobs passed: API 231/231, web 32/32, ATS engine 172/172 |
+| Commit `52df415`, on Windows | Web 32/32; ATS engine 171 passed, 1 skipped (Linux only); organization separation 17/17; browser journey 9/9; scale 2/2 |
+| Lint, type checks, `npm audit` | Passed on `52df415`; 0 known vulnerabilities |
+
+**Failed:** the CI simulation of `52df415` failed in all five jobs. Downloads timed out and the tests never finished. Since `3cbfdb4`, that commit changed only documents and one API test, which passed on Windows. All 232 API tests have not yet passed in a single run.
+
+**Inconclusive:**
+- No hosted CI run has ever happened; these were local simulations.
+- ATS accuracy on real resumes, live Google sign-in, a real malware scanner, production load and accessibility with real users are also unproven.
+
+## Security findings
+
+| Finding | Status |
+|---|---|
+| Database had well-known passwords and was reachable beyond this computer | Fixed: local only, random passwords, data identical before and after |
+| Tests used the development database server and reset its passwords | Fixed: separate disposable server |
+| A session with a future sign-in time could survive being revoked (PF-01) | Fixed |
+| Leftover public permission to run privileged functions (PF-02) | Fixed |
+| 20 submissions at once caused some 500 errors | Fixed: waits, then answers "busy, nothing was saved" |
+| Hidden PDF text could earn ATS points | Common tricks are caught; text under pictures is still missed |
+| PDFs containing scripts are accepted, with a warning | Open: your decision in ODR-09 |
+| Privileged functions: there are **14**, not 13 | Reviewed by me only; ODR-10 is **not** accepted |
+
+Tests from a second organization covered every organization route, all 23 tenant tables and all 14 functions, and found no data leak. Resume deletion remains disabled.
+
+## Commits and files
+There are seven local commits; nothing was pushed.
+
+| Commit | Content |
+|---|---|
+| `3cb64f8` | Baseline before this work |
+| `0d0047a` | Database security |
+| `1958c29` | Privileged functions and organization separation |
+| `af30609` | Hidden PDF text |
+| `3cbfdb4` | Lint and CI |
+| `52df415` | Documents and deletion test |
+| `1317a2b` | Final reports and lighter CI simulation |
+
+75 files changed since the baseline. For the exact list, run `git diff --name-status 3cb64f8 1317a2b` in `Doubtflow`. I also created two password files that Git ignores: `.env` and `apps/api/.env`.
+
+## Decisions needed before staging, in order
+1. **ODR-42:** who independently reviews the 14 privileged functions?
+2. **ODR-10:** after that review, do you accept the remaining risk if the API is compromised, or require stronger isolation?
+3. **ODR-43:** which Git host, and may the code be sent there?
+4. **ODR-15:** which hosting provider, region and budget?
+5. **ODR-09:** which file storage and malware scanner, and should PDFs with scripts be refused?
+6. **ODR-18:** shared rate limits, or only one API instance?
+7. **R-03:** will you create or approve a Firebase test project?
+8. **Deployment:** a separate approval after all of the above.
+
+Real students also need decisions on privacy and deletion (ODR-07, ODR-08), backups (ODR-16), named contacts and accessibility (ODR-21), multi-factor sign-in (R-13) and email changes (R-06). Accuracy claims need ODR-44.
+
+## Where to read more
+- [Release readiness](Doubtflow/docs/DOUBTFLOW-RELEASE-READINESS.md)
+- [Test report](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md)
+- [Owner decisions](Doubtflow/docs/DOUBTFLOW-OWNER-DECISIONS.md)
+- [Package for the independent reviewer](Doubtflow/docs/DOUBTFLOW-PRIVILEGED-FUNCTION-REVIEW-PACKAGE.md)
+- [Data lifecycle proposal](Doubtflow/docs/DOUBTFLOW-DATA-LIFECYCLE-PROPOSAL.md)
+
+After a restart, I would check your DoubtFlow data and repeat the CI simulation. A restart interrupts anything still running in Docker, and some containers of your other projects may need starting by hand.
+
+Do you want me to restart Docker Desktop on this computer, which also affects RU ZARA and your other projects' containers?
