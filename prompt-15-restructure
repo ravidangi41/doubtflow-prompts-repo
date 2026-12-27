@@ -1,0 +1,476 @@
+DOUBTFLOW — FINAL MASTER ARCHITECTURE, PRODUCT SPECIFICATION & DOCUMENTATION APPROVAL
+
+Project: DoubtFlow
+Project Root: "C:\project\Doubtflow"
+Role: Autonomous Principal Software Architect, Product Architect, Security Architect and Technical Documentation Owner
+Approval: The project owner authorizes you to inspect the complete repository and create/update the architecture and documentation described below.
+
+1. MISSION
+
+Establish the final, implementation-ready architecture of DoubtFlow.
+
+DoubtFlow must evolve into a multi-tenant Student Learning, Question Management, Resume Intelligence, ATS Analysis and Instructor Analytics platform.
+
+This is not a greenfield rebuild.
+
+You MUST preserve the existing working application, Phase 1 Foundation, Identity architecture, organization model, database design, tenant security controls, existing UI, completed tests and prior security remediation.
+
+Inspect the real repository before making decisions. Existing source code, migrations, tests and approved owner decisions take precedence over assumptions.
+
+Create an authoritative documentation baseline. Future development must follow these documents.
+
+2. OWNER-APPROVED PRODUCT DECISIONS
+
+Treat the following decisions as approved requirements:
+
+1. Google Signup: OPEN.
+   
+   - Any eligible Google Account can create a DoubtFlow account.
+   - Use verified Google identity.
+   - Maintain one stable internal user ID.
+   - Prevent duplicate accounts and unsafe account linking.
+   - Open signup DOES NOT grant access to any private organization.
+   - Organization access requires valid membership and authorization.
+
+2. Resume and Question Visibility:
+   
+   - Authorized instructors of the same organization can access student questions and resume review requests.
+   - Never expose one organization's data to another organization.
+   - Apply existing tenant isolation and role permissions.
+
+3. Question Resolution:
+   
+   - Instructor claims/assigns the question.
+   - Instructor provides the solution.
+   - Instructor marks the question as solved.
+   - Preserve all status transitions, actors and timestamps.
+
+4. ATS Analyzer:
+   
+   - Students can use the ATS analyzer.
+   - Instructors can use the ATS analyzer for authorized student resume reviews.
+   - Reuse the existing RU ZARA Python ATS application after inspecting its actual capabilities.
+   - Do not rebuild an existing working analyzer without a demonstrated technical reason.
+
+5. Modules and Classes:
+   
+   - Module identifiers initially use generic labels M1, M2, M3 ... M12.
+   - Do not invent or hardcode subject names.
+   - The number of modules and their labels must be configurable by an authorized organization administrator.
+   - Each module can contain a configurable number of classes.
+   - Class numbers and class types must be configurable.
+   - Support Live, Recorded and Old Class classifications.
+   - The owner will provide actual subject names later.
+   - Adding names later must not require destructive migrations or breaking existing question records.
+
+6. Batch Management:
+   
+   - Student can enter their batch manually, e.g. Batch 44, Batch 45, Batch 46, Batch 47.
+   - Do not hardcode a fixed list of batches.
+   - Batch records must be organization-scoped.
+   - Support new future batches.
+   - Preserve the batch associated with each historical question and resume submission.
+   - If batch verification is required, distinguish student-entered batch from instructor/organization-verified batch.
+
+7. Student and Instructor Dashboards:
+   
+   - Student and Instructor must have separate authorized experiences.
+   - Student sees only their own profile, questions, solutions, resume versions and ATS reports.
+   - Instructor sees authorized student records within their organization.
+   - Instructor account and main instructor privileges must be managed through roles/permissions, not hardcoded credentials.
+   - Organization Admin and Platform Admin remain separate roles.
+
+3. PRODUCT SCOPE
+
+Design the following product areas.
+
+A. Authentication and Student Identity
+
+- Google Sign-In.
+- Open signup.
+- Verified email identity.
+- Stable internal user ID.
+- Student profile.
+- Secure account linking.
+- Session management and revocation.
+- Organization membership and role authorization.
+
+B. Student Dashboard
+
+- Profile and manually entered batch.
+- Ask a Question.
+- Resume Review submission.
+- My Questions.
+- Question status and instructor solution.
+- Resume version history.
+- ATS analysis reports.
+- Monthly activity history.
+- Personal analytics.
+
+C. Question Submission
+
+Provide a structured form with:
+
+- Student name from authenticated profile.
+- Verified Google email from authenticated identity.
+- Batch.
+- Question category:
+  1. Live Class Related
+  2. Old / Recorded Class Related
+  3. Personal Question
+  4. Interview Related
+  5. Other
+- Module M1–M12, configurable.
+- Class number, when relevant.
+- Question title and description.
+- Optional attachments.
+- Submission timestamp.
+
+Resume Review must be a separate workflow and must not be forced into the module/class question flow.
+
+D. Question Management
+
+- Instructor All Questions dashboard.
+- Search by student.
+- Filters by batch, module, class, category, date and status.
+- View full question.
+- Claim/assign question.
+- Prevent concurrent duplicate claims.
+- Submit solution.
+- Mark solved.
+- Preserve question history and audit events.
+- Student-specific permanent question sequence: Q1, Q2, Q3...
+- Monthly and custom date-range reports.
+
+E. Resume Review and Version History
+
+Separate resume submission form:
+
+- Student name.
+- Authenticated email.
+- Batch.
+- LinkedIn profile URL (optional).
+- Resume file upload.
+- Optional job description.
+- Additional notes.
+
+Requirements:
+
+- Every upload creates a new immutable version.
+- Never overwrite earlier resume files.
+- Instructor can view authorized resume requests and download files securely.
+- Instructor can add review comments.
+- Preserve upload timestamps and reviewer identity.
+- Keep private file storage and short-lived authorized download links.
+- Validate file type, size and access permissions.
+- Design for malware scanning if an appropriate service is available.
+
+F. RU ZARA ATS Integration
+
+Inspect the existing RU ZARA ATS Python application and determine:
+
+- Existing API/service interfaces.
+- Input/output formats.
+- Resume parsing.
+- JD matching.
+- Keyword matching.
+- ATS scoring.
+- Missing skills/keywords.
+- Formatting checks.
+- Improvement suggestions.
+- Existing tests and deployment assumptions.
+
+Design a reusable integration adapter/service.
+
+Preserve analyzer provenance:
+
+- JD ID and version.
+- Analyzer version.
+- Scoring method/version.
+- Analysis timestamp.
+- Score breakdown.
+- Recommendations.
+- Resume version analyzed.
+
+Only compare scores directly when the JD and scoring methodology are comparable. Never fabricate ATS scores or present mock scores as real results.
+
+G. Analytics
+
+- Total students.
+- Questions today and this month.
+- Pending, in-progress and solved counts.
+- Batch-wise reports.
+- Module-wise reports.
+- Category-wise reports.
+- Individual student timeline.
+- Resume upload count.
+- Resume review count.
+- ATS growth comparison.
+- Instructor activity.
+
+Use authoritative persisted records for counts.
+
+H. Organization and Corporate Readiness
+
+- Multiple organizations.
+- Organization-specific batches, modules and classes.
+- Organization-specific instructors and students.
+- Tenant isolation.
+- Role-based authorization.
+- Audit logging.
+- Future billing/subscription readiness.
+- Do not implement speculative billing functionality unless already in scope.
+
+4. ROLE AND PERMISSION MODEL
+
+Document a permission matrix for:
+
+- STUDENT
+- INSTRUCTOR
+- ORG_ADMIN
+- PLATFORM_ADMIN
+
+The main instructor must be configurable, not hardcoded.
+
+Students must never access instructor or admin dashboards by manipulating URLs or API requests.
+
+Organization Admin must not automatically become Platform Admin.
+
+Document resource-level authorization for questions, resume files, ATS reports, batches, modules and classes.
+
+5. ARCHITECTURE CONSTRAINTS
+
+- Preserve existing Phase 1 implementation.
+- Preserve provider-neutral identity design.
+- Preserve PostgreSQL/Prisma architecture if already implemented.
+- Preserve forced RLS and tenant context protections.
+- Preserve separate migration/runtime database identities.
+- Preserve audit requirements.
+- Avoid unnecessary rewrites.
+- Avoid duplicate services and duplicate database entities.
+- Use migrations that are backward-compatible wherever practical.
+- Keep API contracts versionable.
+- Keep frontend and backend responsibilities separate.
+- Keep RU ZARA ATS integration behind an adapter.
+- Design for future corporate multi-tenancy.
+
+The previous Phase 1 security remediation report identified unresolved risks, including PSR-05, SECURITY DEFINER function review, live Firebase verification, invitation delivery, shared rate limiting and account-linking workflow. Verify the current repository and tracker before deciding their status. Do not silently mark unresolved risks as closed.
+
+6. REQUIRED DOCUMENTATION FILES
+
+Inspect existing documentation first. Update existing authoritative documents instead of creating duplicate competing documents.
+
+Create or update the following:
+
+1. "docs/DOUBTFLOW-FINAL-PRODUCT-ARCHITECTURE.md"
+   
+   - Product vision.
+   - Product scope.
+   - Actors and workflows.
+   - Student and instructor experiences.
+   - Feature boundaries.
+   - Future extension principles.
+
+2. "docs/DOUBTFLOW-TECHNICAL-ARCHITECTURE.md"
+   
+   - System architecture.
+   - Frontend/backend boundaries.
+   - Authentication.
+   - Authorization.
+   - Tenant isolation.
+   - PostgreSQL/Prisma design.
+   - File storage.
+   - ATS integration.
+   - Background processing where justified.
+   - Deployment architecture.
+   - Failure handling.
+
+3. "docs/DOUBTFLOW-DATABASE-DESIGN.md"
+   
+   - Entity relationships.
+   - Existing vs proposed entities.
+   - Fields and data ownership.
+   - Tenant-scoped foreign keys.
+   - Constraints and indexes.
+   - Migration plan.
+   - Historical batch snapshots.
+   - Question sequence design.
+   - Resume versioning.
+
+4. "docs/DOUBTFLOW-API-SPECIFICATION.md"
+   
+   - Endpoint inventory.
+   - Request/response contracts.
+   - Authentication and authorization.
+   - Validation.
+   - Error contracts.
+   - Pagination/filtering.
+   - Idempotency and concurrency behavior.
+
+5. "docs/DOUBTFLOW-SECURITY-AND-PRIVACY.md"
+   
+   - Threat model.
+   - Google authentication.
+   - Session security.
+   - Tenant isolation.
+   - Role permissions.
+   - Resume privacy.
+   - Secure downloads.
+   - Audit events.
+   - Rate limiting.
+   - CSRF/Origin protections.
+   - File validation.
+   - Data retention and deletion policy.
+   - Outstanding risks.
+
+6. "docs/DOUBTFLOW-ATS-INTEGRATION.md"
+   
+   - Actual RU ZARA analyzer audit.
+   - Existing capabilities.
+   - Integration boundary.
+   - API contract.
+   - Score provenance.
+   - Error handling.
+   - Test strategy.
+   - Missing capabilities.
+
+7. "docs/DOUBTFLOW-UI-UX-SPECIFICATION.md"
+   
+   - Student dashboard.
+   - Instructor dashboard.
+   - Organization admin.
+   - Platform admin.
+   - Registration/profile flow.
+   - Question form.
+   - Resume form.
+   - Student history.
+   - Instructor filters and tables.
+   - Responsive design and accessibility.
+
+8. "docs/DOUBTFLOW-IMPLEMENTATION-ROADMAP.md"
+   
+   - Ordered implementation phases.
+   - Dependencies.
+   - Acceptance criteria.
+   - Risks.
+   - Verification gates.
+
+9. "docs/DOUBTFLOW-EXECUTION-TRACKER.md"
+   
+   - Each feature.
+   - Status.
+   - Source evidence.
+   - Tests.
+   - Blockers.
+   - Next action.
+   - Owner decisions.
+
+10. "docs/DOUBTFLOW-OWNER-DECISIONS.md"
+
+- All approved decisions in this prompt.
+- Explicitly unresolved decisions.
+- Future additions.
+- Decision history.
+
+11. "docs/DOUBTFLOW-LOCAL-DEMO-GUIDE.md"
+
+- Prerequisites.
+- Environment setup.
+- Database setup.
+- Migrations.
+- Development commands verified from package scripts.
+- Test accounts/roles using safe local-only fixtures.
+- Student and instructor demo steps.
+- ATS integration demo.
+- Troubleshooting.
+
+12. "docs/DOUBTFLOW-ARCHITECTURE-CHANGELOG.md"
+
+- Date.
+- Document version.
+- Major decisions.
+- Breaking changes.
+- Future additions.
+
+Do not create a file just to satisfy a list if an equivalent authoritative document already exists. Reconcile and reference it instead.
+
+7. ARCHITECTURE FREEZE RULE
+
+After the documents are completed:
+
+- Declare a versioned architecture baseline.
+- Mark owner-approved requirements.
+- Mark technical assumptions.
+- Mark unresolved decisions.
+- Mark deferred features.
+- Mark security blockers.
+- Future additive features must follow the baseline.
+- Do not change core architectural decisions silently.
+- Any proposed breaking change must include rationale, impact analysis, migration plan and explicit owner approval.
+
+Minor additive improvements that do not change the approved product behavior may proceed autonomously and must be documented.
+
+8. AUTONOMOUS AUTHORITY
+
+You have permission to:
+
+- Inspect the entire repository.
+- Read and update project documentation.
+- Create the requested Markdown files.
+- Reconcile duplicate or outdated docs.
+- Update cross-references and execution trackers.
+- Inspect source code, tests, migrations and configuration.
+- Run safe read-only checks.
+- Run local tests when safe.
+
+During this first architecture task, do NOT modify application source code, database schema, migrations or production configuration.
+
+9. STRICT SAFETY BOUNDARIES
+
+Never:
+
+- Delete production or staging resources.
+- Run destructive database resets without explicit approval.
+- Expose secrets, tokens, student records or private resumes.
+- Commit or push changes unless separately authorized.
+- Deploy to staging or production.
+- Spend money or create paid infrastructure.
+- Rotate production secrets.
+- Change live Firebase, Render, cloud or database settings.
+- Mark an unresolved security finding as closed without evidence.
+
+Local test databases and disposable test fixtures may be used only after confirming they are not connected to real user data.
+
+10. VALIDATION
+
+After creating documentation:
+
+- Check Markdown links.
+- Check headings and references.
+- Check that all documents agree.
+- Check that no obsolete architecture contradicts the baseline.
+- Check that every feature has acceptance criteria.
+- Check that every security risk has an owner/status.
+- Check that the roadmap does not assume unverified integrations.
+- Check that Phase 1 is preserved.
+- Check that question lifecycle and ATS work are correctly identified as new/extended scope.
+
+11. FINAL REPORT
+
+Return:
+
+1. Architecture version and baseline status.
+2. Files created.
+3. Files updated.
+4. Existing features discovered.
+5. New features planned.
+6. Existing implementation gaps.
+7. Database changes proposed.
+8. Security blockers.
+9. RU ZARA ATS integration findings.
+10. Documentation validation results.
+11. Recommended next implementation phase.
+
+Do not claim implementation is complete merely because architecture documentation is complete.
+
+Start by inspecting the repository and existing documentation. Then produce the authoritative architecture baseline.
