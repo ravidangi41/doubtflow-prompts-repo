@@ -1,0 +1,16 @@
+Yes, you may restart Docker Desktop, but follow these precautions:
+
+1. First, check whether any containers or processes are still running or performing important operations.
+2. Do not delete, prune, reset, recreate or modify any Docker volumes.
+3. Do not run "docker compose down -v" or any destructive cleanup command.
+4. Preserve all existing Docker volumes, databases and project data, including RU ZARA and other projects.
+5. Restart Docker Desktop safely.
+6. Once Docker is running, verify all existing containers and volumes.
+7. Check DoubtFlow database connectivity and confirm that the existing data is intact.
+8. Check RU ZARA and other project containers without modifying their data.
+9. Run the CI simulation again with the new two-job concurrency limit.
+10. Record the exact test results and any remaining failures.
+
+If any volume or database appears missing, corrupted or inaccessible, stop immediately. Do not attempt automatic recovery or destructive repair. Report the findings first.
+
+Do not push code, deploy anything or change staging/production resources. Staging and production remain NO-GO.
