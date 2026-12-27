@@ -1,0 +1,7 @@
+Docker is running again and no data is missing. The CI simulation is still in progress, and I'll send the exact results when it finishes.
+
+- **DoubtFlow database:** it connects, and every application table matches the backup.
+- **RU ZARA main app:** all six containers are healthy, and every database table can be read.
+- **Volumes:** all 16 volumes that containers use are present.
+- **Not running:** eight other containers did not come back, because they aren't set to restart automatically. They are six `ruzara3-clean-…` containers and the two `devx-…-edge` ones. I've left them stopped.
+- **Failing:** `prosper-vista-research-web-1` keeps restarting because its image lacks the `app/static` folder. This is not a data problem.
