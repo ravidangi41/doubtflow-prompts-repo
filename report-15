@@ -1,0 +1,47 @@
+Written for: the DoubtFlow owner and whoever reviews the remediation (the tracker document).
+
+# Phase 1 security remediation: result
+
+The four High findings that could be fixed in code (PSR-01 to PSR-04) are fixed and tested locally, but **staging is still NO-GO and production is NOT READY**. The fifth High finding, PSR-05, is a design risk that needs your decision. Nothing was deployed, and Phase 2 was not started.
+
+The code had already been partly fixed since the review, so I retested every finding. Several of those earlier fixes had gaps. For example, 40 of 40 login attempts avoided the rate limiter by changing the case of the URL.
+
+## Findings
+
+| ID | Severity | What was done | Tests | Status |
+|---|---|---|---|---|
+| PSR-01 | High | Missing settings now stop startup; production rejects all mock settings | `auth-security` | Fixed |
+| PSR-02 | High | Every cookie request rechecks the provider account; revoked sessions end permanently | `auth-security` | Fixed against a simulated Firebase only |
+| PSR-03 | High | Tokens go only to a delivery adapter, never into responses or logs | `invitation-security` | Fixed |
+| PSR-04 | High | Runtime role has no direct access to the four global tables | `database-security` | Fixed |
+| PSR-05 | High | A test demonstrates that the risk remains | `database-security` | **Open** |
+| PSR-06 | Medium | Strict Origin check, security headers, limits that can't be bypassed by URL variants | `auth-security` | Shared limiter open |
+| PSR-07, 08 | Medium | Repeat revocation, saved expiry, real race tests | `invitation-security` | Fixed |
+| PSR-09 | Medium | Tenant context confirmed cleared on pooled connections | `database-security` | Closed |
+| PSR-10 | Medium | Clean replay and failed-migration recovery | `migrations` | CI open |
+| PSR-11 | Medium | Invitation revoke and expiry audited | `invitation-security` | Membership and account events open |
+| PSR-12 | Medium | Loopback-only database port; production rejects local passwords | `auth-security` (passwords only) | Secret scanning open |
+| PSR-13 | Medium | None; needs an approved account-linking workflow | None | **Open** |
+| PSR-14 | Low | Error messages are no longer logged | `auth-security` | Fixed |
+| PSR-15 | Info | Two tested dependency overrides; no Prisma upgrade needed | Full suite and `npm audit` | Fixed |
+
+The review also marked the migration role's `NOINHERIT` setting as verified, but it had no effect on PostgreSQL 16. That is now fixed and tested.
+
+## Test results
+- **API:** 92/92 on Node 26 and on a clean Node 24.24.0 install, using real PostgreSQL 16. 69 of these tests are new.
+- **Web:** 9/9, and the build passes.
+- **`npm audit`:** 0 vulnerabilities, down from 4 high.
+- **One failed run:** a migration test hit its 30-second limit on a busy machine. I reproduced it, raised the limit, and it then passed under similar load.
+
+## What blocks staging
+1. Live Firebase has never been tested.
+2. You need to accept PSR-05 or ask for stronger isolation: a compromised API can still choose any tenant.
+3. The PSR-04 fix uses six `SECURITY DEFINER` database functions, and your design document requires a separate security review for those.
+4. No invitation delivery channel is chosen, so creating an invitation returns 503.
+5. The proxy setting for rate limits must be configured, and running more than one API instance needs a shared limiter.
+
+## Your local setup
+- **Database:** your dev database container still has the old roles and is reachable from your network on port 5433. `npm run db:reset` followed by `npm run migrate:deploy` fixes both. The reset deletes local data; I saw no users or organizations in it.
+- **npm scripts:** `COMSPEC` on this machine points to a Terraform path, which broke `npx` in my shell. It should be `C:\Windows\System32\cmd.exe`.
+
+The full file list, remaining risks and two issues outside the review are in the [remediation tracker](Doubtflow/docs/PHASE-1-SECURITY-REMEDIATION-TRACKER.md). Dependency details are in the [dependency audit](Doubtflow/docs/DEPENDENCY-AUDIT.md).
