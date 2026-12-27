@@ -1,0 +1,127 @@
+DOUBTFLOW OWNER DECISION — COMPLETELY INDEPENDENT ATS ENGINE
+
+This is an explicit correction and replacement of the previous RU ZARA ATS integration decision.
+
+FINAL DECISION
+
+DoubtFlow MUST have its own independent ATS Resume Analysis Engine.
+
+RU ZARA MUST NOT be used for ATS functionality.
+
+Do not:
+
+- Import RU ZARA code.
+- Reuse RU ZARA resume extractors.
+- Reuse RU ZARA libraries or analyzer components.
+- Create a dependency on the RU ZARA repository.
+- Modify RU ZARA.
+- Call RU ZARA APIs or services.
+- Couple DoubtFlow ATS development to RU ZARA.
+
+Build and maintain ATS as a first-class, independent DoubtFlow product module.
+
+REQUIRED ATS WORKFLOW
+
+Any authorized Student or Instructor should be able to:
+
+1. Upload a Resume in PDF or DOCX format.
+2. Upload or paste a Job Description.
+3. Start an analysis.
+4. Receive a structured report.
+5. View an explainable ATS compatibility score.
+6. Identify matched and missing keywords.
+7. Review skills and experience alignment.
+8. See formatting and parsing warnings.
+9. Receive actionable improvement recommendations.
+10. Save analysis against the exact resume and JD versions.
+
+ATS ENGINE REQUIREMENTS
+
+Build an independent Python-based service/module with:
+
+- Resume document parsing.
+- JD parsing.
+- Text normalization.
+- Keyword extraction and matching.
+- Skills extraction and comparison.
+- Experience requirement comparison.
+- Education requirement comparison.
+- Section detection.
+- ATS formatting/readability checks.
+- Explainable weighted scoring.
+- Improvement recommendations.
+- Versioned analysis results.
+- Comprehensive automated tests.
+
+Use modular architecture so the extraction, matching, scoring and recommendation components can evolve independently.
+
+SCORING REQUIREMENTS
+
+Design a documented and configurable 0–100 compatibility score.
+
+The score must:
+
+- Be based on documented criteria and weights.
+- Show category-wise breakdown.
+- Explain why points were awarded or deducted.
+- Distinguish exact keyword matches from semantic or inferred matches.
+- Distinguish missing evidence from a confirmed skill gap.
+- Never fabricate information.
+- Never claim to predict the exact score of an employer's proprietary ATS.
+
+Add tests for scoring consistency and edge cases.
+
+VERSION TRACKING
+
+Every analysis must preserve:
+
+- Student ID.
+- Organization ID.
+- Resume version.
+- JD version.
+- ATS engine version.
+- Scoring methodology version.
+- Analysis timestamp.
+- Score breakdown.
+- Matched and missing keywords.
+- Recommendations.
+
+Support comparison between resume versions only when the JD and scoring methodology are comparable.
+
+SECURITY AND PRIVACY
+
+- Store resumes and JDs securely.
+- Enforce tenant isolation.
+- Validate uploaded files.
+- Use private file storage.
+- Prevent unauthorized downloads.
+- Never expose resume contents in logs.
+- Define retention and deletion behavior.
+- Keep analysis history protected by organization permissions.
+
+DOCUMENTATION UPDATES
+
+Update:
+
+- DOUBTFLOW-FINAL-PRODUCT-ARCHITECTURE.md
+- DOUBTFLOW-TECHNICAL-ARCHITECTURE.md
+- DOUBTFLOW-ATS-INTEGRATION.md
+- DOUBTFLOW-DATABASE-DESIGN.md
+- DOUBTFLOW-API-SPECIFICATION.md
+- DOUBTFLOW-SECURITY-AND-PRIVACY.md
+- DOUBTFLOW-IMPLEMENTATION-ROADMAP.md
+- DOUBTFLOW-OWNER-DECISIONS.md
+- DOUBTFLOW-EXECUTION-TRACKER.md
+- DOUBTFLOW-ARCHITECTURE-CHANGELOG.md
+
+Remove all planned RU ZARA ATS integration references from the active architecture. Historical decision records may remain clearly marked as superseded.
+
+EXECUTION
+
+Treat this as the final owner-approved ATS decision.
+
+Do not pause Phase 2 because of this decision. Phase 2 access and catalog work may proceed independently.
+
+Design the independent ATS module as a separate implementation phase. Do not claim it is implemented until its real engine, tests and end-to-end workflow exist.
+
+No deployment or production changes are authorized by this correction.
