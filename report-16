@@ -1,0 +1,70 @@
+Written for: you as project owner, and the engineers who will build from these documents.
+
+The DoubtFlow architecture baseline is written and frozen as v1.0, but one of your decisions doesn't match what exists: **RU ZARA has no ATS scorer**. This was documentation only. Phase 1 is still the only working backend, and Phase 2 has not started.
+
+## 1. Version and status
+Baseline **v1.0, 2026-12-27**. It separates approved requirements, technical assumptions, open decisions, deferred features and security blockers. Breaking changes need your explicit approval. Start with the [product architecture](Doubtflow/docs/DOUBTFLOW-FINAL-PRODUCT-ARCHITECTURE.md).
+
+## 2. Files created
+All 12 documents you listed are in [docs/](Doubtflow/docs/).
+
+## 3. Files updated
+- **Entry points:** README, AGENTS and SKILL now point to the baseline.
+- **Old documents:** 22 now carry a banner saying whether they are superseded, historical, supporting, deferred or an unapproved proposal. Nothing was deleted.
+- **RU ZARA rule:** AGENTS and SKILL banned all RU ZARA access. I narrowed that to match your ATS decision: its resume-analysis source may be read, and reused only once you confirm.
+
+## 4. What exists today
+- **Backend:** identity, sessions, organizations, invitations, roles, tenant isolation and a basic audit log.
+- **Web app:** a preview with sample data, not connected to the backend.
+
+## 5. New features planned
+- **Student side:** profiles, batches, questions numbered Q1, Q2, Q3, and resume versions.
+- **Instructor side:** claiming and solving questions, resume reviews, and main-instructor permissions.
+- **Shared:** modules M1–M12, resume analysis and reports.
+
+The question lifecycle and ATS are marked as new scope. All 25 features have acceptance criteria.
+
+## 6. Main gaps
+- No question, batch, module, resume, file, ATS or reporting backend exists.
+- The web app has no real sign-in.
+- Google-only sign-in is not enforced: any sign-in method enabled in Firebase would be accepted.
+- People can sign up but have no working way to join an organization.
+
+## 7. Database changes proposed
+There are four additive migration steps: people and catalog, questions, files and resumes, then analysis. All new tenant tables keep forced row-level security. None of this has been applied.
+
+## 8. Security blockers
+Staging is **NO-GO** and production is **NOT READY**. Of 18 tracked risks, 14 are open. Two are mitigated, and one is accepted. PSR-05 is accepted for local work only and stays open for staging. These block staging:
+- The PSR-05 decision for staging
+- A separate review of the six privileged database functions
+- Live Firebase testing, including the Google-only check
+- An invitation delivery channel
+- Shared rate limiting
+
+## 9. RU ZARA ATS findings
+- It checks 1–20 words the user types, using exact, case-sensitive matching. Its own output says it is "not an ATS score".
+- It has no scoring, automatic keyword discovery, formatting checks or improvement suggestions, and DoubtFlow has no service it can call.
+- Its PDF and Word text extractor is well built and worth reusing.
+- Of its 14 analyzer tests, 12 passed and 2 were skipped because libraries were missing. I didn't run the extractor's own tests.
+
+## 10. Validation
+- All 301 local links and anchors work, and every feature, risk and decision reference resolves.
+- No application source, schema, migration or configuration file changed, so I didn't rerun the test suites. The last results were 92/92 API and 9/9 web.
+- The demo guide's API steps were run on a throwaway database. Its database start-up and web commands were not rerun.
+
+## 11. Recommended next phase
+**Phase 2, access and catalog:** real sign-in in the web app, profiles, batches, modules and member management. Question management follows in Phase 3.
+
+## Questions for you
+1. **How should ATS proceed?** I recommend starting with an honest "keyword match" and approving a real scorer separately. If you meant a different ATS app, tell me where it is. Please also confirm that DoubtFlow may reuse RU ZARA code, since that project has no license file.
+2. **How should students join an organization after signing up?** I recommend a join code plus administrator approval. Until you decide, access stays invitation-only, and invitations can't be delivered yet.
+3. **What extra powers should the main instructor have?** I suggest releasing or reassigning claims, verifying batches and seeing instructor activity. Until you decide, the role adds none.
+
+The rest are in [owner decisions](Doubtflow/docs/DOUBTFLOW-OWNER-DECISIONS.md), each with a safe interim behavior.
+
+The slow file comparison has now finished, and it matches the results I already reported: the older documents only gained their banners, and the independent security review is unchanged.
+
+The baseline is complete, and I haven't started Phase 2. I still need your answers on ATS, how students join an organization, and the main instructor's powers.
+
+Do you approve starting Phase 2 as local development only, with no deployment?
+Do you approve starting Phase 2 as local development only, with no deployment?
