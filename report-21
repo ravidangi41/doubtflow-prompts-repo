@@ -1,0 +1,63 @@
+# DoubtFlow: consolidated report
+
+**All five CI jobs passed, and DoubtFlow and RU ZARA stayed healthy afterwards.** I pushed and deployed nothing. **Staging and production remain NO-GO.**
+
+## CI simulation
+This ran on commit `1317a2b`, two jobs at a time, in about 5 minutes. It was a local simulation; no hosted CI run has ever happened.
+
+| Job | Result | Details |
+|---|---|---|
+| API | Pass, 134 s | 232/232 tests, 0 failed |
+| Web | Pass, 133 s | 32/32 tests |
+| ATS engine | Pass, 82 s | 172/172 tests, 2 warnings |
+| Lint | Pass, 183 s | No errors |
+| Security | Pass, 24 s | No known vulnerable packages, no secrets in Git history |
+
+**Remaining test failures: none.** This closes the earlier failed run. The results are in the [test report](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md), committed locally as `349301c`.
+
+## Docker health after the run
+
+| Item | State |
+|---|---|
+| DoubtFlow database | Healthy, no errors logged |
+| RU ZARA main app | All 6 containers healthy, web addresses respond, every database table readable |
+| Volumes | All 525 still present, none added or removed since the restart |
+| Eight stopped containers | Untouched |
+| Prosper Vista Research | Database healthy, website failing |
+
+- **The stopped RU ZARA 3.0 databases are unchecked:** their volumes exist, but I can't confirm the data inside while they are stopped.
+- **DoubtFlow's database holds no application records:** every table is empty, as it is in both backups. Nothing was lost, but "data intact" here means the structure and migration history.
+
+## Prosper Vista `app/static`: root cause
+**The folder was never in the project, so a rebuild or restart cannot fix it.** The website has failed this way since at least 8 December, long before the Docker crash.
+
+1. **Missing files:** the code needs `app/static` with `index.html`, `login.html` and `admin.html`. No commit in the Git history copied into the image has them. The project was uploaded through GitHub's website, which probably lost the folders.
+2. **Wrong layout:** the original Dockerfile expects the code in an `app` folder, but `main.py` was uploaded to the top level. The Dockerfile was later edited locally to work around this, which exposed the missing folder.
+
+I found no `login.html` or `admin.html` in your project, Downloads, Desktop or Documents folders. `prosper_vista_research.html` in your OneDrive Documents may be an early version of the home page.
+
+**Proposed fix (nothing changed yet):**
+1. Find the original `app/static` folder, perhaps on the computer used for the upload. Otherwise the three pages must be rewritten.
+2. In a separate copy, move the code into `app/` and restore the original Dockerfile.
+3. Build under a new image name and test it with a temporary database.
+4. Replace only the website container after you approve. The database and its volume stay untouched.
+
+**Security issue:** the current image contains the project's `.env` file with its settings and any passwords. Don't share or upload that image. The original Dockerfile avoids this.
+
+## DoubtFlow security blockers before staging
+
+| Blocker | Needed from you |
+|---|---|
+| 14 privileged functions reviewed only by me | Name an independent reviewer (ODR-42) |
+| Remaining risk if the API is compromised | Decide after that review (ODR-10, **not accepted**) |
+| No hosted CI | Choose a Git host and allow the upload (ODR-43) |
+| No hosting, HTTPS or production containers | Choose host, region and budget (ODR-15) |
+| No real file storage or malware scanner; PDFs with scripts are accepted with a warning | Choose services and a policy (ODR-09) |
+| Rate limits are not shared between servers | Shared limits, or one API instance (ODR-18) |
+| Google sign-in tested only with a simulation | Create or approve a Firebase test project (R-03) |
+
+Staging then needs its own approval. Resume deletion remains disabled.
+
+## What I need from you next
+1. **DoubtFlow:** who will review the privileged functions? ODR-10 can't be decided until that is done, and the [review package](Doubtflow/docs/DOUBTFLOW-PRIVILEGED-FUNCTION-REVIEW-PACKAGE.md) is ready to send.
+2. **Prosper Vista:** do you still have the original `app/static` folder? If not, I can draft replacement pages for you to review.
