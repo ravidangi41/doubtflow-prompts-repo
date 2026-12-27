@@ -1,0 +1,40 @@
+Your ATS decision is now the approved design, and RU ZARA is out of the active architecture. I also started Phase 2, as you allowed, and its first backend part works locally. The ATS engine is **designed, not built**, and nothing was deployed.
+
+## ATS decision
+- **Documents:** the baseline is now v1.1. I updated all ten documents you listed, plus the UI spec, demo guide, README, AGENTS and SKILL. RU ZARA now appears only as a prohibition or as history marked superseded.
+- **Engine:** the [ATS engine document](Doubtflow/docs/DOUBTFLOW-ATS-INTEGRATION.md) specifies an independent Python service with separate extraction, matching, scoring and recommendation parts.
+- **Score:** 0–100, with a reason for every point:
+
+| Category | Weight |
+|---|---|
+| Required skills | 30 |
+| Relevant experience | 20 |
+| Keywords | 15 |
+| Preferred skills | 10 |
+| Education | 10 |
+| Formatting | 10 |
+| Sections | 5 |
+
+- **Honesty rules:** every match must quote real resume text. "Not found in your resume" is kept separate from a confirmed gap, and a failed analysis shows no number.
+- **Phase:** the engine is Phase 5. It can be built alongside other phases, but its upload-to-report workflow needs Phase 4 files first.
+- **RU ZARA exposure:** I read RU ZARA's analyzer earlier, under your previous instruction. The new design contains none of its code, and I deleted my temporary copy.
+
+## Phase 2 progress
+- **Built in the API:** member list, suspend and restore, student-entered batches with verification, modules M1–M12, classes and class types, and organization time zone.
+- **Security fixes:** only Google sign-ins are accepted now. I also fixed a real bug where two administrators removing each other at the same moment left the organization with none.
+- **Tests:** all 145 API and 9 web tests pass, and `npm audit` reports 0 vulnerabilities. I haven't rerun them on Node 24, the project's official version.
+- **Not done yet:** the web app still shows sample data and isn't connected to the API. Main-instructor powers, self-service joining, account linking and automated checks (CI) also remain.
+- **Your local database:** I didn't touch it. It needs the new migration, and its roles are outdated, so follow the [demo guide](Doubtflow/docs/DOUBTFLOW-LOCAL-DEMO-GUIDE.md); its reset step deletes local data.
+
+Staging is still **NO-GO**. The new member-list database function also needs the separate security review, which makes seven functions awaiting it.
+
+## Please check these assumptions
+1. When an instructor uploads a resume, it is saved to a student they choose, as that student's next version.
+2. Students can delete their own resumes and job descriptions, which also erases the related reports.
+3. The score weights are my starting proposal and haven't been validated against real hiring results.
+
+## Decisions still needed
+1. **How should students join an organization after signing up?** I recommend a join code plus administrator approval. Until you decide, only invitations work, and those can't be delivered yet.
+2. **What extra powers should the main instructor have?** I suggest releasing or reassigning claims, verifying batches and seeing instructor activity. Until you decide, only administrators can verify batches.
+
+Next, I'll connect the web app to the API with real sign-in and build the member, batch and module screens. Neither decision blocks that.
