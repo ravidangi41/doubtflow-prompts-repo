@@ -1,0 +1,33 @@
+Thanks for the consolidated report. Good work getting all five CI simulation jobs to pass and confirming that DoubtFlow and the RU ZARA main application remained healthy.
+
+Please proceed with the following instructions:
+
+1. DoubtFlow security
+
+- Keep staging and production NO-GO.
+- Prepare the ODR-42 independent security review package for an external qualified reviewer.
+- Do not treat your own review as independent approval.
+- Keep ODR-10 open until the independent review is completed.
+- Do not push code or upload the repository to any Git hosting provider.
+- Continue safe local development and testing wherever possible.
+
+2. Prosper Vista website recovery
+
+- Do not modify the existing website container or database.
+- Continue checking whether the original "app/static" files can be recovered from available local project history or backups.
+- If they cannot be recovered, prepare replacement "index.html", "login.html" and "admin.html" pages in a completely separate working copy for my review.
+- Do not replace the existing website container until I explicitly approve the tested replacement.
+
+3. Environment security
+
+- Treat the ".env" file embedded in the current Prosper Vista image as sensitive.
+- Do not share, publish or upload that image.
+- Prepare an inventory of potentially exposed secrets and a safe rotation plan. Do not change credentials yet.
+
+4. Project safety
+
+- Keep all Docker volumes and databases untouched.
+- Do not restart the eight stopped containers without a separate dependency review.
+- Continue maintaining accurate test reports and execution documentation.
+
+Please continue all safe, independent work and provide the next consolidated report with evidence, remaining blockers and proposed owner decisions.
