@@ -1,0 +1,13 @@
+Thanks for the recovery update. Good to know that DoubtFlow data, RU ZARA databases and all 16 Docker volumes are intact.
+
+Please continue with the following:
+
+1. Let the current DoubtFlow CI simulation finish and provide the exact results for all five jobs.
+2. Do not restart the eight stopped containers yet. Leave them untouched until we review their dependencies and purpose.
+3. Investigate the Prosper Vista Research Web missing "app/static" issue separately. Do not modify or rebuild its image until you have identified the root cause and proposed a safe fix.
+4. Do not perform Docker volume cleanup, database resets or destructive operations.
+5. Confirm that DoubtFlow and RU ZARA remain healthy after the CI simulation.
+
+Keep staging and production NO-GO. Do not push or deploy anything.
+
+Once the CI simulation finishes, provide a consolidated report covering test results, failures, Docker health and any remaining security blockers.
