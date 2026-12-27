@@ -1,0 +1,36 @@
+DoubtFlow now works end to end on your machine: joining, questions, resumes, ATS analysis, reports and administration. Nothing has been deployed. **Staging is still NO-GO and production is NOT READY**, mostly because of decisions and outside accounts only you can supply.
+
+## What works
+- **Joining:** people sign in, enter an organization's join code, and see nothing until an administrator approves them. Google sign-in is built, but I've only tested it with a simulated provider.
+- **Questions:** the four states you approved, claiming by one instructor at a time, permanent history and the main instructor's powers.
+- **Resumes and ATS:** permanent resume versions, instructor reviews, and DoubtFlow's own Python engine. It explains every point and quotes the resume for every match.
+- **Reports and administration:** monthly figures, student timelines, instructor activity, an audit log, and management of modules, batches and members.
+- **Web app:** every screen uses real data; the sample screens and role switcher are gone.
+
+## Final test results
+
+| Check | Result |
+|---|---|
+| API and database | 213 of 213 passed |
+| Web app | 32 of 32 passed |
+| ATS engine | 106 of 106 on Linux; 105 on Windows, where 1 Linux-only test is skipped |
+| Whole product in a real browser | 9 of 9 steps passed |
+| Known vulnerabilities | 0 |
+
+The API tests also passed on a clean Node 24 install. With 100,000 made-up questions, two reports were too slow, so I rewrote them. Typical response times are now under 60 ms.
+
+## What to know
+- **ATS accuracy is unproven on real resumes.** I wrote both the engine and its test resumes. It also can't yet detect white text hidden in a PDF.
+- **Your local database was upgraded.** It had no users or organizations; I backed it up first and reset nothing.
+- **Your local database is open to your network.** Its container accepts connections from other devices, using well-known development passwords. Running `npm run db:up` should recreate it with access from this computer only.
+- **Resumes can't be deleted yet**, following your instruction to wait for an approved deletion workflow.
+- **The automated checks (CI) are written but have never run**, because the project isn't in a Git repository.
+
+## What I need from you
+1. A Firebase test project, to test Google sign-in for real.
+2. Someone independent to review the 13 privileged database functions.
+3. A decision on whether staging can accept the risk that a compromised API could reach every organization's data (ODR-10).
+4. A choice of hosting, file storage and malware scanner.
+5. Privacy, retention and deletion rules before any real student data goes in.
+
+To try it, follow the [demo guide](Doubtflow/docs/DOUBTFLOW-LOCAL-DEMO-GUIDE.md). The rest is in [release readiness](Doubtflow/docs/DOUBTFLOW-RELEASE-READINESS.md), the [test report](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md) and [owner decisions](Doubtflow/docs/DOUBTFLOW-OWNER-DECISIONS.md).
