@@ -1,0 +1,48 @@
+DOUBTFLOW — PRE-COMMIT REVIEW, LOCAL COMMIT AND CI VERIFICATION
+
+Owner authorizes one local Git commit for the completed Phases A, B and C, followed by local CI simulation.
+
+Step 1 — Pre-commit inspection
+
+- Inspect all 39 changed files and folders.
+- Review git status and complete diff.
+- Check for secrets, credentials, personal data, generated files and unrelated changes.
+- Verify migration 14 and its checksum handling.
+- Confirm migration behavior on a fresh database and the backed-up demo database.
+- Confirm existing data and permissions remain intact.
+
+If any unexpected, sensitive or destructive change is found, STOP and report it. Do not silently exclude or modify files.
+
+Step 2 — Local commit
+
+If all checks pass:
+
+- Create one descriptive local commit for Phases A, B and C.
+- Do not amend commit 4491fd1.
+- Do not push.
+- Do not create a remote branch.
+- Do not deploy.
+- Do not modify staging or production.
+
+Step 3 — Local CI simulation
+
+After the commit:
+
+- Run the complete local CI simulation.
+- Include API/database tests, web tests, ATS engine tests, container checks, build, lint and type checks where supported.
+- Clearly identify any checks that cannot run.
+- Do not report skipped checks as passed.
+
+Step 4 — Final report
+
+Provide:
+
+- New commit hash.
+- Files included.
+- Pre-commit security review results.
+- Migration verification results.
+- Exact CI job results.
+- Any failures or skipped checks.
+- Confirmation that no push, deployment, staging or production changes occurred.
+
+Stop if any safeguard would be violated.
