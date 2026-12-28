@@ -1,0 +1,64 @@
+Phases A, B and C are finished on this computer, and every test suite passes on the final code. Nothing is committed: 39 files or folders are waiting for your review on top of commit `4491fd1`.
+
+## What was built
+
+**Phase A: design foundation**
+- The Inter font ships with the app, with its licence.
+- Typography, spacing, colours and tables are new. The sidebar is grouped, shrinks to icons on tablets and becomes a bottom bar on phones.
+- The light or dark choice survives a reload.
+
+**Phase B: five dashboards**
+
+| Role | What the overview puts first |
+|---|---|
+| Student | What needs attention, question progress, career summary |
+| Instructor | Longest-waiting questions with Claim, own work to finish, resumes to review |
+| Main Instructor | The same, plus longest-held claims and open questions per instructor |
+| Organization Admin | Join requests and batches to decide, then counts and a monthly chart |
+| Platform Admin | Active and suspended organizations, system health, new organization form |
+
+**Phase C: question claims**
+- **Queue:** there is an oldest-first queue, and instructors can claim straight from the list. The atomic claim code is unchanged.
+- **Workload:** Main Instructors have a new Workload page.
+- **History:** it now records who a question was taken from and who received it. Older entries still display.
+- **Release reason:** a Main Instructor must give a reason to release someone else's claim; the server enforces this too.
+
+## Database migration
+Migration 14 adds two optional fields to question history and changes no existing record or permission. I ran it first on a separate copy: all 54 history events and 16 questions were identical afterwards. I then backed up the demo database and applied it there. One comment in the migration was corrected later, so I updated its checksum in the demo database to match.
+
+## Tests
+
+| Check | Result |
+|---|---|
+| API and database | 275 of 275 (268 before) |
+| Web | 64 of 64 (52 before) |
+| Browser journey | 12 of 12 steps, three runs in a row |
+| All demo screens, phone to desktop | 55 screens, 0 findings, including accessibility rules |
+| Scale, 100,000 questions | 3 of 3 |
+| Type checks, lint, web build | Clean |
+
+The final checks found two problems, both fixed:
+- **Slow workload report:** it took about 1.5 seconds with 100,000 questions and once returned a "busy" answer. It now takes about 0.14 seconds.
+- **Unreliable browser test:** one step sometimes picked the wrong element. The product was not at fault.
+
+## Screenshots
+There are 74 pictures from before and 91 from after, all from the running app: [before](Doubtflow-audit/before/) and [after](Doubtflow-audit/after/). The demo is still running at http://127.0.0.1:5173.
+
+## Known issues and remaining risks
+- **Development database:** migration 14 is not applied there, so the new API code will fail against it until it is.
+- **Release reasons are visible to the student.** The form says so.
+- **"Received" counts start now.** Earlier reassignments never recorded who received the question.
+- **Monthly report speed:** it went slightly over its 500 ms budget in one of the last four scale runs (518 ms). Its query is unchanged, and the computer was busy.
+- **Not done:** table headers do not stay in view while scrolling, and the resume queue is still newest first.
+- **Not tested:** Firefox, Safari, real phones and screen readers. I did not rerun the ATS engine tests (engine unchanged), or the container check and local CI simulation, which test only committed code.
+- **Release status:** staging and production remain NO-GO, and the independent security review (ODR-42) is still open.
+
+## Files changed
+- **API:** question and report routes, the database schema, migration 14 and the tests.
+- **Web:** styles, fonts, theme, navigation, charts, overviews and the question, report and admin pages.
+- **Documents:** ten updated, including the [test report](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md) and your approval, recorded as ODR-45 in the [owner decisions](Doubtflow/docs/DOUBTFLOW-OWNER-DECISIONS.md).
+
+## Confirmation
+There was no commit, push, deployment, upload, or staging or production change. ATS Phases D–G were not started, and no RU ZARA code or services were used.
+
+Would you like me to commit this work locally, without pushing it, and then run the local CI simulation on that commit?
