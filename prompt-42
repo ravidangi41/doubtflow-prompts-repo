@@ -1,0 +1,443 @@
+DOUBTFLOW — FINAL COMPLETION AUDIT + AUTONOMOUS LOCAL REMAINING WORK + CLOUDFLARE FREE DEPLOYMENT FEASIBILITY
+
+Prepared for: Project Owner
+Repository: "C:\project\Doubtflow"
+GitHub: "https://github.com/ravidangi41/doubtflow"
+Current approved main commit: "10f48f38de6d902b16ce7c7edaaa82a9123c9e76"
+Latest confirmed hosted CI: GitHub Actions run "52316704489" — all 6 jobs passed:
+
+- lint
+- web
+- api
+- engine
+- images
+- security
+
+Current release status: Production NO-GO; Staging NO-GO.
+
+---
+
+YOUR MISSION
+
+Prepare DoubtFlow for the owner's next-day cloud deployment decision.
+
+Perform a complete evidence-based audit of the current repository, identify every remaining task, finish all safe and authorized local work, and prepare a technically accurate Cloudflare Free Deployment feasibility and cost report.
+
+Do not merely create another checklist. Inspect the actual source code, database schema, migrations, tests, configuration, architecture, security documents, and deployment files.
+
+Do not assume an earlier report is still accurate.
+
+The current repository state is the source of truth.
+
+PHASE 1 — Establish the current baseline
+
+1. Inspect Git status, branch, HEAD, origin and remote main.
+2. Confirm that local HEAD and GitHub main are consistent with the approved commit.
+3. Verify that the previous hosted CI run belongs to the exact approved commit.
+4. Inspect the complete "docs/production/" package.
+5. Inspect "docs/production/PRODUCTION-OWNER-APPROVALS.md".
+6. Inspect the final production readiness report and release tracker.
+7. Identify all documentation statements that are outdated because the latest changes were committed and pushed.
+8. Record the actual current application architecture and dependencies.
+
+Do not change Git history.
+
+PHASE 2 — Complete authentication audit and implementation
+
+This is a priority.
+
+DoubtFlow must support:
+
+A. Continue with Google / Gmail
+B. Email address + password registration and login
+
+Inspect the actual implementation.
+
+Verify:
+
+- Google OAuth/Firebase authentication boundary.
+- Google token verification on the backend.
+- Email/password registration.
+- Email verification.
+- Password hashing.
+- Login and logout.
+- Access and refresh token handling.
+- Secure session persistence.
+- Password reset.
+- Account linking between Google and email/password.
+- Duplicate account prevention.
+- Verified email ownership.
+- Organization join code.
+- Organization Admin approval.
+- Organization membership and role authorization.
+- Student, Instructor, Main Instructor, Organization Admin and Platform Admin permissions.
+- Rate limits and account lockout behaviour.
+- CSRF, CORS, cookie and session security.
+- Audit logging without logging passwords, tokens or sensitive personal data.
+
+Important owner requirements:
+
+- One person must not accidentally receive duplicate student accounts when using Google and email/password.
+- Account linking must require verified ownership and must not allow account takeover.
+- Google sign-in does not automatically grant organization access.
+- Organization membership approval must remain enforced.
+- Do not bypass Firebase or Google verification using mock tokens in production code.
+- Do not introduce a new authentication provider without documenting the trade-offs.
+
+Implement safe missing local functionality and tests where possible.
+
+If a Firebase project, OAuth credentials, email provider, DNS setting or external approval is required, prepare the configuration and exact owner instructions. Do not create accounts, modify external credentials or deploy.
+
+PHASE 3 — Full remaining-work audit
+
+Audit all application modules and roles.
+
+Include:
+
+1. Multi-tenant isolation.
+2. Organization signup and approval.
+3. Student dashboard.
+4. Instructor dashboard.
+5. Main Instructor workload and reassignment.
+6. Organization Admin dashboard and controls.
+7. Platform Admin.
+8. Batch and module management.
+9. Class management.
+10. Question submission and permanent Q-number sequence.
+11. Claim, release, reassignment and solution workflows.
+12. Question history and audit trail.
+13. Resume upload and immutable versions.
+14. Resume review queue and access controls.
+15. ATS extraction, JD matching and explainable scoring.
+16. Analytics and reporting.
+17. Export and data deletion workflows.
+18. Notifications and live updates.
+19. Accessibility and responsive mobile/desktop experience.
+20. Error handling and operational health endpoints.
+
+For each feature report:
+
+- Complete and tested.
+- Implemented but not fully verified.
+- Partially implemented.
+- Missing.
+- Blocked by external service.
+- Requires owner decision.
+
+Never mark a feature complete based only on a frontend screen existing.
+
+PHASE 4 — Security and database readiness
+
+Review all known security and owner-decision items:
+
+- ODR-42: independent PostgreSQL privileged-function security review.
+- ODR-43: GitHub security, 2FA, repository membership and branch protection.
+- R-08: hosted CI enforcement and merge protection.
+- PF-06 and PF-09 residual security concerns.
+- Admin MFA.
+- Authentication rate-limit design.
+- Secure file upload and download.
+- Malware scanning.
+- Secret management.
+- Database connection encryption.
+- PostgreSQL privileges and RLS.
+- Tenant isolation.
+- Backup and restore.
+- Database migration safety.
+- Audit logs.
+- Incident response.
+- Monitoring and alerting.
+
+Inspect migration 14 carefully.
+
+Do not apply migration 14 to the development, demo, staging or production database unless separately authorized.
+
+Do not alter the existing 20-per-15-minute authentication limit without owner approval. Document the multi-user/shared-IP impact and possible secure alternatives.
+
+Do not claim ODR-42 is closed without a qualified independent reviewer.
+
+PHASE 5 — Complete safe local work
+
+Use maximum reasonable autonomy for ordinary local development.
+
+You are authorized to:
+
+- Fix verified application bugs.
+- Complete missing local frontend/backend functionality.
+- Add tests.
+- Improve validation and error handling.
+- Fix security defects.
+- Improve accessibility and responsiveness.
+- Improve documentation.
+- Prepare deployment configuration drafts.
+- Improve CI checks.
+- Prepare backup/restore automation.
+- Prepare operational scripts.
+- Run local tests and local Docker validation.
+
+Preserve the approved architecture and multi-tenant model.
+
+Never import, reuse, call or depend on RU ZARA code, APIs, services or libraries.
+
+Do not rebuild working features unnecessarily.
+
+Do not introduce unrequested features.
+
+Do not use real student data, real resumes or real personal data in tests.
+
+Use synthetic data only.
+
+PHASE 6 — Cloudflare Free deployment feasibility
+
+Research current official Cloudflare documentation and inspect the actual DoubtFlow technology stack.
+
+Evaluate these components separately:
+
+A. Frontend
+
+- Cloudflare Pages.
+- Cloudflare Workers Static Assets.
+- GitHub integration.
+- Custom domain and HTTPS.
+- SPA routing and environment configuration.
+
+B. API
+
+- Cloudflare Workers.
+- Python Workers and FastAPI compatibility.
+- Existing API framework compatibility.
+- CPU limits, memory, execution limits and request limits.
+- Authentication/session compatibility.
+- Database connectivity.
+- WebSocket or live-update requirements.
+
+C. Database
+
+- Existing PostgreSQL architecture.
+- Cloudflare D1.
+- PostgreSQL external hosting.
+- Hyperdrive.
+- Migration compatibility.
+- Transaction behaviour.
+- RLS and privileged PostgreSQL functions.
+- Backup and restore.
+- Tenant isolation.
+
+Do not assume D1 is a drop-in PostgreSQL replacement.
+
+D. Resume/ATS engine
+
+- Existing Python engine and Docker image.
+- Python Workers/Pyodide compatibility.
+- Package compatibility.
+- PDF/DOCX extraction dependencies.
+- CPU and memory requirements.
+- Long-running job processing.
+- Queues and Workflows.
+- Cloudflare Containers.
+- Free versus paid requirements.
+
+Do not weaken ATS scoring or remove features to fit a hosting platform.
+
+E. File storage
+
+- Cloudflare R2.
+- Free storage and operation allowances.
+- Private buckets.
+- Signed URLs.
+- Encryption.
+- Resume access control.
+- Malware scanning.
+- Retention and deletion.
+- Backup and recovery.
+
+F. Email and identity
+
+- Google OAuth.
+- Firebase authentication.
+- Email verification.
+- Password reset email.
+- SMTP or transactional email provider.
+- Free quotas and restrictions.
+
+G. Operations
+
+- Logs.
+- Monitoring.
+- Alerts.
+- Database backup.
+- Recovery.
+- Rate limits.
+- WAF and bot protection.
+- Secrets.
+- Deployment rollback.
+
+For every component provide:
+
+Item| Required result
+Cloudflare product| Exact service
+Free plan| Yes / No / Limited
+Current allowance| Official documented quota
+DoubtFlow compatibility| Pass / Partial / Fail
+Required code change| Exact work
+External dependency| Yes / No
+Estimated monthly cost| USD and INR
+Main risk| Specific issue
+
+Use current official Cloudflare documentation as the primary source.
+
+Clearly distinguish:
+
+- Truly free.
+- Free within usage limits.
+- Requires a paid plan.
+- Requires a third-party service.
+- Technically unsuitable.
+
+Do not claim 100% free hosting unless every required component has been accounted for.
+
+PHASE 7 — Compare deployment architectures
+
+Prepare at least these three options:
+
+1. Cloudflare-first, maximum free-tier architecture.
+2. Cloudflare frontend/security + external PostgreSQL and API/ATS hosting.
+3. Existing Docker/PostgreSQL architecture on a suitable low-cost hosting provider, with Cloudflare DNS/CDN/WAF.
+
+Compare:
+
+- Monthly cost.
+- Free allowance.
+- Compatibility with current source code.
+- PostgreSQL support.
+- Python ATS support.
+- Private resume storage.
+- Security.
+- Backup and restore.
+- Scaling.
+- Vendor lock-in.
+- Migration effort.
+- India/Singapore region availability and latency.
+- Operational complexity.
+
+Do not rewrite the architecture simply to make the Cloudflare option appear free.
+
+Preserve PostgreSQL and the existing ATS engine unless a separately reviewed migration proves safe and beneficial.
+
+PHASE 8 — Testing
+
+Run all appropriate local checks:
+
+- API/database tests.
+- Frontend tests.
+- ATS engine tests.
+- Browser journeys.
+- Docker image tests.
+- Security checks.
+- Migration tests on disposable database copies.
+- Tenant isolation tests.
+- Authentication tests.
+- File upload and access tests.
+- Load and scale tests.
+
+Record every failed run, including resource exhaustion and timeouts.
+
+Do not hide failed runs because a later retry passed.
+
+Do not represent local CI as hosted GitHub CI.
+
+The latest hosted CI evidence is run "52316704489", 6/6 passed, for commit "10f48f3".
+
+Any new commit will require a new hosted CI run before being considered verified remotely.
+
+PHASE 9 — Documentation and final decision package
+
+Update documentation to reflect verified current facts.
+
+Create or update:
+
+1. "docs/production/FINAL-REMAINING-WORK-AUDIT.md"
+2. "docs/production/CLOUDFLARE-FREE-FEASIBILITY.md"
+3. "docs/production/CLOUD-ARCHITECTURE-COMPARISON.md"
+4. "docs/production/AUTHENTICATION-READINESS.md"
+5. "docs/production/FINAL-OWNER-DECISIONS.md"
+6. "docs/production/FINAL-DEPLOYMENT-DECISION-PACKAGE.md"
+
+Include:
+
+- Completed items.
+- Remaining local work.
+- External dependencies.
+- Owner approvals.
+- Security blockers.
+- Cloudflare feasibility.
+- Other hosting alternatives.
+- Exact free-tier limits.
+- Monthly cost estimate.
+- Recommended architecture.
+- Deployment prerequisites.
+- Rollback strategy.
+- Backup and restore strategy.
+- Staging and production release gates.
+
+Separate facts, assumptions, estimates and recommendations.
+
+ABSOLUTE SAFETY BOUNDARIES
+
+You may prepare local code and deployment drafts.
+
+You are NOT authorized to:
+
+- Push to GitHub.
+- Deploy to Cloudflare, Render, AWS, GCP, Azure or any other provider.
+- Create or modify cloud resources.
+- Create Firebase projects.
+- Purchase a domain or subscription.
+- Enable paid billing.
+- Upload project data to external services.
+- Use real student or resume data.
+- Change external credentials.
+- Modify production or staging databases.
+- Apply migration 14 to the development database.
+- Change authentication rate limits.
+- Close ODR-42, ODR-43 or R-08.
+- Disable security controls.
+- Delete staging or production resources.
+
+Do not commit or push any changes without separate owner approval.
+
+Keep database backups, secrets, ".env" files, private keys, certificates, runtime data and test logs out of Git.
+
+If any task requires an owner decision, document the exact decision required and continue with independent safe tasks.
+
+FINAL REPORT FORMAT
+
+At the end, provide:
+
+1. Current Git state and latest commit.
+2. Total features audited.
+3. Complete / Partial / Missing / Blocked counts.
+4. Local fixes implemented.
+5. Tests and exact results.
+6. Failed test runs and explanations.
+7. Authentication readiness, especially Google + Email/Password.
+8. Security blockers and owner decisions.
+9. Cloudflare Free feasibility.
+10. Three cloud architecture comparisons.
+11. Monthly estimated cost in USD and INR.
+12. Recommended deployment architecture with reasons.
+13. Exact work remaining before staging.
+14. Exact work remaining before production.
+15. Owner decisions required tomorrow.
+16. Files changed.
+17. Secrets/data exclusion verification.
+18. Confirmation that no push or deployment occurred.
+
+Finish with a clear recommendation:
+
+- READY FOR CLOUD DECISION
+- NOT READY FOR CLOUD DECISION
+
+Do not confuse readiness for a decision with readiness for deployment.
+
+Start by auditing the actual repository. Work autonomously on all safe local tasks. Stop at the authorization boundaries and present the complete evidence-based report.
