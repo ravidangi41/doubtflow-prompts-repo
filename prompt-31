@@ -1,0 +1,26 @@
+APPROVED: Perform the initial GitHub push for DoubtFlow.
+
+Repository: https://github.com/ravidangi41/doubtflow
+Visibility: Private
+Remote name: origin
+Branch: main
+Expected HEAD: eeb819f54ae776631fce27ca6cec3518d0c78499
+
+Authorized actions:
+
+1. Add the GitHub repository as remote origin.
+2. Push the complete local main branch and its 23 commits.
+3. Verify the remote branch points to the exact expected commit.
+4. Confirm the GitHub Actions workflow starts and report its run URL and status.
+
+Strict boundaries:
+
+- Do not change repository visibility.
+- Do not push any other branch or tags.
+- Do not modify source code, database or configuration.
+- Do not deploy to staging or production.
+- Do not modify cloud resources.
+- Do not expose credentials or tokens.
+- Do not resolve unrelated release blockers automatically.
+
+After the push, stop and provide a detailed report. Wait for further owner approval.
