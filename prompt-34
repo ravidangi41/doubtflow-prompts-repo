@@ -1,0 +1,31 @@
+I approve the proposed cleanup fix for DoubtFlow, subject to the following strict scope.
+
+Repository: C:\project\Doubtflow
+
+Approved files ONLY:
+
+- scripts/stack-check.mjs
+- scripts/stack-cleanup.mjs
+- scripts/stack-cleanup.test.mjs
+
+Before committing:
+
+1. Inspect the complete diff of all three files.
+2. Confirm no unrelated files are modified.
+3. Confirm all nine existing container checks remain unchanged.
+4. Confirm cleanup errors are not suppressed.
+5. Confirm no secrets or sensitive files are included.
+6. Verify the existing chmod 777 line is unchanged and document it as a separate security follow-up.
+
+If all checks pass:
+
+1. Create one local commit containing exactly these three files.
+2. Push only main to origin/main using a normal push, never force.
+3. Verify GitHub main points to the new commit SHA.
+4. Check the new GitHub Actions run triggered by this push.
+5. Report the run URL and all six job results.
+
+Do not modify documentation, database, migrations, workflows, or other files.
+Do not deploy or change cloud resources.
+Do not rerun or modify any other workflow manually.
+Stop after reporting the push and hosted CI results.
