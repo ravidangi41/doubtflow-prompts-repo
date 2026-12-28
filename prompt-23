@@ -1,0 +1,21 @@
+Excellent. The Module and Class validation change is approved and complete.
+
+Please use the latest review bundle:
+
+"Doubtflow/review-bundles/doubtflow-odr42-a6d892d.zip"
+
+From this point, prioritize closing the remaining DoubtFlow release blockers rather than adding unrelated features.
+
+1. Prepare the ODR-42 independent security review package for an external PostgreSQL security specialist.
+2. Verify that the package contains the correct 15 privileged functions and matching database access rules.
+3. Prepare the reviewer outreach message and confidentiality checklist. Do not send anything without my approval.
+4. Prepare a clear owner-decision document for ODR-10, R-03, ODR-43, ODR-15, ODR-09, ODR-18, ODR-07 and ODR-08.
+5. Prepare recommendations and implementation plans for each decision.
+6. Continue safe local testing, security remediation and documentation.
+7. Do not introduce unnecessary new features or redesign the approved architecture.
+
+Keep staging and production NO-GO until the independent review, required owner decisions and release checks are completed.
+
+Nothing may be pushed, uploaded, purchased or deployed without separate authorization.
+
+Continue autonomous work on all remaining tasks that do not depend on external approval.
