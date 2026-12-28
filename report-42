@@ -1,0 +1,26 @@
+# The push succeeded, but I can't read the CI result from here
+
+GitHub's `main` is now at your approved commit. I don't have the CI run's URL or result, so **treat CI for this commit as unconfirmed, not passed.**
+
+| Check | Result |
+|---|---|
+| Local HEAD before the push | `10f48f38de6d902b16ce7c7edaaa82a9123c9e76`, as approved |
+| GitHub `main` before the push | `bfd5fd732cb3e731d633bd08e3feda502b51ed9a`, as expected |
+| Push | Normal fast-forward, `bfd5fd7..10f48f3`, one commit |
+| GitHub `main` after the push | `10f48f38de6d902b16ce7c7edaaa82a9123c9e76`, read back from GitHub |
+| Other branches or tags on GitHub | None |
+| Local working tree | Clean, no new commit |
+
+## Why the CI result is missing
+The repository is private, and GitHub answers 404 to requests that aren't signed in. The GitHub command-line tool isn't installed here. Git's saved login on this computer might work, but you approved it for pushing, not for reading GitHub's API, so I didn't use it that way.
+
+## How to get it
+The push should have started a CI run. These pages need your GitHub sign-in:
+- **This commit's checks:** https://github.com/ravidangi41/doubtflow/commit/10f48f38de6d902b16ce7c7edaaa82a9123c9e76/checks
+- **All runs:** https://github.com/ravidangi41/doubtflow/actions
+
+Please send me the run's URL and the result of each of the six jobs: lint, web, api, engine, images and security. If one failed, also paste the last 50 or so lines of its log. I'll then give you the full outcome and the cause of any failure.
+
+**Look at the *images* job first.** This commit changes the most there: the new way of sharing files without `chmod 777`, and the seven permission tests, which run on GitHub for the first time. All six jobs passed in the local simulation, but that isn't a GitHub result.
+
+I changed no documentation or configuration and deployed nothing. Production and staging remain NO-GO, and ODR-42, ODR-43 and R-08 remain open. I've stopped here.
