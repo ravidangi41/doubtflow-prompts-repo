@@ -1,0 +1,53 @@
+# The local commit is made; nothing was pushed or deployed
+
+**Commit:** `10f48f38de6d902b16ce7c7edaaa82a9123c9e76` on `main`, directly after `bfd5fd7`. The working tree is clean, and `main` is one commit ahead of GitHub. **Production and staging remain NO-GO.**
+
+## Your nine checks
+
+| # | Check | Result |
+|---|---|---|
+| 1–2 | Read the diff of all 20 modified files and all 17 new files | Done |
+| 3–4 | Compare with Section 18; no unrelated files | All 37 match |
+| 5 | Nine fixes present and tested | Yes. Two have no automated test of their own: the nginx update (checked by an earlier image scan) and the role script (checked again today by hand) |
+| 6 | Sign-in limit | Still 20 per 15 minutes |
+| 7 | Migration 14 on the development database | Not applied; the database still has 13 migrations |
+| 8 | Deployment files are clearly drafts | Yes, after one small addition (below) |
+| 9 | Secret and sensitive-data scan | Clean across the 37 files and all 26 commits; only made-up `example.com` addresses |
+
+**One change since your review:** `production.env.example` had no draft label, so I added a comment line: "DRAFT, NOT DEPLOYED, NOT APPROVED". No setting changed.
+
+## Test evidence
+All suites ran today on exactly the committed content. GitHub has not tested this commit.
+
+| Suite | Result |
+|---|---|
+| CI simulation | 6 of 6 jobs (280 API, 64 web and 172 engine tests) |
+| Containers, with browser and load | 11 of 11 |
+| Shared-folder permissions | 7 of 7 |
+| Scale | 3 of 3, on the second run |
+| Browser journey | 12 of 12, on the fourth run |
+
+**Some runs failed first.** The computer was short of memory, and another project's tests were running at the same time.
+- **Scale:** the first run failed 2 of 3. One report was over its time budget, and 17 of 150 simultaneous questions were refused as "busy". The unchanged rerun passed.
+- **Browser journey:** three runs hit the 130-second overall limit; no completed step failed. The passing run used the script's own setting to allow 300 seconds.
+- **Load:** nothing was lost, but responses were much slower than in the earlier runs: reading p95 was 6.9 seconds, against 1.0 and 1.4. The committed evidence document shows only the earlier runs.
+
+All logs, including the failed runs, are in `C:\project\Doubtflow-audit\production-readiness\pre-commit\`.
+
+## Excluded files
+- **Database backup:** `C:\project\Doubtflow\backups\doubtflow-2026-12-28T11-36-23-550Z.dump`. Git ignores it, and no dump appears anywhere in the history.
+- **Also left out:** the other backups, both real `.env` files, demo data and reports, review bundles, build output, and the test logs outside the repository.
+
+## Committed files (37)
+- **Application (4):** `apps/api/src/app.ts`, `config.ts`, `server.ts`, `test/auth-security.test.ts`
+- **Containers and CI (5):** `Dockerfile`, `docker-compose.stack.yml`, `docker/postgres/init/001_roles.sql`, `docker/web/default.conf.template`, `.github/workflows/ci.yml`
+- **Scripts (4):** `scripts/load-check.mjs` (new), `stack-check.mjs`, `stack-cleanup.mjs`, `stack-cleanup.test.mjs`
+- **Deployment drafts (3, new):** `deploy/compose/docker-compose.production.yml`, `deploy/compose/production.env.example`, `deploy/render/render.yaml`
+- **Existing documents (8):** `README.md`, `SKILL.md`, and in `docs/`: `DOUBTFLOW-API-SPECIFICATION.md`, `DOUBTFLOW-ARCHITECTURE-CHANGELOG.md`, `DOUBTFLOW-EXECUTION-TRACKER.md`, `DOUBTFLOW-OPERATIONS-RUNBOOK.md`, `DOUBTFLOW-RELEASE-READINESS.md`, `DOUBTFLOW-TEST-REPORT.md`
+- **`docs/production/` (13, new):** `CLOUD-PORTABILITY-REPORT.md`, `FINAL-PRODUCTION-READINESS-REPORT.md`, `PRODUCTION-ARCHITECTURE.md`, `PRODUCTION-BACKUP-AND-RESTORE.md`, `PRODUCTION-DATABASE-PLAN.md`, `PRODUCTION-DEPLOYMENT-RUNBOOK.md`, `PRODUCTION-ENVIRONMENT-INVENTORY.md`, `PRODUCTION-INCIDENT-RESPONSE.md`, `PRODUCTION-OWNER-APPROVALS.md`, `PRODUCTION-ROLLBACK-RUNBOOK.md`, `PRODUCTION-SECURITY-CHECKLIST.md`, `PRODUCTION-TEST-EVIDENCE.md`, `RENDER-DEPLOYMENT-RUNBOOK.md`
+
+## Still open
+- ODR-42, ODR-43 and R-08 are unchanged.
+- Several documents still say these changes are "not committed", which was true when you reviewed them. I left that wording alone; it can be corrected along with the next GitHub CI result.
+
+Do you approve a normal push of this one commit to main on GitHub, which will also start the hosted CI run?
