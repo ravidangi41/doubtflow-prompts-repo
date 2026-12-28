@@ -1,0 +1,25 @@
+Proceed with Step 1 of DoubtFlow production-readiness work.
+
+Objective: Remove the existing chmod 777 permission from scripts/stack-check.mjs without weakening any security or container checks.
+
+Scope:
+
+1. Inspect the current temporary-directory creation and Docker bind-mount workflow.
+2. Design a secure permission model that allows the container to access only the required synthetic test files.
+3. Remove chmod 777.
+4. Preserve the existing container checks and cleanup behavior.
+5. Add focused Linux permission and cleanup tests.
+6. Reproduce the GitHub Actions Linux runner conditions.
+7. Run all nine container checks and relevant tests.
+8. Review the complete diff and secret scan.
+
+Strict boundaries:
+
+- Local changes only.
+- No commit or push.
+- No deployment.
+- No database or cloud changes.
+- Do not weaken permissions or suppress errors.
+- Do not modify unrelated files.
+
+Report the root cause, files changed, test results and remaining risks. Stop for owner review.
