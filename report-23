@@ -1,0 +1,25 @@
+Module and Class are now mandatory for Live Class and Old/Recorded Class questions, and optional for Personal, Interview and Other. The form, the API and the database each enforce this separately. All tests pass, and nothing was pushed or deployed.
+
+## What changed
+- **Form:** Personal, Interview and Other can now name a module and class. Before, Personal could name neither, and the other two only a module. Changing the module clears the chosen class.
+- **API:** it refuses a class without its module, a class from a different module, anything from another organization, and archived modules or classes.
+- **Database:** a new migration applies the same category rules and stops a class being stored under the wrong module. It also closes a gap where the database alone would have accepted a class question with no class number; the API already refused that.
+- **Unlisted classes:** as before, if an administrator hasn't listed any classes for a module, students type the class number.
+
+Your development database has the new migration. I backed it up and verified the backup first, and its data is unchanged.
+
+## Tests
+
+| Check | Result |
+|---|---|
+| API and database | 266 of 266 passed, including 15 new tests (3 for each category) |
+| Web | 50 of 50 passed, including 10 new tests (2 for each category) |
+| Whole product in a browser | 10 of 10 steps passed |
+| CI simulation on your computer, commit `d75b197` | All 6 jobs passed |
+
+My first full run had two failures in resume tests, unrelated to this change. The tests were picking up your local settings file, so I fixed the test setup to ignore it. The latest commit, `a6d892d`, only adds documents.
+
+## Status
+The [tracker](Doubtflow/docs/DOUBTFLOW-EXECUTION-TRACKER.md#remaining-work) no longer lists this question, and your clarification is recorded under ODR-39. **Phase 7 is still marked not complete, and staging and production remain NO-GO.** The independent security review (ODR-42), the risk decision that follows it (ODR-10), live Google sign-in, a Git host, hosting, and file storage with scanning are all still open.
+
+For the outside reviewer, send `Doubtflow/review-bundles/doubtflow-odr42-a6d892d.zip` instead of the earlier bundles. I also corrected its guide, which said 14 privileged functions when there are 15.
