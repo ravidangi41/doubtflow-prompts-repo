@@ -1,0 +1,40 @@
+The 11 documentation files are committed and pushed: GitHub's `main` now points to `bfd5fd732cb3e731d633bd08e3feda502b51ed9a`. **I couldn't verify that CI #3 started**, because the repository is private and I can't see its runs from here.
+
+## Commit and push
+
+| Item | Result |
+|---|---|
+| Commit | `bfd5fd732cb3e731d633bd08e3feda502b51ed9a`, "docs: record the GitHub push and hosted CI results" |
+| Parent | `b2c22d65fa8d2b2eb18161e83324b6b578102a90`, unchanged |
+| Staged diff | Rechecked before committing: 56 lines added, 24 removed, only the 11 reviewed files |
+| Push | Normal push of `main` only, at 16:23 India time |
+| GitHub `main` | Matches the new commit |
+| Working tree | Clean |
+
+## Files changed
+- [SKILL.md](Doubtflow/SKILL.md)
+- [docs/DEPENDENCY-AUDIT.md](Doubtflow/docs/DEPENDENCY-AUDIT.md)
+- [docs/DOUBTFLOW-ARCHITECTURE-CHANGELOG.md](Doubtflow/docs/DOUBTFLOW-ARCHITECTURE-CHANGELOG.md)
+- [docs/DOUBTFLOW-EXECUTION-TRACKER.md](Doubtflow/docs/DOUBTFLOW-EXECUTION-TRACKER.md)
+- [docs/DOUBTFLOW-IMPLEMENTATION-ROADMAP.md](Doubtflow/docs/DOUBTFLOW-IMPLEMENTATION-ROADMAP.md)
+- [docs/DOUBTFLOW-OWNER-DECISION-BRIEF.md](Doubtflow/docs/DOUBTFLOW-OWNER-DECISION-BRIEF.md)
+- [docs/DOUBTFLOW-OWNER-DECISIONS.md](Doubtflow/docs/DOUBTFLOW-OWNER-DECISIONS.md)
+- [docs/DOUBTFLOW-RELEASE-READINESS.md](Doubtflow/docs/DOUBTFLOW-RELEASE-READINESS.md)
+- [docs/DOUBTFLOW-SECURITY-AND-PRIVACY.md](Doubtflow/docs/DOUBTFLOW-SECURITY-AND-PRIVACY.md)
+- [docs/DOUBTFLOW-TECHNICAL-ARCHITECTURE.md](Doubtflow/docs/DOUBTFLOW-TECHNICAL-ARCHITECTURE.md)
+- [docs/DOUBTFLOW-TEST-REPORT.md](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md)
+
+## CI #3: please confirm
+The workflow runs on every push to `main`, so a run should have started. I don't have its exact address. You can find it in the list of runs:
+
+https://github.com/ravidangi41/doubtflow/actions/workflows/ci.yml
+
+Look for the newest run, on commit `bfd5fd7`. It should have six jobs: lint, web, api, engine, images and security. If you send me its address or a screenshot, I can check the result.
+
+## Still open
+- **ODR-42, ODR-43 and R-08:** none was closed.
+- **Migration 14:** still not applied to the development database.
+- **`chmod 777` follow-up:** still open.
+- **Staging and production:** still NO-GO.
+
+Nothing was deployed, and no cloud resources were changed. I've stopped here and am waiting for your next approval.
