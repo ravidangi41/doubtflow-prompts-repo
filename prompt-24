@@ -1,0 +1,229 @@
+DOUBTFLOW — PREMIUM PRODUCT REDESIGN & CAREER INTELLIGENCE AUDIT
+
+OWNER REQUIREMENT
+
+Perform a comprehensive, read-only audit and prepare a safe implementation plan for the existing DoubtFlow application.
+
+The scope includes ALL user roles and the existing Question Claim workflow, plus a proposed expansion of ATS Analysis into a complete Resume and Career Intelligence platform.
+
+Do not modify code yet.
+
+1. PREMIUM DASHBOARD REDESIGN — ALL ROLES
+
+Audit and propose redesigns for:
+
+- Student Dashboard
+- Instructor Dashboard
+- Main Instructor Dashboard
+- Organization Admin Dashboard
+- Platform Admin Dashboard
+
+Use a consistent premium design system but role-specific layouts and priorities.
+
+Student
+
+Include:
+
+- Personalized welcome and learning overview.
+- Question statistics and progress.
+- Pending, claimed/in-progress, solution-provided and solved questions.
+- Recent question activity.
+- Resume uploads and version history.
+- ATS analysis history and career insights.
+- Notifications and quick actions.
+
+Instructor
+
+Include:
+
+- New/unclaimed question queue.
+- Claim and release claim actions.
+- My claimed questions.
+- Pending solutions and workload.
+- Resume review queue.
+- Student activity and progress.
+- ATS analysis and report review.
+- Clear question status and history.
+
+Main Instructor
+
+Include:
+
+- Organization-wide question overview.
+- Instructor workload and activity.
+- Question reassignment and claim release.
+- Batch verification and authorized management workflows.
+
+Organization Admin
+
+Include:
+
+- Organization-level operations.
+- Members, invitations and approvals.
+- Batch, module and class management.
+- Organization reports and configuration.
+
+Platform Admin
+
+Include:
+
+- Platform-wide organization overview.
+- Platform health and administration.
+- Secure operational controls.
+
+2. QUESTION CLAIM WORKFLOW AUDIT
+
+Inspect existing implementation before proposing changes.
+
+Verify:
+
+- Atomic claim behavior.
+- Concurrent claim protection.
+- Release and reassignment permissions.
+- Claim history and audit trail.
+- Instructor workload visibility.
+- Question status transitions.
+- Main Instructor authorization boundaries.
+
+Do not rebuild working functionality unnecessarily.
+
+3. ATS ANALYSIS — PROPOSED CAREER INTELLIGENCE PLATFORM
+
+Audit the existing ATS engine and UI, then propose an extended workflow.
+
+Inputs
+
+A. Resume upload:
+
+- PDF and DOCX.
+- Existing resume version selection.
+- New resume version upload.
+
+B. Job Description:
+
+- Paste JD text.
+- Upload JD as PDF or DOCX.
+- Extract job title, required skills, preferred skills, experience and responsibilities.
+
+C. LinkedIn:
+
+- LinkedIn profile URL.
+- Authorized data access or user-provided profile export.
+- Do not bypass login, scrape restricted content or violate platform restrictions.
+
+D. GitHub:
+
+- GitHub profile URL.
+- Public repository analysis.
+- Repository README, languages, project structure and available commit activity.
+- Private repository analysis only with explicit authorization.
+
+Analysis
+
+Propose an evidence-based analysis engine that combines:
+
+- Resume content.
+- Job description requirements.
+- LinkedIn professional evidence.
+- GitHub project evidence.
+
+Produce:
+
+- Explainable Resume–JD compatibility score.
+- Exact and semantic skill matches.
+- Required versus preferred skills.
+- Experience and project relevance.
+- LinkedIn profile completeness.
+- GitHub project portfolio insights.
+- Skill gaps and missing evidence.
+- Resume improvement recommendations.
+- Suggested interview preparation topics.
+
+Never fabricate experience, skills, project contributions or activity.
+Distinguish verified evidence, user-provided claims and unavailable data.
+Do not interpret missing public GitHub activity as proof that a student has no experience.
+Clearly explain the scoring method and limitations.
+
+4. STUDENT AND INSTRUCTOR EXPERIENCE
+
+Student must be able to:
+
+- Upload and manage resume versions.
+- Submit a JD for analysis.
+- Add LinkedIn and GitHub profile links.
+- Generate and view analysis reports.
+- Compare resume versions and job matches.
+- View recommendations.
+
+Instructor must be able to:
+
+- Access only authorized students' resumes and reports.
+- Compare a student's resume with a JD.
+- Review evidence and analysis.
+- Add review comments and feedback.
+- Track review status and history.
+
+Preserve organization isolation and existing privacy permissions.
+
+5. SECURITY AND PRIVACY AUDIT
+
+Inspect:
+
+- Resume and JD file validation.
+- Malware scanning.
+- Secure private storage.
+- File download authorization.
+- Third-party data access consent.
+- GitHub OAuth scope minimization if required.
+- LinkedIn data access limitations.
+- Organization-level data isolation.
+- Retention and deletion requirements.
+- Audit logging and rate limiting.
+
+Never upload private resumes or profile data to external services without explicit approval.
+
+6. PREMIUM DESIGN SYSTEM
+
+Propose:
+
+- Visual identity and color palette.
+- Typography and spacing.
+- Premium navigation and sidebar.
+- Cards and tables.
+- Charts and progress visualizations.
+- Status indicators.
+- Empty, loading and error states.
+- Light and dark themes.
+- Responsive desktop, tablet and mobile layouts.
+- Accessibility and keyboard navigation.
+
+7. REQUIRED DELIVERABLES
+
+Produce:
+
+1. Existing functionality inventory.
+2. Screens and components audit.
+3. Student and Instructor before/after design proposals.
+4. Other role dashboard proposals.
+5. Question Claim workflow audit.
+6. ATS current-versus-proposed capability matrix.
+7. ATS architecture and data-flow proposal.
+8. Security, privacy and third-party integration risks.
+9. Prioritized implementation phases.
+10. Dependencies, estimates and acceptance criteria.
+11. Regression test strategy.
+12. Owner decisions required before implementation.
+
+STRICT SAFETY RULES
+
+- READ-ONLY AUDIT ONLY.
+- No source code, CSS, assets or configuration changes.
+- No database changes or migrations.
+- No commits, pushes, deployments or external uploads.
+- No production or staging changes.
+- Do not modify existing approved architecture.
+- Preserve existing workflows and tests.
+- Do not reuse RU ZARA code, services or dependencies.
+- Clearly distinguish existing capabilities from proposed features.
+
+Finish with a prioritized implementation plan and wait for explicit owner approval.
