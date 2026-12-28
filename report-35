@@ -1,0 +1,47 @@
+The fix is committed and pushed: GitHub's `main` now points to `b2c22d65fa8d2b2eb18161e83324b6b578102a90`. **I can't report the hosted CI results, because I have no access to them from here.** Please don't treat hosted CI as passed yet.
+
+## Checks before the commit
+
+| Check | Result |
+|---|---|
+| Complete diff of the three files inspected | **PASS** |
+| No other files modified | **PASS** |
+| Nine container checks unchanged | **PASS**: that whole section is identical to the previous commit |
+| Cleanup errors not suppressed | **PASS**: each one is collected and reported, and makes the run fail |
+| No secrets or sensitive files | **PASS**: secret scan clean |
+| Existing `chmod 777` line unchanged | **PASS** |
+
+## Commit and push
+
+| Item | Result |
+|---|---|
+| New commit | `b2c22d6`, directly after `eeb819f` |
+| Files | Exactly the three approved scripts |
+| Push | Normal push of `main` only, at 15:56 India time |
+| Working tree | Clean |
+
+## Hosted CI: not confirmed
+The push should have started a run by itself, and I started or reran nothing manually. The repository is private, so GitHub shows runs only to someone signed in. I didn't take the sign-in saved for Git to use for this.
+
+1. Open https://github.com/ravidangi41/doubtflow/actions
+2. Open the newest "CI" run, titled "fix: let the container's user empty the shared files…".
+3. Send me a screenshot of its job list and its address.
+
+| Job | Hosted result for `b2c22d6` | Local simulation of the same three files |
+|---|---|---|
+| lint | Not confirmed | Passed |
+| web | Not confirmed | Passed |
+| api | Not confirmed | Passed |
+| engine | Not confirmed | Passed |
+| images | Not confirmed | Passed on Windows; the full check also passed as a GitHub-like Linux user |
+| security | Not confirmed | Passed |
+
+If a job fails, open its failed step and include the error text.
+
+## Separate security follow-up: `chmod 777`
+[stack-check.mjs:22](Doubtflow/scripts/stack-check.mjs#L22) still opens its temporary folder to every user on the machine that runs the check. The risk is low: the folder exists only during the check and holds only made-up data. A better version would share the files without opening the folder to everyone. This is noted in the commit message, since documentation was out of scope. The new test also uses `777` on its own temporary folder, to copy the same conditions.
+
+## Still open
+ODR-42, migration 14 on the development database, and documents that still say "not pushed". Staging and production remain NO-GO. Nothing was deployed, and no cloud resources, workflows, databases or documents were changed.
+
+I've stopped here and am waiting for the hosted results or your next instruction.
