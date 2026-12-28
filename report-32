@@ -1,0 +1,38 @@
+The push did not go through. GitHub rejected it, so no code was uploaded and no GitHub Actions run started. Your local repository is unharmed.
+
+## Why it failed
+Git identifies every commit with one of two ID formats, and the two sides don't match:
+
+| Repository | ID format |
+|---|---|
+| Local DoubtFlow | SHA-1, the usual format (40-character IDs) |
+| GitHub `ravidangi41/doubtflow` | **SHA-256**, the newer format (64-character IDs) |
+
+GitHub itself reports SHA-256 for this repository, while a well-known public repository I compared it with reports SHA-1. Git can't push between the two formats. This is not a sign-in, permission or code problem, and trying again won't help.
+
+## Current state
+
+| Item | Status |
+|---|---|
+| Remote `origin` | Added, pointing to the approved address |
+| Remote `main` branch | Doesn't exist; the repository is still empty |
+| GitHub Actions | No run, so there is no URL to report |
+| Visibility | Still private; anonymous visitors get "not found" |
+| Local HEAD | `eeb819f54ae776631fce27ca6cec3518d0c78499`, working tree clean |
+| Other branches, tags, code, databases, deployments | Untouched |
+
+I stopped after the one attempt and did not force anything.
+
+## How to fix it
+**Recommended: replace the empty GitHub repository with a SHA-1 one.** It contains nothing, so nothing is lost, and all 23 commits keep their IDs. This has to be done from your GitHub account:
+1. Delete the empty `doubtflow` repository in its GitHub settings.
+2. Create it again with the same name, as **Private**, without a README, `.gitignore` or licence.
+3. If the form offers an object or hash format, choose **SHA-1**.
+
+The address stays the same, so `origin` will still be right.
+
+**Not recommended: converting the local repository to SHA-256.** That would rewrite all 23 commits with new IDs. The commits you approved, the CI evidence and the documents would then point to IDs that no longer exist.
+
+ODR-42, migration 14 on the development database, and the staging and production NO-GO are unchanged.
+
+Once you have recreated the repository, do you approve me checking that it is private, empty and SHA-1, and then pushing the same main branch at eeb819f to it?
