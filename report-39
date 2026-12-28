@@ -1,0 +1,48 @@
+`chmod 777` is gone from the container check, and all nine checks pass under GitHub-like runner conditions. Everything is local: nothing is committed, pushed or deployed, and no existing database or cloud resource was touched.
+
+## Root cause
+On Linux, the user running the check (UID 1001 on the simulated runner) creates the temporary folder. The API container runs as a different user (UID 1000) and has to store files there. `chmod 777` solved that by letting every user on the computer read and write the folder.
+
+## New permission model
+
+| Location | Mode | Who gets in |
+|---|---|---|
+| Temporary directory | `700` | Only the user running the check |
+| Shared `files` folder inside it | `770` | That user, plus the API and worker containers through the user's group |
+| Files the API stores | `700` folders, as before | Only the container's own user |
+
+- **Containers:** they still run as their own non-root user, and the worker's access is still read-only.
+- **Other users:** they can't reach the files, even if they belong to the same group, because the outer directory is private.
+- **Root:** no `sudo` or root helper is used, and root's group is never given to a container.
+
+## Files changed
+- [scripts/stack-check.mjs](Doubtflow/scripts/stack-check.mjs): `chmod 777` removed. The existing non-root check now also confirms that the API and worker aren't in root's group.
+- [scripts/stack-cleanup.mjs](Doubtflow/scripts/stack-cleanup.mjs): creates the shared folder. The cleanup steps and error reporting are the same as before.
+- [scripts/stack-cleanup.test.mjs](Doubtflow/scripts/stack-cleanup.test.mjs): now 7 tests, up from 3.
+- [docker-compose.stack.yml](Doubtflow/docker-compose.stack.yml): adds the group to the API and worker. Only this check uses the file.
+
+## Test results
+
+| Check | Result |
+|---|---|
+| Focused permission and cleanup tests on Linux | 7 of 7 passed (on Windows, 1 passes and 6 are skipped) |
+| Runner simulation (non-root UID 1001, Node 24.24.0) | 9 of 9 passed in both runs, nothing left behind |
+| Permissions recorded during a run | `700`, `770` and `700`, as designed |
+| Same check with the group removed | Failed with `EACCES`, as it should, so the group is what grants access |
+| Deliberate failure partway through | Exit code 1, error shown, everything cleaned up |
+| Windows, including the browser check | 10 of 10 passed |
+| Lint and type checks | Passed |
+| Secret scan of all 25 commits and this diff | No leaks found |
+
+I didn't rerun the API, web and engine test suites, because none of their code changed.
+
+## Remaining risks
+- **Not yet run on GitHub:** the simulation uses Debian and Docker Desktop, not GitHub's Ubuntu runner. Only a push will confirm it there.
+- **Focused tests aren't in CI:** the workflow runs the container check itself, but not these 7 tests. Adding them means changing the workflow, which was outside this scope.
+- **Unusual Docker setups:** rootless Docker or remapped user IDs may block the group access. The check would then fail with an error, not open up access.
+- **Administrators:** anyone with root or Docker access on the computer can still read the made-up test files.
+- **Documents:** four of them still list `chmod 777` as open. I left them alone, so they need a small update once you accept this.
+
+The logs are in `C:\project\Doubtflow-audit\ci-chmod-fix\`. ODR-42, ODR-43, R-08 and migration 14 are still open, and staging and production remain NO-GO.
+
+Do you approve committing these four files to main as one local commit, without pushing?
