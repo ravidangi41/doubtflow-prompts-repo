@@ -1,0 +1,41 @@
+The documents now record the push and the hosted CI result. I changed 11 Markdown files and nothing else, and nothing is committed or pushed. HEAD and GitHub's `main` are both still at `b2c22d65fa8d2b2eb18161e83324b6b578102a90`.
+
+## What is recorded
+
+| Run | Run ID | Commit | Result |
+|---|---|---|---|
+| CI #1 | 52265444025 | `eeb819f54ae776631fce27ca6cec3518d0c78499` | Failed: *images* only, with the cause and the fix |
+| CI #2 | 52275623514 | `b2c22d65fa8d2b2eb18161e83324b6b578102a90` | Passed: all six jobs |
+
+CI #1's run ID comes from your earlier screenshot. I can't read the private repository's runs myself, so the test report says that you read these results on GitHub.
+
+## Files changed
+
+| File | Change |
+|---|---|
+| [Test report](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md) | New "Hosted CI" section with both runs, the cause and the open `chmod 777` |
+| [Architecture changelog](Doubtflow/docs/DOUBTFLOW-ARCHITECTURE-CHANGELOG.md) | Push and hosted CI entry |
+| [Release readiness](Doubtflow/docs/DOUBTFLOW-RELEASE-READINESS.md) | CI and Git host rows; migration 14 and `chmod 777` listed as work left |
+| [Execution tracker](Doubtflow/docs/DOUBTFLOW-EXECUTION-TRACKER.md) | CI status and the same two open items; "Hosted CI" is no longer listed as a blocker |
+| [Owner decisions](Doubtflow/docs/DOUBTFLOW-OWNER-DECISIONS.md) | ODR-43 facts, and your approvals added to the history |
+| [Decision brief](Doubtflow/docs/DOUBTFLOW-OWNER-DECISION-BRIEF.md) | Current state of ODR-43 |
+| [Security and privacy](Doubtflow/docs/DOUBTFLOW-SECURITY-AND-PRIVACY.md) | Risk R-08 facts; status still Open |
+| [Technical architecture](Doubtflow/docs/DOUBTFLOW-TECHNICAL-ARCHITECTURE.md), [roadmap](Doubtflow/docs/DOUBTFLOW-IMPLEMENTATION-ROADMAP.md), [dependency audit](Doubtflow/docs/DEPENDENCY-AUDIT.md) | One outdated CI sentence each |
+| [SKILL.md](Doubtflow/SKILL.md) | Three outdated statements that there is no remote or CI |
+
+I left superseded and dated history documents as they were.
+
+## Checks
+- **Full diff reviewed:** 56 lines added and 24 removed, all on this topic.
+- **Links and structure:** all 397 internal links work; tables, headings and reference numbers are consistent.
+- **Outdated statements:** a final search found no "not pushed" or "never run" wording left.
+- **Scope:** no code, tests, workflows, migrations, databases or cloud resources were touched.
+
+## Still open in the documents
+- **Your four items:** ODR-42, migration 14 on the development database, the `chmod 777` follow-up, and staging and production as **NO-GO**. No document claims deployment readiness.
+- **ODR-43 (Git host) and R-08 (hosted CI):** the evidence is there, but closing them is your decision, so I left both open.
+- **Not checked on GitHub:** two-factor sign-in, the member list, and whether a failed CI run blocks a merge.
+
+Pushing this commit would start CI #3, because every push to `main` runs the workflow.
+
+Do you approve committing these 11 documentation files as one new local commit and pushing it to main on GitHub?
