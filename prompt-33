@@ -1,0 +1,55 @@
+Investigate and fix the GitHub Actions hosted CI failure in the DoubtFlow repository.
+
+Repository: C:\project\Doubtflow
+Failed workflow: CI #1
+Commit: eeb819f54ae776631fce27ca6cec3518d0c78499
+Failed job: images
+Failed step: Run node scripts/stack-check.mjs
+
+Exact error from GitHub Actions:
+
+Error: EACCES, Permission denied: '/tmp/df-stack-k2FbKY'
+at rmSync
+at scripts/stack-check.mjs:185:3
+
+Important observations:
+
+- Docker image build passed.
+- Migrations ran from their own image successfully.
+- All container health checks passed.
+- Security-related container checks passed.
+- The failure occurred during final temporary-directory cleanup.
+- GitHub Actions runner used Node.js v24.24.0.
+
+Tasks:
+
+1. Inspect scripts/stack-check.mjs, especially around line 185.
+2. Trace how the temporary directory is created and which process/user owns it.
+3. Determine why the GitHub-hosted runner cannot remove it.
+4. Check Docker/container UID/GID, bind mounts, permissions and cleanup behavior.
+5. Compare the GitHub Actions execution environment with the successful local container check.
+6. Identify the smallest safe root-cause fix.
+
+Fix requirements:
+
+- Do not use chmod 777.
+- Do not use sudo or broad permission changes.
+- Do not disable cleanup or weaken any container/security checks.
+- Do not hide or suppress cleanup errors.
+- Ensure temporary directories are cleaned up safely, including on failures.
+- Preserve all existing image, migration, health, security and readiness checks.
+- Avoid changing unrelated files.
+
+Verification:
+
+1. Add or update a focused test reproducing the cleanup permission scenario.
+2. Run the focused test.
+3. Run the complete stack-check script.
+4. Run relevant existing tests.
+5. Run the local CI simulation if practical.
+6. Inspect git diff and confirm no secrets or unrelated changes.
+7. Report exact root cause, files changed and test results.
+
+Work locally only. Do not commit, push, rerun hosted CI, deploy, or modify cloud resources.
+
+Stop after the local fix and verification report. Await owner approval before any push.
