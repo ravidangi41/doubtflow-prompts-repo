@@ -1,0 +1,61 @@
+I approve one LOCAL commit for the reviewed DoubtFlow production-readiness work, subject to the following strict conditions.
+
+Repository: C:\project\Doubtflow
+
+Before committing
+
+1. Inspect the complete diff of all 20 modified files.
+2. Inspect every new file under deploy/, docs/production/ and scripts/.
+3. Compare the final changed-file list against Section 18 of FINAL-PRODUCTION-READINESS-REPORT.md.
+4. Confirm that no unrelated files are included.
+5. Confirm all nine reported security fixes are present and tested.
+6. Confirm the sign-in limit remains unchanged at 20 per 15 minutes.
+7. Confirm migration 14 has NOT been applied to the development database.
+8. Confirm all deployment configurations remain drafts and cannot be mistaken for approved production configurations.
+9. Run a complete secret and sensitive-data scan.
+
+Explicit exclusions
+
+Never stage or commit:
+
+- Development database backups or database dumps.
+- Test logs stored outside the repository.
+- .env files or real credentials.
+- Tokens, private keys or certificates.
+- Real student information or resumes.
+- Temporary files or generated runtime data.
+
+The newly created local database backup must remain outside Git.
+
+Commit
+
+If all checks pass:
+
+1. Stage exactly the reviewed application changes, deployment drafts, documentation and load-check script.
+2. Reinspect the staged diff and file list.
+3. Create ONE local commit.
+4. Verify the commit contents and clean working tree.
+
+Strict boundaries
+
+- Do NOT push to GitHub.
+- Do NOT deploy to staging or production.
+- Do NOT create cloud resources or Firebase projects.
+- Do NOT purchase services.
+- Do NOT apply migration 14.
+- Do NOT change security limits.
+- Do NOT close ODR-42, ODR-43 or R-08.
+- Do NOT declare production readiness.
+
+After committing, report:
+
+- Exact commit SHA.
+- Complete committed file list.
+- Excluded files.
+- Test evidence.
+- Database backup location and confirmation that it is not tracked.
+- Working-tree status.
+
+Stop and await separate owner approval before any push or external action.
+
+Production and staging remain NO-GO.
