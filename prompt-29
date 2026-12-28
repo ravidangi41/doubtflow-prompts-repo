@@ -1,0 +1,26 @@
+APPROVED: Commit the three reviewed documentation files as one new local commit.
+
+Strict instructions:
+
+1. Commit only these three files:
+   
+   - docs/DOUBTFLOW-TEST-REPORT.md
+   - docs/DOUBTFLOW-ARCHITECTURE-CHANGELOG.md
+   - docs/DOUBTFLOW-RELEASE-READINESS.md
+
+2. Before committing, verify the diff and confirm no unrelated changes are included.
+
+3. Create one clear commit message, such as:
+   "docs: reconcile Phase A-C commit and CI status"
+
+4. Do not amend or rewrite the existing commit.
+
+5. Do not push to GitHub.
+
+6. Do not deploy or modify staging or production.
+
+7. Do not modify application code, database or configuration.
+
+8. After committing, report the new commit SHA, changed files and clean working-tree status.
+
+Keep ODR-42 and all release blockers open. Stop after the local commit and wait for further approval.
