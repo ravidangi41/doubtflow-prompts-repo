@@ -1,0 +1,18 @@
+I approve committing and pushing the 11 reviewed documentation files as one commit.
+
+Strict conditions:
+
+1. Commit exactly the 11 reviewed Markdown files.
+2. Do not include any application code, tests, workflows, migrations or other files.
+3. Reconfirm the complete staged diff before committing.
+4. Create one documentation-only commit.
+5. Push only main using a normal push. Never force push.
+6. Verify GitHub main points to the new commit SHA.
+7. Verify the new GitHub Actions CI #3 run starts.
+8. Do not modify or close ODR-42, ODR-43 or R-08.
+9. Keep migration 14 and chmod 777 follow-up open.
+10. Keep staging and production NO-GO.
+
+After pushing, report the commit SHA, changed files, working-tree status and CI #3 run URL.
+
+Do not deploy or modify cloud resources. Stop after reporting and await further approval.
