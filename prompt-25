@@ -1,0 +1,81 @@
+DOUBTFLOW — OWNER APPROVED LOCAL IMPLEMENTATION: PHASES A, B, C
+
+Owner has explicitly approved implementation of Phases A, B and C from the completed Premium UI/UX Audit.
+
+AUTHORIZATION
+
+Proceed with local implementation only.
+
+Phase A — Design Foundation
+
+- Implement the approved premium design system.
+- Bundle Inter font locally.
+- Improve typography, spacing, colors, sidebar and tables.
+- Persist light/dark theme preference across reloads.
+- Preserve existing functionality and accessibility.
+
+Phase B — All Five Dashboards
+
+Redesign:
+
+1. Student
+2. Instructor
+3. Main Instructor
+4. Organization Admin
+5. Platform Admin
+
+Implement role-specific layouts, actionable dashboards, attention lists, charts and responsive layouts.
+
+Do not merely change colors or card styles. Improve information hierarchy and the next-action experience.
+
+Phase C — Question Claim Workflow
+
+- Preserve existing atomic claim implementation.
+- Add oldest-first question queue.
+- Add instructor workload visibility.
+- Record reassignment actor and receiving instructor in question history using two optional fields.
+- Require a reason when a Main Instructor releases another instructor's claim.
+- Preserve historical records and existing status transitions.
+- Test the migration on an isolated database copy first.
+
+REQUIRED SAFEGUARDS
+
+1. No commits.
+2. No pushes.
+3. No staging or production deployment.
+4. No production or staging configuration changes.
+5. No external uploads or paid services.
+6. No destructive database operations.
+7. Do not modify approved architecture or unrelated modules.
+8. Do not reuse RU ZARA code, APIs, libraries or services.
+9. Preserve organization isolation and existing permissions.
+10. Do not begin ATS Phases D–G.
+
+EXECUTION METHOD
+
+- Inspect the current repository and audit report before editing.
+- Establish current local HEAD and working-tree state.
+- Identify existing tests and baseline failures.
+- Implement A, then B, then C.
+- Run focused tests after each phase.
+- Run full relevant regression suites at the end.
+- Verify all five roles and responsive layouts.
+- Verify old question-history records remain readable.
+- Verify reassignment and release audit history.
+- Capture before/after screenshots.
+
+REQUIRED FINAL REPORT
+
+Report:
+
+- Files changed.
+- Features implemented per phase.
+- Database migration details.
+- Tests run and exact results.
+- Screenshots and UI verification.
+- Known issues and remaining risks.
+- Confirmation that no commit, push, deployment, staging or production changes occurred.
+
+Do not claim a phase is complete without test evidence.
+
+Start with repository inspection and proceed autonomously within this authorization. Stop and report if a required action would violate any safeguard.
