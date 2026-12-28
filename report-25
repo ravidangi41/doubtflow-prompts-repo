@@ -1,0 +1,41 @@
+The audit is finished and nothing in DoubtFlow was changed: no code, database, settings or commits. The report covers all 12 deliverables, with today's real screenshots beside drawings of the proposed layouts.
+
+**Open:** `C:\project\Doubtflow-audit\index.html`. It's in a new folder beside the project, and a button at the top right switches to the dark theme.
+
+## What I found
+- **Dashboards:** the features work, but the first screens don't guide anyone. Students, instructors, main instructors and organization admins all get the same grid of number cards. The new layouts put each role's next task first.
+- **Design:** 79 text sizes are 13 px or smaller, there are no charts, and the chosen theme is forgotten on reload.
+- **Question claiming:** it's safe, and I recommend keeping it. The code and existing tests cover simultaneous claims, permissions and status order.
+- **Main gap in claiming:** when a question is reassigned, the history never records who received it.
+- **ATS score:** it mixes job match with document quality. A demo resume with 1 of 3 required skills scores 57; split, that is **48 for job match** and **100 for resume quality**.
+- **File safety:** downloads of unscanned files are blocked in production, but the analysis worker doesn't check scan status. This must be fixed before real file storage is added.
+
+## LinkedIn and GitHub
+- **LinkedIn:** [automated reading of the site is forbidden](https://www.linkedin.com/help/linkedin/answer/a1341387), and [normal sign-in](https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2) gives only basic details such as name, photo and email. The practical way is a data file the student uploads. I still need one real export to confirm what it contains.
+- **GitHub:** public projects can be read with the student's consent. I advise against private repositories for now, because [OAuth apps can't request read-only code access](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps) and the code may belong to an employer.
+- **Scoring:** neither should change the score, so students without public activity lose nothing.
+
+## Plan
+
+| Phase | Content | My working time (rough) |
+|---|---|---|
+| **A** | Design base: type, sidebar, tables, themes | 1 to 1.5 hours |
+| **B** | All five dashboards, charts, phone layouts | 1.5 to 2 hours |
+| **C** | Claim history, oldest-first queue, workload view | 1 to 1.5 hours |
+| **D** | Split score, several jobs per resume, interview topics | 2 to 3 hours |
+| **E** | LinkedIn file upload | 1.5 to 2 hours |
+| **F** | Public GitHub projects | 2 to 3 hours |
+| **G** | Notifications inbox | 1 to 1.5 hours |
+
+I recommend starting with A, B and C. They use no outside service and collect no new personal data. Phase C adds two optional columns to the question history, and I would test that change on a copy first.
+
+## Decisions for later phases
+The report lists eight decisions; these four affect only D to G:
+1. **D:** may I split the score? Old reports would keep their number.
+2. **E:** may students upload a LinkedIn file? This also needs your privacy and deletion rules (ODR-07 and ODR-08).
+3. **F:** may DoubtFlow read public GitHub projects? You would need to register a GitHub App.
+4. **G:** do you want a notifications inbox? Phase B already adds a "needs your attention" list.
+
+Staging and production stay NO-GO; this plan closes none of the open release decisions.
+
+Do you approve phases A, B and C as local work only: the new layouts as drawn, the Inter font file included in the app, two new optional columns in the question history, and a required reason when a main instructor releases someone else's question?
