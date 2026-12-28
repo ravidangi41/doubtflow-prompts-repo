@@ -1,0 +1,13 @@
+Approved: Push exactly commit "10f48f38de6d902b16ce7c7edaaa82a9123c9e76" from local "main" to the existing GitHub "main" branch.
+
+Strict boundaries:
+
+1. Verify the current local HEAD matches this exact SHA.
+2. Verify the remote "main" is still at "bfd5fd732cb3e731d633bd08e3feda502b51ed9a".
+3. Push only this one commit using a normal fast-forward push.
+4. Do not force-push, amend, rebase, reset, or create another commit.
+5. Do not deploy to staging or production, create cloud resources, or change any configuration.
+6. After pushing, verify the remote commit SHA and capture the hosted GitHub Actions CI run URL and result.
+7. Do not modify documentation yet. First report the actual CI outcome, including any failed jobs.
+
+Stop after reporting. Production and staging remain NO-GO. ODR-42, ODR-43 and R-08 remain open.
