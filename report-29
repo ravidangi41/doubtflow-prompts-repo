@@ -1,0 +1,30 @@
+The documents now match the actual state of the project. I corrected three files, all in `docs/`. The changes are uncommitted and nothing has been pushed; HEAD is still `a5580c88e06a2e246a618d9ecd7f07977b632765`.
+
+## Files changed
+
+| File | Corrections |
+|---|---|
+| [Test report](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md) | "Not committed" replaced by the commit. New "Local CI simulation" section with the full SHA, exit code and all six job results. Test counts updated to 275, 64 and 172 |
+| [Architecture changelog](Doubtflow/docs/DOUBTFLOW-ARCHITECTURE-CHANGELOG.md) | Names the commit, and says the work is not pushed or deployed. Adds the CI result and where migration 14 is applied |
+| [Release readiness](Doubtflow/docs/DOUBTFLOW-RELEASE-READINESS.md) | You didn't name this file, but it had the same problem: its CI row cited an older commit and it counted 13 migrations. It also called the review bundle ready, although the bundle lacks migration 14 |
+
+## Local and hosted CI
+The test report says plainly that this was a local simulation and that GitHub Actions has never run the workflow. It lists how the two differ, and which checks are outside CI and were not repeated on the commit.
+
+## Risks still recorded as open
+- **Independent security review (ODR-42):** still open. The review bundle must be rebuilt before it goes to a reviewer.
+- **Development database:** migration 14 is not applied there, and the current API needs it.
+- **Hosted CI (R-08):** still unproven.
+- **Release status:** staging and production remain NO-GO.
+
+## Checks
+- **Links:** all 392 internal links and anchors work.
+- **Structure:** headings, tables, and feature, risk and decision numbers are consistent, and there are no whitespace errors.
+- **Scope:** Git shows only these three files changed. No code, configuration, database or workflow was touched.
+
+## Left unchanged for you to know
+- **ODR-45** in the owner decisions still says "no commit", because that was the scope you approved then. Your later approval of one commit is not recorded there yet.
+- **The execution tracker** still says the security review is "ready to send", which is not quite true until the bundle is rebuilt.
+- **After the push,** the "not pushed" and "never run on GitHub" statements will need another small update.
+
+Do you approve committing these three documentation files as one new local commit, without pushing?
