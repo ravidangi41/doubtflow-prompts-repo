@@ -1,0 +1,58 @@
+All the DoubtFlow work I could do locally is finished: phases 2 to 6 work end to end on your computer, and phase 7 is prepared. Everything left needs a decision, an account or an outside person from you. Staging and production are still **NO-GO**. Nothing was pushed, deployed or bought, and no real student data was used.
+
+## What was added
+- **Security:** the privileged database functions now work out who is asking from the live session, instead of trusting a user ID from the API.
+- **Features:**
+  - sign-in and account activity for each user, and activity per student
+  - usual time to solve a question
+  - a page for each member
+  - resume version comparison
+  - class editing
+  - audit log filters
+  - updating an account when its Google email changes
+- **Release preparation:**
+  - containers for every part of the product
+  - a readiness check that also tests the database
+  - `npm run db:backup`, which restores each backup and compares it
+  - an [operations runbook](Doubtflow/docs/DOUBTFLOW-OPERATIONS-RUNBOOK.md) covering release, rollback, alerts and incidents
+- **Development database:** upgraded to the 12th migration after a verified backup; the application data is unchanged.
+
+## Test results
+
+| Check | Result |
+|---|---|
+| CI simulation on your computer, commit `9e58f5f`, two jobs at a time | All 6 jobs passed |
+| API and database tests | 251 of 251 |
+| Web tests | 40 of 40 |
+| ATS engine tests | 172 of 172 on Linux; 171 on Windows, with 1 Linux-only test skipped |
+| Whole product in a browser | 10 of 10 steps |
+| Containers together | 10 of 10 steps |
+| 100,000 made-up questions | 3 of 3; typical (median) response under 0.2 seconds |
+
+- **Failed CI run:** the first one failed its secret scan on a made-up ID in one of my tests. I fixed the test and exempted that one old line.
+- **Hosted CI:** it has never run, because there is no Git host yet.
+- **Latest commit:** `6220687` only adds documents after the tested one.
+
+## Security findings
+- **Fixed and tested:** PF-01 to PF-05, PF-07, PF-08 and PF-10.
+- **Reduced:** PF-06. A stolen API database login could still choose any organization.
+- **Open by design:** PF-09, because the database cannot check a Google sign-in itself.
+- ODR-10 and ODR-42 stay open: I wrote these functions, so my own review does not count as independent.
+
+## What I need from you
+
+| Decision | My recommendation |
+|---|---|
+| ODR-42: outside reviewer | A PostgreSQL security specialist; send them `Doubtflow/review-bundles/doubtflow-odr42-6220687.zip` |
+| ODR-10: stolen-login risk | Decide after that review |
+| R-03: live Google sign-in | A Firebase project for staging only |
+| ODR-43: Git host | A private GitHub repository; the CI file already fits it |
+| ODR-15: hosting | One managed container service and one managed PostgreSQL, with a spending limit |
+| ODR-09: files and scanning | Private storage plus ClamAV; refuse PDFs that contain scripts |
+| ODR-18: rate limits | One API instance for staging |
+
+Real students also need privacy and deletion rules (ODR-07, ODR-08). Resume deletion stays off until then. The [tracker](Doubtflow/docs/DOUBTFLOW-EXECUTION-TRACKER.md#remaining-work) has the full remaining-work matrix.
+
+**Prosper Vista:** its website container is still restarting in a loop. I left it alone, as you asked.
+
+Your latest instruction lists module and class as optional on the question form, but the approved design requires them for live and recorded class questions. I kept the approved design. Should module and class stay required for those two categories?
