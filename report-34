@@ -1,0 +1,47 @@
+The cleanup failure is fixed locally. I reproduced the exact GitHub error on this computer, and the same run now passes. The change is uncommitted, nothing was pushed, and hosted CI has not been rerun.
+
+## Root cause
+The check creates a temporary folder on the runner and shares it with the API container.
+
+| | GitHub's runner | This computer |
+|---|---|---|
+| Who runs the check | An ordinary Linux user, not the container's user | Windows |
+| Who owns the stored resume | The container's user, `node` (UID 1000) | Docker Desktop doesn't enforce Linux ownership here |
+| Folder permission | `0700`: only its owner may open it ([storage.ts:35](Doubtflow/apps/api/src/storage.ts#L35)) | Not enforced |
+| Result | The runner can't delete the folder: `EACCES` | Deleted normally |
+
+The local CI simulation missed this because it runs the container step directly on Windows. The product itself is not at fault: `0700` is the right protection for resumes, and I left it alone.
+
+## The fix
+The container's own user now empties the shared folder first. Then the containers are removed, and the runner deletes its own empty folder. Every step is tried even if an earlier one fails, and every error is reported.
+
+| File | Change |
+|---|---|
+| [scripts/stack-check.mjs](Doubtflow/scripts/stack-check.mjs) | 7 lines added, 4 removed: only the cleanup |
+| [scripts/stack-cleanup.mjs](Doubtflow/scripts/stack-cleanup.mjs) | New, 20 lines: the cleanup steps |
+| [scripts/stack-cleanup.test.mjs](Doubtflow/scripts/stack-cleanup.test.mjs) | New, 61 lines: three focused tests |
+
+All nine container checks are unchanged. I added no `sudo` and no permission changes.
+
+## Test results
+
+| Test | Result |
+|---|---|
+| Focused tests on Linux, Node 24.24.0 | 3 of 3 passed, including one that reproduces `EACCES` |
+| Full check as a GitHub-like user (UID 1001), **original script** | Failed with the same error at line 185, exit code 1 |
+| Same run, **fixed script** | 9 of 9 checks passed, exit code 0, nothing left behind |
+| Same run with a deliberate failure halfway | Failure still reported, exit code 1, everything cleaned up |
+| Local CI simulation | All six jobs passed: 275 API, 64 web and 172 engine tests; the images job ran the full check on Windows |
+| Lint, whitespace and secret scan of the changes | Clean |
+
+The CI simulation tests only committed code, so I ran it on a throwaway copy with these same three files. That copy's commit is not in your repository. The logs are in [Doubtflow-audit/ci-cleanup-fix](Doubtflow-audit/ci-cleanup-fix/).
+
+## What you should know
+- **An existing `chmod 777` remains** at [stack-check.mjs:22](Doubtflow/scripts/stack-check.mjs#L22). It was there before, applies only to the temporary folder with made-up data, and lets the container write there. Removing it needs a different way of sharing files, so I left it out of this fix.
+- **The focused tests are not part of CI,** because that would mean changing the workflow. On Windows, two of the three are skipped; the test file gives the Docker command that runs all three. The hosted images job itself exercises the fix on every run.
+- **Hosted CI stays unproven** until it runs with this fix on GitHub.
+- **Still open:** ODR-42, migration 14 on the development database, and documents that still say "not pushed". Staging and production remain NO-GO.
+
+HEAD and GitHub's `main` are both still at `eeb819f54ae776631fce27ca6cec3518d0c78499`.
+
+Do you approve committing these three script files as one new local commit and pushing it to main on GitHub, which will start a new hosted CI run?
