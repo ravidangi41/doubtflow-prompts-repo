@@ -1,0 +1,54 @@
+# Decision: NO-GO for production and staging
+
+DoubtFlow works locally and every automated test passes, but it isn't ready to go live. The main blockers need you or an outside party, and only 2 of the 24 release gates pass. Nothing was committed, pushed or deployed, and no cloud resources were touched.
+
+The full package is in [docs/production](Doubtflow/docs/production/), starting with the [final report](Doubtflow/docs/production/FINAL-PRODUCTION-READINESS-REPORT.md).
+
+## Your questions
+
+| Question | Answer |
+|---|---|
+| Technically production-ready? | **No.** The web app, API and resume engine now run in production mode, but uploads and resume analysis can't: there is no production file storage yet |
+| Security independently verified? | **No.** The review of the 15 database functions (ODR-42) is still open, and there has been no outside penetration test |
+| Database ready? | **Partly.** Migrations and local restores work, but no host backup exists |
+| Render configuration ready? | **Draft only,** and Render hasn't checked it. Its documentation leaves open whether our database roles can be created and whether the engine can be cut off from the internet. It also lists no file storage |
+| Portable to other clouds? | **Yes,** except for file storage, which isn't built |
+| Missing permissions? | 13 decisions and 10 actions, in the [approvals list](Doubtflow/docs/production/PRODUCTION-OWNER-APPROVALS.md) |
+| To buy or set up? | Security review, Firebase, hosting and database, file storage, malware scanner, domain, alerts, legal advice and penetration test |
+| Work left before launch? | 12 ordered steps at the end of the final report |
+
+## What I fixed
+I found 19 issues and fixed nine. The main fixes:
+- **Database encryption:** production accepted an unencrypted database connection. It now refuses to start with one.
+- **Web server log:** it recorded search words, often student names, and private download links. Both are now left out.
+- **Outdated web image:** it had 77 critical or high findings. Six remain, all in nginx features we don't use.
+- **Request limits:** reading pages and reports had no limit. Each person now has one.
+- **`chmod 777`:** removed from the container check.
+
+## Test results
+
+| Suite | Result |
+|---|---|
+| API and database | 280 of 280 |
+| Web | 64 of 64 |
+| Resume engine | 172 of 172 |
+| Browser journey | 12 of 12 |
+| Containers, with browser and load | 11 of 11 |
+| Scale | 3 of 3 |
+| Shared-folder permissions | 7 of 7 |
+
+- **CI:** all six jobs passed in a local simulation. GitHub hasn't tested these changes.
+- **Load:** with 200 students and 10 instructors, nothing was lost and there were no server errors. Some response times missed the proposed goals; for example, 150 questions sent at once took about 2.5 seconds against a goal of 2.
+- **Migration 14:** it worked on copies of the development and demo databases without changing existing data. It is still **not applied** to the development database.
+
+## Needs your attention
+- **Sign-in limit:** only 20 sign-ins per 15 minutes are allowed from one internet address, so a class in one building would be locked out. I left it alone because changing a security limit is your decision.
+- **Longest waits:** choose the ODR-42 reviewer and create the Firebase test project first. The review bundle must be rebuilt before it's sent, because it lacks migration 14.
+- **Region:** if your first students are in India, Render's nearest region is Singapore. AWS, Google Cloud and Azure have regions in India.
+
+ODR-42, ODR-43 and R-08 are all still open.
+
+## Files changed
+I changed 20 existing files and added the [deploy](Doubtflow/deploy/) drafts, the 13 documents and a [load check](Doubtflow/scripts/load-check.mjs). Section 18 of the final report lists them all. Test logs are in `C:\project\Doubtflow-audit\production-readiness\`, and I also made one new local backup of the development database.
+
+Do you approve committing all of these changes to main as one local commit, without pushing?
