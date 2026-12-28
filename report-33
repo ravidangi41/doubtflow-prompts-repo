@@ -1,0 +1,34 @@
+The push succeeded. GitHub's `main` now points to exactly `eeb819f54ae776631fce27ca6cec3518d0c78499`, with all 23 commits. I couldn't confirm whether GitHub Actions started; see below.
+
+## Checks before the push
+
+| Check | Result |
+|---|---|
+| Local object format | **PASS**: SHA-1 |
+| GitHub hash format | **PASS**: SHA-1, as announced by GitHub's own Git server |
+| GitHub repository empty | **PASS**: no branches or tags |
+| Visibility | **PASS**: not publicly visible; GitHub answers "not found" without a sign-in |
+| Branch, HEAD, working tree | **PASS**: `main`, the expected commit, clean |
+| `origin` | **PASS**: the approved address for both fetch and push |
+
+## Push result
+
+| Item | Result |
+|---|---|
+| Pushed | Only `main`, at 14:53 India time, as a normal push without force |
+| Other branches and tags | None on GitHub |
+| Visibility after the push | Still not publicly visible |
+| Local repository | Unchanged and clean |
+
+## GitHub Actions: not confirmed
+The workflow is set to run on every push to `main`, so a run should have started. For a private repository, GitHub shows runs only to a signed-in user or an API token. This computer has no GitHub command-line tool. The only credential I know of is the sign-in saved for Git, and I did not take it out of storage to use for something else.
+
+You can see the run and its status here: https://github.com/ravidangi41/doubtflow/actions
+
+Look for the workflow "CI" on commit `eeb819f`, with six jobs: lint, web, api, engine, images and security. If you paste the run's address and results, or the log of any failed job, I can check them against the local results. Until then, hosted CI remains **unverified**.
+
+## Still open
+- Several documents still say the work is not pushed and that GitHub Actions has never run. They should be corrected once the hosted result is known.
+- ODR-42 (the independent security review) and migration 14 on the development database are still open. Staging and production remain NO-GO.
+
+Nothing was deployed, and no cloud resources, code, databases or commits were changed. I've stopped here and am waiting for your next approval.
