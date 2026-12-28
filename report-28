@@ -1,0 +1,43 @@
+All six CI jobs passed on commit `a5580c88e06a2e246a618d9ecd7f07977b632765`, and nothing has been pushed. The earlier run had not stopped: the same process was still working on this commit, so I let it finish instead of starting another. It ended with exit code 0 at 14:09.
+
+## CI results
+This was a local simulation (Node 24.24.0, Linux containers, clean copy of the commit), not a hosted GitHub run.
+
+| Job | Result | Exit code | Time | Evidence |
+|---|---|---|---|---|
+| Lint and type checks | **PASS** | 0 | 290 s | ESLint, TypeScript and Ruff clean |
+| Web tests and build | **PASS** | 0 | 215 s | 64 of 64 tests; build done; no development sign-in in the build |
+| API and database | **PASS** | 0 | 222 s | 275 of 275 tests, with the real ATS engine |
+| ATS engine | **PASS** | 0 | 127 s | 172 of 172 tests, engine image built, 2 deprecation warnings |
+| Container build and checks | **PASS** | 0 | 233 s | "All container checks passed" |
+| Security | **PASS** | 0 | 53 s | No known vulnerabilities in npm or Python packages; no secrets in the whole Git history |
+
+There were no failures and no skipped tests. The script marks a job as passed only when its exit code is 0.
+
+## Logs
+They are in [Doubtflow-audit/ci-a5580c8](Doubtflow-audit/ci-a5580c8/), outside the repository:
+- **All six jobs:** [summary.log](Doubtflow-audit/ci-a5580c8/summary.log).
+- **Full test logs:** [api.log](Doubtflow-audit/ci-a5580c8/api.log) and [engine.log](Doubtflow-audit/ci-a5580c8/engine.log).
+- **Partial:** [security.log](Doubtflow-audit/ci-a5580c8/security.log) has the package checks; the secret scan result is in the summary.
+- **Summary only:** lint, web and container checks, because the script discards the full output of jobs that pass.
+
+## Repository and GitHub
+
+| Item | Status |
+|---|---|
+| Branch and HEAD | `main`, still at the commit above |
+| Working tree | Clean, no files changed |
+| Git remote | None configured |
+| GitHub repository | Private and empty, with no branches or tags |
+| Commit pushed | **No** |
+
+I only read from GitHub. I made no code, configuration, database or documentation changes, no new commit, and no deployment.
+
+## Before you approve the push
+- **Hosted CI will start by itself.** The workflow runs on every push to `main` and may use your GitHub Actions minutes. It would be the first hosted run.
+- **The full history goes up,** including the author name and email address stored in each commit.
+- **A few documents are out of date.** The test report and architecture changelog still say this work is "not committed". Correcting them needs another commit.
+- **Not part of CI:** the browser journey, the 100,000-question scale check and the screen pictures. They passed before the commit. The pictures were taken before the last speed fix to the workload report.
+- **Still open:** the development database does not have migration 14 yet, and the independent security review (ODR-42) is outstanding. Staging and production remain NO-GO.
+
+I've stopped here and am waiting for your decision on the push.
