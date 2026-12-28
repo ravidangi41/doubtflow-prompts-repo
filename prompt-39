@@ -1,0 +1,873 @@
+DOUBTFLOW — MASTER A-TO-Z PRODUCTION READINESS & CLOUD DEPLOYMENT PREPARATION
+
+ROLE
+
+Act as the combined team of:
+
+- Principal Software Architect
+- Senior Backend Engineer
+- Senior Frontend Engineer
+- PostgreSQL Database Architect
+- Application Security Engineer
+- DevSecOps Engineer
+- Cloud Infrastructure Architect
+- SRE / Reliability Engineer
+- QA Automation Engineer
+- Release Manager
+
+Your responsibility is to take the EXISTING DoubtFlow project through a complete, evidence-based production-readiness program.
+
+Do not restart, rewrite or rebuild the application from scratch.
+
+Preserve the existing architecture, approved product decisions, completed phases, existing features and working security controls.
+
+This is a comprehensive production-readiness and deployment-preparation assignment. It is NOT authorization to deploy.
+
+---
+
+1. PROJECT IDENTITY AND SOURCE OF TRUTH
+
+Project: DoubtFlow
+
+Local repository:
+C:\project\Doubtflow
+
+GitHub repository:
+https://github.com/ravidangi41/doubtflow
+
+Last previously verified GitHub main:
+bfd5fd732cb3e731d633bd08e3feda502b51ed9a
+
+Last previously verified hosted CI:
+Run ID: 52279959289
+Result: All six jobs passed.
+
+IMPORTANT:
+The latest local permission-hardening changes may be uncommitted. Inspect the actual repository before making any assumptions.
+
+Before starting:
+
+1. Inspect Git branch, HEAD, remotes, tags and working tree.
+2. Inspect all uncommitted and untracked files.
+3. Identify the exact current application version.
+4. Read README.md, AGENTS.md, SKILL.md and all relevant project documentation.
+5. Read the architecture baseline, implementation roadmap, execution tracker, owner decisions, security report, test report and release-readiness report.
+6. Reconcile documentation against actual code and database state.
+7. Build a list of completed, incomplete, partially implemented and unverified features.
+
+Never overwrite, discard, reset or silently modify existing work.
+
+The approved architecture baseline and owner decisions are authoritative.
+
+RU ZARA is completely prohibited from the DoubtFlow architecture. Do not reuse, import, integrate, call or depend on RU ZARA code, APIs, services or libraries.
+
+---
+
+2. OBJECTIVE
+
+Prepare DoubtFlow so that it can be deployed to an approved production cloud environment such as:
+
+- Render
+- AWS
+- Google Cloud Platform
+- Microsoft Azure
+- Another compatible cloud provider
+
+The application must be production-ready independently of the selected provider wherever practical.
+
+Deliver:
+
+1. A secure application.
+2. A verified database and migration strategy.
+3. Complete test evidence.
+4. Production environment configuration.
+5. Cloud deployment configurations.
+6. Backup and disaster-recovery procedures.
+7. Monitoring and operational procedures.
+8. Security and privacy documentation.
+9. Rollback procedures.
+10. A final production release package.
+11. A final GO / CONDITIONAL GO / NO-GO report.
+
+Do not assume that successful CI alone means production readiness.
+
+---
+
+3. PHASE A — COMPLETE ARCHITECTURE AND CODE AUDIT
+
+Inspect the complete codebase.
+
+Audit:
+
+- Frontend architecture.
+- Backend architecture.
+- API design and versioning.
+- Database architecture.
+- Background workers.
+- ATS engine.
+- File and resume storage.
+- Authentication.
+- Authorization.
+- Organization isolation.
+- Role management.
+- Error handling.
+- Logging.
+- Configuration management.
+- Third-party dependencies.
+- Dockerfiles.
+- Docker Compose configurations.
+- Build and deployment scripts.
+
+Find:
+
+- Security weaknesses.
+- Dead code.
+- Duplicate implementations.
+- Missing validation.
+- Unsafe defaults.
+- Incomplete features.
+- Unhandled failures.
+- Hardcoded environment assumptions.
+- Development-only configuration leaking into production.
+
+Do not remove working functionality simply to simplify the architecture.
+
+Produce an architecture audit with evidence and priorities.
+
+---
+
+4. PHASE B — APPLICATION SECURITY HARDENING
+
+Perform a comprehensive security audit using OWASP ASVS and relevant OWASP Top 10 guidance.
+
+Audit and test:
+
+Authentication
+
+- Google OAuth implementation.
+- Login and logout.
+- Session management.
+- Session expiration.
+- Session revocation.
+- CSRF protection where applicable.
+- Secure cookies.
+- Authentication failure handling.
+- Account recovery.
+- Admin MFA requirements.
+- Email verification where required.
+
+Do not claim Google OAuth is production-ready until a real approved provider integration has been tested.
+
+Authorization
+
+Verify all roles:
+
+- Student
+- Instructor
+- Main Instructor
+- Organization Admin
+- Platform Admin
+
+Test every privileged API.
+
+Verify that users cannot access unauthorized records by changing IDs, organization IDs, request parameters or resource URLs.
+
+Multi-tenant security
+
+Test that:
+
+- Organization A cannot access Organization B data.
+- Students cannot access another student's private information.
+- Instructors cannot exceed authorized organization permissions.
+- Main Instructor permissions remain organization-scoped.
+- Platform Admin permissions are explicitly controlled.
+- Database functions cannot bypass application authorization.
+
+Database security
+
+Audit:
+
+- PostgreSQL permissions.
+- Privileged functions.
+- SECURITY DEFINER functions.
+- Search paths.
+- Role ownership.
+- Row-level security where applicable.
+- SQL injection.
+- Transaction safety.
+- Migration privileges.
+- Connection security.
+- Backup access.
+
+ODR-42 MUST remain open until all 15 privileged PostgreSQL functions have received an independent qualified security review.
+
+Internal testing is not a substitute for independent review.
+
+File and resume security
+
+Verify:
+
+- File type validation.
+- MIME validation.
+- File size limits.
+- Filename sanitization.
+- Path traversal prevention.
+- Malware scanning.
+- Quarantine behavior.
+- Private storage.
+- Secure download authorization.
+- Expiring download URLs where applicable.
+- Unauthorized file access prevention.
+- Storage retention and deletion.
+
+Never use public storage for private student resumes.
+
+Do not claim malware protection is complete unless the full upload-to-download workflow has been verified.
+
+API security
+
+Verify:
+
+- Request validation.
+- Rate limiting.
+- Authentication abuse protection.
+- Request size limits.
+- CORS.
+- Security headers.
+- Error response sanitization.
+- API abuse protection.
+- Audit events.
+- Sensitive information exposure.
+
+Secrets
+
+Identify every required production secret.
+
+Do not print secret values.
+
+Do not commit secrets.
+
+Do not put credentials in Docker images, frontend bundles, logs or source code.
+
+Prepare a secret inventory containing variable names, purpose, required/optional status and rotation guidance.
+
+Never create, expose, rotate or upload real credentials without explicit owner approval.
+
+---
+
+5. PHASE C — DATABASE AND DATA READINESS
+
+Inspect the current database and migration history.
+
+Specifically investigate:
+
+Migration 14 — currently reported as not applied to the development database.
+
+Tasks:
+
+1. Identify the current development DB migration version.
+2. Inspect migration 14 and its prerequisites.
+3. Validate schema compatibility.
+4. Inspect foreign keys, indexes and constraints.
+5. Verify transaction and rollback behavior.
+6. Test migration on an isolated disposable database.
+7. Test backup and restore.
+8. Verify existing records remain intact.
+9. Prepare an exact execution and verification procedure.
+
+Do not reset, truncate, delete or recreate the existing development database.
+
+Do not run migrations against production.
+
+Do not change staging or production databases.
+
+Do not claim migration 14 is applied unless the actual database state proves it.
+
+Prepare:
+
+- Database backup strategy.
+- Restore strategy.
+- Point-in-time recovery requirements.
+- Migration sequencing.
+- Connection pooling recommendations.
+- Database monitoring.
+- Data retention and deletion policies.
+
+---
+
+6. PHASE D — PRIVACY AND COMPLIANCE
+
+Audit student information, resumes, questions, answers, audit logs and organization data.
+
+Prepare:
+
+- Privacy policy requirements.
+- Terms of service requirements.
+- Data collection inventory.
+- Data classification.
+- Retention schedule.
+- User export requirements.
+- User deletion requirements.
+- Organization data isolation.
+- Administrative audit trail.
+- Incident response procedure.
+- Data breach response procedure.
+
+Clearly identify features that are missing or incomplete.
+
+Do not invent legal compliance certifications.
+
+Identify jurisdiction-specific legal questions requiring qualified legal review.
+
+---
+
+7. PHASE E — APPLICATION COMPLETENESS
+
+Test every existing user-facing role and workflow.
+
+Student
+
+- Signup.
+- Organization join code.
+- Organization approval.
+- Dashboard.
+- Batch and module selection.
+- Question submission.
+- Question tracking.
+- Solutions.
+- Question history.
+- Resume upload.
+- Resume versions.
+- ATS analysis.
+- Private data access.
+
+Instructor
+
+- Dashboard.
+- Question queue.
+- Atomic question claim.
+- Question solution.
+- Mark solved.
+- Resume review.
+- Student search.
+- Permission enforcement.
+
+Main Instructor
+
+- Instructor workload.
+- Question reassignment.
+- Claim release.
+- Reassignment reason.
+- Audit history.
+- Organization-level access restrictions.
+
+Organization Admin
+
+- Join approvals.
+- Organization configuration.
+- Batch and module management.
+- Member management.
+- Reports.
+
+Platform Admin
+
+- Organization management.
+- Organization status.
+- System monitoring.
+- Administrative permissions.
+
+Test incomplete features separately.
+
+Do not silently mark unfinished features as complete.
+
+Preserve the existing approved feature scope.
+
+---
+
+8. PHASE F — AUTOMATED TESTING AND QUALITY GATES
+
+Run and record:
+
+- Backend unit tests.
+- API integration tests.
+- Database tests.
+- ATS engine tests.
+- Frontend tests.
+- TypeScript checks.
+- Linting.
+- Build verification.
+- Browser end-to-end tests.
+- Docker build tests.
+- Container health checks.
+- Migration tests.
+- Multi-tenant isolation tests.
+- Authorization tests.
+- File security tests.
+- Rate-limit tests.
+- Load tests.
+- Performance tests.
+- Accessibility checks.
+- Dependency vulnerability scans.
+- Secret scans.
+- Container security scans.
+
+Reconcile old test evidence with the current code.
+
+Re-run stale or invalid tests.
+
+Do not hide failures, skip tests without justification or weaken test assertions.
+
+For each test report:
+
+- Exact command.
+- Environment.
+- Commit SHA.
+- Total tests.
+- Passed.
+- Failed.
+- Skipped.
+- Duration.
+- Evidence location.
+
+Investigate every failure.
+
+Do not claim complete testing based only on local Windows execution.
+
+Use Linux/Docker-based verification for production-relevant container behavior.
+
+GitHub Hosted CI must be verified separately after an explicitly approved push.
+
+---
+
+9. PHASE G — DOCKER AND CONTAINER HARDENING
+
+Audit:
+
+- Dockerfile security.
+- Multi-stage builds.
+- Non-root execution.
+- Minimal base images.
+- Image pinning.
+- Image vulnerability scanning.
+- Runtime permissions.
+- Read-only filesystem where practical.
+- Linux capabilities.
+- Health checks.
+- Resource limits.
+- Container networking.
+- Secret injection.
+- Worker isolation.
+- Temporary directories.
+
+Investigate the previously reported chmod 777 removal work.
+
+Preserve the safer permission model if it is correct and fully tested.
+
+Do not reintroduce world-writable permissions.
+
+Do not run application containers as root merely to make checks pass.
+
+Verify API and worker permissions independently.
+
+---
+
+10. PHASE H — CLOUD-NEUTRAL DEPLOYMENT ARCHITECTURE
+
+Design a production architecture that can be adapted to multiple cloud providers.
+
+Required logical components:
+
+1. Frontend.
+2. Backend API.
+3. Background worker.
+4. ATS engine.
+5. PostgreSQL database.
+6. Private object storage.
+7. Malware scanning.
+8. Email provider.
+9. Monitoring and logging.
+10. DNS and TLS.
+
+Prepare a provider-neutral architecture and identify the provider-specific differences.
+
+Render deployment profile
+
+Prepare a Render-compatible deployment plan.
+
+Evaluate:
+
+- Web service.
+- Worker service.
+- PostgreSQL.
+- Private file storage.
+- Persistent disk requirements.
+- Environment variables.
+- Health checks.
+- Build commands.
+- Start commands.
+- Migrations.
+- Internal networking.
+- Scaling constraints.
+- Backups.
+- Cost.
+
+Do not assume Render supports every AWS/GCP/Azure capability in the same way.
+
+Clearly identify limitations and alternatives.
+
+AWS profile
+
+Prepare an optional architecture mapping to:
+
+- ECS or another justified compute service.
+- RDS PostgreSQL.
+- S3 private storage.
+- IAM.
+- Secrets Manager.
+- CloudWatch.
+- Load balancing.
+- DNS and TLS.
+
+GCP profile
+
+Prepare an optional architecture mapping to:
+
+- Cloud Run or another justified compute service.
+- Cloud SQL PostgreSQL.
+- Cloud Storage.
+- IAM.
+- Secret Manager.
+- Cloud Monitoring.
+
+Azure profile
+
+Prepare an optional architecture mapping to:
+
+- Azure Container Apps or another justified compute service.
+- Azure Database for PostgreSQL.
+- Blob Storage.
+- Managed Identity.
+- Key Vault.
+- Azure Monitor.
+
+Do not create resources.
+
+Do not buy services.
+
+Do not assume any provider is approved.
+
+---
+
+11. PHASE I — INFRASTRUCTURE AS CODE AND CONFIGURATION
+
+Prepare reusable deployment configuration where justified.
+
+Evaluate:
+
+- Docker Compose production profile.
+- Provider-specific deployment files.
+- Terraform or other IaC.
+- Environment variable templates.
+- Networking.
+- Database configuration.
+- Storage configuration.
+- Health checks.
+- Scaling configuration.
+
+All infrastructure code must be reviewed for destructive behavior.
+
+Use plan/preview mode wherever possible.
+
+Do not run infrastructure apply.
+
+Do not create, modify or delete cloud resources.
+
+Never place real secrets in IaC files.
+
+---
+
+12. PHASE J — OBSERVABILITY AND OPERATIONS
+
+Prepare:
+
+- Structured application logging.
+- Error monitoring.
+- API health endpoint.
+- Readiness endpoint.
+- Database health monitoring.
+- Worker health monitoring.
+- Queue monitoring.
+- Storage monitoring.
+- CPU and memory monitoring.
+- Latency metrics.
+- Request failure rates.
+- Alerting thresholds.
+- Incident response runbook.
+
+Do not log passwords, tokens, resumes or private student information.
+
+Document monitoring limitations where no provider has been selected.
+
+---
+
+13. PHASE K — BACKUP, RESTORE AND DISASTER RECOVERY
+
+Prepare and test on disposable data:
+
+- Database backups.
+- Storage backups.
+- Backup encryption.
+- Retention.
+- Restore process.
+- Recovery Point Objective.
+- Recovery Time Objective.
+- Failure scenarios.
+- Data integrity verification.
+- Disaster recovery responsibilities.
+
+Never delete existing backups.
+
+Never overwrite production backups.
+
+Do not claim recovery readiness until an actual restore test has passed.
+
+---
+
+14. PHASE L — PERFORMANCE AND SCALE
+
+Run realistic synthetic workloads.
+
+Evaluate:
+
+- Concurrent student requests.
+- Instructor queue load.
+- Question claim contention.
+- Database connection saturation.
+- ATS worker throughput.
+- File upload load.
+- API response times.
+- Slow queries.
+- Memory usage.
+- CPU usage.
+- Queue backlogs.
+
+Use synthetic data only.
+
+Report p50, p95 and p99 where meaningful.
+
+Document assumptions and hardware limitations.
+
+Do not invent production capacity claims.
+
+---
+
+15. PHASE M — DEPLOYMENT AND ROLLBACK PREPARATION
+
+Prepare a deployment runbook containing:
+
+1. Pre-deployment checks.
+2. Backup verification.
+3. Database migration sequence.
+4. Application deployment sequence.
+5. Health checks.
+6. Smoke tests.
+7. Rollback triggers.
+8. Rollback procedure.
+9. Database compatibility strategy.
+10. Incident escalation.
+11. Post-deployment monitoring.
+12. Release acceptance checklist.
+
+Prepare a separate Render deployment runbook.
+
+Prepare provider-neutral instructions for other cloud providers.
+
+No actual deployment is authorized.
+
+---
+
+16. PHASE N — PRODUCTION ENVIRONMENT INVENTORY
+
+Prepare a production configuration inventory.
+
+For each variable or dependency, record:
+
+- Name.
+- Purpose.
+- Required or optional.
+- Service that consumes it.
+- Secure source.
+- Validation method.
+- Rotation procedure.
+
+Identify required owner decisions:
+
+- Cloud provider.
+- Region.
+- Domain.
+- Budget.
+- Database plan.
+- Storage provider.
+- Email provider.
+- Authentication provider.
+- Monitoring provider.
+- Backup retention.
+- Data residency.
+- Expected user count.
+
+Do not ask for passwords or secret values in chat.
+
+Do not assume missing values.
+
+---
+
+17. PHASE O — RELEASE DOCUMENTATION
+
+Produce a complete release documentation set.
+
+At minimum:
+
+- FINAL-PRODUCTION-READINESS-REPORT.md
+- PRODUCTION-ARCHITECTURE.md
+- PRODUCTION-ENVIRONMENT-INVENTORY.md
+- PRODUCTION-SECURITY-CHECKLIST.md
+- PRODUCTION-DATABASE-PLAN.md
+- PRODUCTION-BACKUP-AND-RESTORE.md
+- PRODUCTION-DEPLOYMENT-RUNBOOK.md
+- RENDER-DEPLOYMENT-RUNBOOK.md
+- CLOUD-PORTABILITY-REPORT.md
+- PRODUCTION-ROLLBACK-RUNBOOK.md
+- PRODUCTION-INCIDENT-RESPONSE.md
+- PRODUCTION-TEST-EVIDENCE.md
+- PRODUCTION-OWNER-APPROVALS.md
+
+Use existing document conventions and avoid unnecessary duplication.
+
+Do not overwrite historical records.
+
+Do not fabricate approvals or test evidence.
+
+---
+
+18. STRICT OWNER APPROVAL BOUNDARIES
+
+The following actions are NOT authorized:
+
+- Production deployment.
+- Staging deployment.
+- GitHub push.
+- GitHub visibility change.
+- External reviewer sharing.
+- Real student data upload.
+- Production database migration.
+- Development database destructive changes.
+- Cloud resource creation or deletion.
+- Paid service activation.
+- DNS changes.
+- Domain purchases.
+- Credential creation or rotation.
+- External account permission changes.
+- Infrastructure apply.
+- Irreversible data operations.
+
+Local investigation, testing, documentation and safe reversible local code fixes are permitted.
+
+Before any potentially destructive or externally visible action, stop and request explicit owner approval.
+
+Do not bundle multiple approval requests into one assumed authorization.
+
+---
+
+19. FINAL ACCEPTANCE GATES
+
+Create a clear gate register.
+
+Each gate must have:
+
+- Gate ID.
+- Description.
+- Severity.
+- Evidence required.
+- Current result.
+- Missing work.
+- Responsible owner.
+- Approval requirement.
+
+Use these statuses:
+
+PASS
+FAIL
+PARTIAL
+NOT VERIFIED
+OWNER APPROVAL REQUIRED
+NOT APPLICABLE
+
+No gate can be marked PASS without evidence.
+
+Critical security issues cannot be waived silently.
+
+ODR-42 cannot be closed without independent review.
+
+Migration 14 cannot be closed without actual database verification.
+
+ODR-43 and R-08 require explicit evidence and owner decisions.
+
+Staging and production remain NO-GO until every mandatory gate is satisfied.
+
+---
+
+20. FINAL DELIVERABLE
+
+Produce one consolidated final report with:
+
+1. Executive summary.
+2. Existing system baseline.
+3. Architecture audit.
+4. Security audit.
+5. Database readiness.
+6. Application feature completeness.
+7. Testing evidence.
+8. Docker/container security.
+9. Cloud-neutral deployment architecture.
+10. Render deployment preparation.
+11. AWS/GCP/Azure portability.
+12. Infrastructure readiness.
+13. Backup and recovery.
+14. Monitoring and operations.
+15. Performance and scalability.
+16. Cost and owner decisions.
+17. Open blockers.
+18. Files changed.
+19. Exact test results.
+20. Final production GO / CONDITIONAL GO / NO-GO decision.
+
+Also provide a prioritized remediation plan.
+
+The final report must clearly answer:
+
+- Is the application technically production-ready?
+- Is the security posture independently verified?
+- Is the database ready?
+- Is Render deployment configuration ready?
+- Is the application portable to other cloud providers?
+- Which owner permissions are still missing?
+- Which external services must be purchased or configured?
+- What exact work remains before the first production deployment?
+
+FINAL EXECUTION RULE
+
+Work systematically, preserve existing progress and avoid unnecessary rewrites.
+
+Complete all safe local work that can be completed without external authorization.
+
+If blocked by owner approval, missing credentials, external review or provider selection, document the exact blocker and continue with independent work where possible.
+
+Do not deploy.
+
+Do not push.
+
+Do not apply infrastructure.
+
+Do not perform irreversible operations.
+
+Stop only after producing the consolidated evidence-based Production Readiness Package and presenting the final release decision for owner review.
