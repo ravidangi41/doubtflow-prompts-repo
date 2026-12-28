@@ -1,0 +1,59 @@
+DoubtFlow is running on your laptop with made-up data, and all four dashboards work. Open **http://127.0.0.1:5173** in Chrome.
+
+The report with the full feature matrix and 74 real screenshots is [demo-report/index.html](Doubtflow/demo-report/index.html); double-click it in File Explorer. The same text without pictures is in the [demo report](Doubtflow/docs/DOUBTFLOW-LOCAL-DEMO-REPORT.md).
+
+## Sign in
+Use one of these emails. Leave the name empty; there is no password. Use a private window for a second person.
+
+| Email | Who |
+|---|---|
+| `sam.student@example.com` | Student with a full history |
+| `nina.student@example.com` | New student, to see empty screens |
+| `tara.teacher@example.com` | Instructor |
+| `meera.lead@example.com` | Main instructor |
+| `olivia.admin@example.com` | Organization administrator |
+| `platform.admin@example.com` | Platform administrator |
+
+## Your ten questions
+1. **Is it running?** Yes: web app, API, background worker, ATS engine and database, all reachable from this computer only.
+2. **Frontend:** http://127.0.0.1:5173
+3. **Backend:** `http://127.0.0.1:3001/api/v1`. To check it, open [health](http://127.0.0.1:3001/api/v1/health) or [ready](http://127.0.0.1:3001/api/v1/ready), which also tests the database. There is no API documentation page, only the [written specification](Doubtflow/docs/DOUBTFLOW-API-SPECIFICATION.md).
+4. **Which dashboards work?** Student, instructor (including main instructor), organization administrator and platform administrator.
+5. **What works end to end?**
+   - **Joining:** join codes and approvals.
+   - **Questions:** all five categories, claiming, reassigning, solutions and history.
+   - **Resumes:** versions, reviews and comparisons, plus ATS reports.
+   - **Administration:** analytics, members, batches, modules, classes, audit log and settings.
+6. **What is incomplete?**
+   - **Blocked:** Google sign-in.
+   - **API only:** email invitations.
+   - **Partly working:** malware scanning and request limits.
+   - **Not built:** production file storage, reopening solved questions, data export and deletion, a second sign-in step for administrators, one person holding two roles, renaming an organization, and live updates.
+7. **Which screens use sample data?** None. The people are made up, but every number is counted from the demo database.
+8. **What can you test?** Everything in point 5. Try asking a question as Sam, answering it as Tara, and approving Peter's join request as Olivia.
+9. **What technical issues remain?** No known faults. The report lists ten design improvements; the main ones:
+   - The Members table is very tall.
+   - Instructors see several questions numbered "Q1", because numbering is per student.
+   - Instructors can search by student but not by question title.
+10. **What prevents staging?** The outside security review (ODR-42), your decisions on hosting, Git host, storage and privacy, and a Google test project. **Staging and production stay NO-GO.**
+
+## Start and stop
+Start Docker Desktop first, then run these in the project folder:
+
+| Command | What it does |
+|---|---|
+| `npm run demo` | Starts it, also after restarting the laptop |
+| `npm run demo:status` | Shows what is running |
+| `npm run demo:stop` | Stops it and keeps the data |
+
+To restart, stop it and start it again. After 20 sign-ins in 15 minutes the app makes you wait; a restart clears that.
+
+## What I found and fixed
+- **Reassigning was broken:** a main instructor could not reassign a question on screen, because the list of instructors was always empty. It now works and has tests.
+- **Smaller fixes:** a button name for screen readers, a crooked form, raw codes in the audit log, and a misleading message for declined people.
+
+## Checks
+- **Screens:** the last check covered 51 screens at three widths, in light and dark. It found no broken links, dead buttons or accessibility rule violations. I did not try real phones, other browsers or a screen reader.
+- **Tests:** all 268 API tests, 52 web tests and the 11-step browser journey pass, and so does the local CI simulation. One API test failed once while another project was using most of the memory, then passed in every later run.
+- **Your data:** the demo has its own database, and your development database is untouched and still empty. Everything is committed locally; nothing was pushed or uploaded.
+- **Reviewer package:** I rebuilt it because the code changed. If you send it, use `doubtflow-odr42-4491fd1.zip`.
