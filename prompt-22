@@ -1,0 +1,20 @@
+Approved. Keep both Module and Class mandatory for the following question categories:
+
+1. Live Class Related
+2. Old/Recorded Class Related
+
+For the following categories, both fields must remain optional:
+
+- Personal Question
+- Interview Related
+- Other
+
+Please enforce this validation in both the frontend and backend. Do not rely only on frontend validation.
+
+Also ensure that the selected Module and Class belong to the student's organization and that the Class is correctly associated with the selected Module.
+
+Add validation and regression tests for all five categories.
+
+This is a clarification of the existing approved DoubtFlow architecture, not a request to redesign it.
+
+Continue maintaining the remaining-work tracker accurately. Do not mark Phase 7 or release readiness complete while independent security review and other external release gates remain open. Staging and production remain NO-GO.
