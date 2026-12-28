@@ -1,0 +1,15 @@
+Perform a final read-only GitHub initial-push readiness check for DoubtFlow.
+
+Verify:
+
+1. Current branch is main.
+2. HEAD is eeb819f54ae776631fce27ca6cec3518d0c78499.
+3. Working tree is clean.
+4. Both expected commits are present in the correct order.
+5. No secrets or sensitive files are included in the commit history.
+6. The private GitHub repository ravidangi41/doubtflow exists and is empty.
+7. No Git remote is configured yet.
+
+Do not add a remote, push, modify files or create commits.
+
+Return a final readiness report and wait for owner approval.
