@@ -1,0 +1,159 @@
+DOUBTFLOW — RENDER FREE DEMO DEPLOYMENT PREPARATION
+
+Project: "C:\project\Doubtflow"
+
+Latest local commit:
+"908c20095f9bd7ab5ba4280d2b989f70f899d2da"
+
+GitHub main is still at:
+"10f48f38de6d902b16ce7c7edaaa82a9123c9e76"
+
+Objective:
+Prepare DoubtFlow for a ₹0 Render Free DEMO deployment only.
+
+STRICT RULE
+
+This is preparation, not authorization to deploy.
+
+Do not push, deploy, connect external accounts, create cloud resources, purchase services or modify databases.
+
+1. Inspect Render configuration
+
+Inspect:
+
+- "deploy/render/render.yaml"
+- All Dockerfiles.
+- Frontend build configuration.
+- API startup and health checks.
+- ATS engine startup.
+- Existing environment variable examples.
+- PostgreSQL migrations.
+- Demo seed scripts.
+
+Verify that the Render configuration is compatible with the actual repository.
+
+Do not assume the existing Render YAML is deployable.
+
+2. Design the Free demo service layout
+
+Evaluate:
+
+- Frontend as Render Static Site.
+- Node.js API as Free Web Service.
+- Python ATS engine as a separate Free Web Service only if necessary and feasible.
+- Temporary Render PostgreSQL for synthetic demo data.
+
+Check the 750 shared instance-hours monthly limit across all Free services.
+
+Do not add services unnecessarily.
+
+3. Safe demo restrictions
+
+Use synthetic data only.
+
+Disable real resume uploads and ATS file processing until private storage and malware scanning are verified against real providers.
+
+Do not bypass production startup security checks.
+
+Do not enable mock authentication in production mode.
+
+Do not expose database credentials, API secrets or Firebase service credentials.
+
+Do not use the development or production database for the demo.
+
+4. Environment configuration
+
+Prepare a documented list of required Render environment variables.
+
+Separate:
+
+- Public frontend variables.
+- Backend secrets.
+- Database connection variables.
+- Firebase configuration.
+- ATS engine settings.
+- Demo-only settings.
+
+Never place secrets in frontend build variables or Git.
+
+5. Database
+
+Prepare an isolated demo database migration and seed plan.
+
+Verify:
+
+- Migration ordering.
+- Tenant isolation.
+- Synthetic demo users.
+- Demo organization.
+- Role permissions.
+- Question workflows.
+
+Do not apply migration 14 to the development database.
+
+Document the 30-day Free PostgreSQL expiry and backup/export procedure.
+
+6. Health checks and validation
+
+Verify:
+
+- "/health"
+- "/ready"
+- API connectivity.
+- Frontend-to-API CORS.
+- Database connectivity.
+- Authentication failure behaviour.
+- Role-based access.
+- Tenant isolation.
+- Cold-start behaviour.
+- Restart behaviour.
+
+Run local tests and Docker validation.
+
+Do not claim Render deployment has been tested.
+
+7. Final deliverables
+
+Create:
+"docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md"
+
+Include:
+
+- Exact service layout.
+- Render dashboard settings.
+- Build commands.
+- Start commands.
+- Health check paths.
+- Environment variable checklist.
+- Required secrets and where to configure them.
+- Database creation and migration instructions.
+- Synthetic demo data setup.
+- Demo login accounts.
+- Security restrictions.
+- Free-tier limits.
+- Database expiry and export instructions.
+- Troubleshooting and rollback steps.
+- Estimated monthly cost.
+
+Report every incompatibility or missing dependency.
+
+8. Stop conditions
+
+Do not:
+
+- Push commit "908c2009".
+- Deploy anything.
+- Connect GitHub to Render.
+- Create Render services or databases.
+- Change Firebase settings.
+- Upload real data.
+- Purchase a service.
+- Enable billing.
+- Modify production or staging.
+
+Finish with:
+
+1. READY FOR RENDER FREE DEMO DEPLOYMENT, or
+2. NOT READY — list exact blockers.
+
+Wait for separate owner approval.
