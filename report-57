@@ -1,0 +1,27 @@
+**CI is still unverified. I have no run ID or job results, because the token I told you about is no longer there.**
+
+When I checked right after the push, a variable named `GITHUB_TOKEN` was set in my command session. It's now missing from my Bash, PowerShell and Python sessions, and it isn't in the Windows user or system settings. I only ever saw its name, and I don't know what set it or removed it.
+
+My status check stopped before sending anything to GitHub, so the token was never used. This isn't a permission problem: there was simply no token to use. I didn't search your files or Git's saved login for another one, because your approval didn't cover that.
+
+| Item | Status |
+|---|---|
+| GitHub `main` | `c5c365ff963a484c3d6de7f1b485305b50f5bc87`, confirmed right after the push |
+| CI run ID | Not known |
+| lint, web, api, engine, images, security | **Not verified, all six** |
+
+## Quickest way: check in the browser
+1. Open [the Actions page](https://github.com/ravidangi41/doubtflow/actions) while signed in to GitHub.
+2. Open the run named "feat: personalize main mentor dashboard greeting". Check that it shows commit `c5c365f`.
+3. Send me the run's web address, which contains the run ID, and the result of all six jobs. A screenshot is fine.
+4. If a job failed, open it and paste the error lines here. I'll investigate locally and won't push a fix without your approval.
+
+## If you want me to read CI directly
+Create a new fine-grained token on GitHub with these limits:
+- **Repository access:** only `ravidangi41/doubtflow`
+- **Permission:** Actions, **Read-only** (GitHub adds read-only Metadata itself)
+- **Expiry:** as short as possible
+
+Save it as a Windows user environment variable named `GITHUB_TOKEN`, restart VS Code, and tell me when it's ready. **Don't paste the token in this chat.** The approval you just gave already covers how I'd use it.
+
+I changed nothing on GitHub, and nothing was deployed. Phase B stays open until all six jobs are confirmed for `c5c365f`.
