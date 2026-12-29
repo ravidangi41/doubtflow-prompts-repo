@@ -1,0 +1,39 @@
+The one local commit is done, and all nine of your checks passed first. It is on `main` and has not been pushed.
+
+**Commit:** `20291ca12799c66edb92054a1378b44c9bf39337` (parent `908c200`)
+
+## Files in the commit
+1. [apps/web/src/App.test.tsx](Doubtflow/apps/web/src/App.test.tsx)
+2. [apps/web/src/api.ts](Doubtflow/apps/web/src/api.ts)
+3. [deploy/render/render-free-demo.yaml](Doubtflow/deploy/render/render-free-demo.yaml) (new)
+4. [docs/production/RENDER-DEPLOYMENT-RUNBOOK.md](Doubtflow/docs/production/RENDER-DEPLOYMENT-RUNBOOK.md)
+5. [docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md](Doubtflow/docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md) (new)
+6. [scripts/demo-data.mjs](Doubtflow/scripts/demo-data.mjs)
+7. [scripts/render-demo.mjs](Doubtflow/scripts/render-demo.mjs) (new)
+
+## Your nine checks
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Complete diff inspected | Done for all seven files |
+| 2 | Exactly seven files | Yes, nothing unrelated |
+| 3 | Free services only | API and database use the `free` plan; the website is a static site, which Render doesn't charge for |
+| 4 | Synthetic data | All 14 accounts use `@example.com` addresses and made-up names |
+| 5 | Resume uploads and ATS processing off | The draft has no storage, scanner, engine or worker settings, so the API refuses uploads |
+| 6 | Development database | 13 migrations; migration 14 is not applied |
+| 7 | Secret and sensitive-data scan | Pattern search found no keys, passwords, private email addresses or phone numbers |
+| 8 | Security and production settings | No changes to the API, engine, Docker or CI files |
+| 9 | Paid Render configuration | Unchanged |
+
+## Tests
+- **Run again before this commit:** lint, type checks and the document link check passed, and so did all 76 website tests.
+- **Not run again:** the API tests passed 295 of 295 earlier today, and the API code has not changed since.
+- **Interrupted run:** my first round of checks never finished because the computer slowed down and restarted. I counted none of it and repeated everything.
+
+## Current state
+- **Git:** the working tree is clean. Local `main` is two commits ahead of GitHub.
+- **GitHub:** I checked after the commit, and `main` is still `10f48f38de6d902b16ce7c7edaaa82a9123c9e76`.
+- **Cloud:** I created no Render, Firebase or other cloud resources, and bought nothing.
+- **Docker:** I started Docker Desktop to check the development database. The restart also stopped your local demo, and I have not started it again.
+
+The Render demo is still **NOT READY**: the five blockers in the plan remain, including the push to GitHub and the approval for migration 14. I'm stopping here until you give a separate approval.
