@@ -1,0 +1,42 @@
+**Status: LOCAL IMPLEMENTATION COMPLETE.** Phase A is done: I made exactly one local commit on `main` and have stopped. Nothing was pushed or deployed.
+
+## The commit
+
+| | |
+|---|---|
+| **SHA** | `8ac36f375fb6dca0a6da4ecb5689b2101c07ea99` |
+| **Message** | `feat: implement three-role organization mentor workflow` |
+| **Built on** | `20291ca`, which is also where GitHub's `main` was when I last pushed |
+| **Files** | 52: 49 changed, 3 new, none deleted |
+| **Working tree** | Clean |
+
+The three new files are the [server role tests](Doubtflow/apps/api/src/test/main-mentor.test.ts), the [website role tests](Doubtflow/apps/web/src/MainMentor.test.tsx) and the [three-role plan](Doubtflow/docs/DOUBTFLOW-THREE-ROLE-AUDIT.md).
+
+## Checks before the commit
+- **Secrets:** a scan of all added lines found no keys, tokens or passwords, and nothing from your `.env` files. The only email addresses are made-up `example.com` ones.
+- **Unrelated files:** none. There is no RU ZARA code, and no change to dependencies, migrations or the CI setup.
+- **Documents:** I changed "not committed" to "not pushed" in five of them so they stay true.
+
+## Tests
+
+| Suite | Result | When |
+|---|---|---|
+| Website | 105 of 105 | Run again just now |
+| Code checks and document links | Pass | Run again just now |
+| Server and database | 312 of 312 | Earlier today |
+| ATS engine | 171 of 172; 1 runs only on Linux | Earlier today |
+| Browser walk-through | 13 of 13 | Earlier today |
+| Sign-in with the emulator | 8 of 8 | Earlier today |
+| Speed with 100,000 questions | 3 of 3 | Earlier today |
+| Containers | 11 of 11 | Earlier today |
+
+I didn't repeat the earlier runs, because no code has changed since them.
+
+## To settle before Phase C (Firebase)
+1. **Self-registration:** you want no public sign-up, but the sign-in page still shows "Create an account". It has to be blocked in Firebase, and the button should be hidden for the demo.
+2. **Google sign-in:** you want it off, but the page still shows "Continue with Google". That button should be hidden too.
+3. **Welcome message:** it follows the time of day, so sir sees "Good evening, Mentor" in the evening. If you always want "Good Morning, Mentor!", tell me.
+
+Hiding the two buttons needs a small code change and a second commit. If you want that included before CI runs, tell me before approving the push.
+
+May I push exactly this one commit, 8ac36f3, to main on GitHub, without force?
