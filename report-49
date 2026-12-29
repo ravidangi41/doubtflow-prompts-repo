@@ -1,0 +1,24 @@
+Both commits are on GitHub, but **I can't confirm the six CI jobs**. The repository is private, and this computer has no GitHub tool or token I'm allowed to use. Git does have a saved login for pushing, but I didn't use it to read CI results because you haven't approved that.
+
+## Push
+
+| Check | Result |
+|---|---|
+| Test password | Safe. It's the word `postgres`, used only for a throwaway test database on this computer. Your local settings don't use it, production refuses it, and it was already on GitHub |
+| Commits pushed | Exactly `908c200` and `20291ca`, today at 17:27 |
+| Method | Normal push, no force and no rewritten history |
+| GitHub `main` now | `20291ca12799c66edb92054a1378b44c9bf39337`, the same as local |
+| Working tree | Clean |
+
+I didn't deploy anything, create any Firebase or Render resources, or apply migration 14.
+
+## CI: status unknown
+The push should have started a run automatically. To check it:
+
+1. Open https://github.com/ravidangi41/doubtflow/actions
+2. Select the newest **CI** run and make sure it shows commit `20291ca`.
+3. Check all six jobs: `lint`, `web`, `api`, `engine`, `images` and `security`.
+
+Then send me the run number and each job's result. If one fails, paste the end of its log here and I'll look for the cause. Nothing goes further until all six pass.
+
+All your other decisions are still pending, including Firebase, Render, the public demo and migration 14. The demo is still **NOT READY**.
