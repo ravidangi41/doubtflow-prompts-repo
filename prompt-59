@@ -1,0 +1,13 @@
+Approved. Create exactly one local commit on the current "main" branch containing the 29 reviewed files and all five approved fixes.
+
+Commit requirements:
+
+- Do not include unrelated files.
+- Do not modify or apply migration 14 to any existing database.
+- Do not push to GitHub.
+- Do not deploy to Render.
+- Do not change Firebase or Render settings.
+- Do not create or delete cloud resources.
+- Verify the working tree and review the final commit.
+
+After committing, report the exact commit SHA, parent SHA, files changed, and working-tree status. Stop and wait for my approval before pushing.
