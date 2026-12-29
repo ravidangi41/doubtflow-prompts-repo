@@ -1,0 +1,55 @@
+OWNER APPROVAL — ONE LOCAL COMMIT ONLY
+
+I approve creating exactly ONE local Git commit containing the 58 files from the latest DoubtFlow completion audit.
+
+Approved scope:
+
+- 45 modified files
+- 12 new files
+- 1 replaced file
+- The six production readiness and cloud decision reports.
+- Authentication, Google account linking, takeover protection and private S3-compatible storage changes.
+- Related tests, security fixes and documentation.
+
+Before committing, complete these mandatory checks:
+
+1. Inspect the complete diff of all 58 files.
+2. Verify every changed file belongs to the approved audit scope.
+3. Run a comprehensive secret scan across ALL 58 files and the proposed Git staging area.
+4. Specifically inspect for Firebase credentials, OAuth secrets, AWS/S3 credentials, private keys, tokens, passwords, real personal data and database connection strings.
+5. Verify backups, database dumps, ".env" files, logs, generated reports, runtime files and real user data are excluded.
+6. Verify the authentication account-linking and takeover-protection tests.
+7. Verify production startup fails safely when malware scanning is unavailable.
+8. Verify Firebase test mode cannot be enabled in production.
+9. Verify the private storage implementation and its no-overwrite behaviour. Clearly record the outstanding real-provider verification.
+10. Confirm migration 14 has NOT been applied to the development database.
+11. Confirm the 20-per-15-minute sign-in limit remains unchanged.
+12. Confirm no security controls or tenant isolation checks were weakened.
+
+If any check fails or an unexpected file appears, STOP and report it. Do not commit until resolved.
+
+If all checks pass:
+
+- Stage exactly the reviewed 58 files.
+- Create ONE local commit on "main".
+- Do not amend, rebase, reset or force-push.
+- Do not push to GitHub.
+- Do not deploy to staging or production.
+- Do not create or modify cloud resources.
+- Do not purchase subscriptions.
+- Do not apply database migrations.
+- Do not close ODR-42, ODR-10, ODR-43 or R-08.
+
+Final report must include:
+
+- Commit SHA.
+- Exact file count.
+- Commit summary.
+- Test results.
+- Secret scan results.
+- Excluded files confirmation.
+- Git working tree status.
+- Confirmation that GitHub main remains unchanged.
+- Confirmation that no deployment or cloud changes occurred.
+
+Stop after the local commit and wait for separate owner approval.
