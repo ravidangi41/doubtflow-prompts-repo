@@ -1,0 +1,48 @@
+OWNER APPROVAL — RENDER FREE DEMO PREPARATION
+
+Approved: Create exactly ONE local Git commit containing the seven reviewed Render Free Demo preparation files.
+
+Scope:
+
+- "deploy/render/render-free-demo.yaml"
+- "scripts/render-demo.mjs"
+- The five other files identified in the latest audit.
+
+Before committing:
+
+1. Inspect the complete diff of all seven files.
+2. Confirm the exact seven-file list and no unrelated modifications.
+3. Verify the Free Render YAML does not silently create paid services.
+4. Verify demo scripts use only synthetic data.
+5. Verify the 14 demo accounts use safe test credentials and cannot access real user data.
+6. Verify resume uploads and ATS file processing remain disabled.
+7. Verify migration 14 is only prepared for an isolated future demo database and is not applied to the development database.
+8. Scan all seven files for secrets, tokens, passwords, credentials and private data.
+9. Confirm no production or development environment settings were weakened.
+10. Confirm the existing paid Render configuration remains unchanged.
+
+If any check fails, STOP and report it.
+
+If all checks pass:
+
+- Stage exactly seven reviewed files.
+- Create ONE local commit on "main".
+- Do not amend, rebase, reset or force-push.
+- Do not push to GitHub.
+- Do not deploy or create Render services.
+- Do not create a Firebase project.
+- Do not apply migration 14 to any existing database.
+- Do not purchase anything or enable billing.
+
+Final report:
+
+- Commit SHA.
+- Exact seven file paths.
+- Secret scan result.
+- Tests and failures.
+- Development database migration count.
+- Confirmation that GitHub main is unchanged.
+- Confirmation that no cloud resource was created.
+- Git working tree status.
+
+Stop after the local commit and wait for separate owner approval.
