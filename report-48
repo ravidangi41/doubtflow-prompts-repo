@@ -1,0 +1,83 @@
+# Final Render Free demo audit: NOT READY yet, but possible tonight
+
+The code and configuration are prepared, but there is no live sign-in and GitHub doesn't have the code. If you settle the decisions below and the first tests on Render pass, tonight is realistic. This audit changed no files and created nothing.
+
+## 1. Git state (checked 17:19 today)
+
+| Item | Result |
+|---|---|
+| Branch | `main`, working tree clean, nothing new since the last commit |
+| GitHub `main` | `10f48f38de6d902b16ce7c7edaaa82a9123c9e76`, as expected |
+| Local commits | `908c200` (58 files) and `20291ca` (7 files), as expected, not pushed |
+
+## 2. Completed work
+
+| Check | Result | When |
+|---|---|---|
+| `npm test` (website) | 76/76 | Today, on the committed code |
+| `npm run lint`, `npm run typecheck`, document links | Passed | Today, on the committed code |
+| `npm test --workspace @doubtflow/api` | 295/295 | Today 09:27; API code unchanged since, so not repeated |
+| Local imitation of Render | 15/15 on the third run | This morning; not repeated, because I had deleted the test setup |
+| `npm audit` | 0 known vulnerabilities | 17:17 today |
+| Secret scan of both unpushed commits | Only the documented local test password | 17:18 today |
+| Free Render draft against [Render's published schema](https://render.com/schema/render.yaml.json) | **0 errors** (new check) | 17:18 today |
+
+- **Failed runs:** two imitation runs failed because of mistakes in my test script. Three website runs had timeouts, most likely because the computer was busy.
+- **Configuration:** the draft has free services only, no secrets, and no storage or resume engine. All 14 accounts are synthetic, and no environment variable is missing from it.
+
+## 3. Critical blockers
+
+1. **GitHub has the old code.** Render would build a version without password sign-in or the demo tool.
+2. **There is no working Firebase setup.** The local settings name a project, but its key file doesn't exist. No real sign-in has ever been tested.
+3. **The demo needs migration 14.** The API writes two columns that this migration adds, so asking and answering questions would fail without it. A read-only query confirmed that they are missing from the development database. The migration only adds two optional columns, and only the new demo database would get it.
+4. **Your approvals are missing** for a public demo and for the Render setup.
+
+### Can only be verified on Render
+- **Cookies:** Render [forwards cookies to the API](https://render.com/articles/how-to-proxy-analytics-through-your-own-domain), but I found no confirmation that the sign-in cookie comes back.
+- **Database logins:** [creating extra users](https://render.com/docs/postgresql-credentials) is supported. Whether our stricter role setup works is unknown.
+- **Other:** whether Prisma works on Render's build machine, and which visitor address the sign-in limit sees.
+
+If the cookie or database login test fails, the demo should not go live tonight.
+
+## 4. Non-critical issues
+- **Google sign-in:** leave it off for this demo. Real Google accounts would bring in real names and emails, which breaks your synthetic-only rule. The Google button will still be visible but will show an error. The plan currently says to turn it on.
+- **Order of steps:** create the database before the API, because the API can't start without its address. The plan lists them the other way round.
+- **Upload buttons** are visible, but uploads are refused.
+- **Waiting time:** the first visitor after 15 quiet minutes waits about a minute.
+- **Expiry:** the free database expires after 30 days.
+
+## 5. Decisions only you can make
+
+| # | Decision | My recommendation |
+|---|---|---|
+| 1 | Push the two commits to GitHub | Yes |
+| 2 | Migration 14, for the new demo database only | Yes; the demo doesn't work without it |
+| 3 | New Firebase project for the demo, without billing | Yes: email and password only, visitor sign-up off |
+| 4 | Render account, GitHub connection, two services and one database | Yes, Free only |
+| 5 | Public demo while ODR-10, ODR-15, ODR-42, ODR-43 and R-08 stay open | Yes, with synthetic data only; staging and production stay NO-GO |
+| 6 | Payment method or paid service | No. If Render asks for a card, stop |
+
+## 6. Remaining work and time
+
+The times are rough estimates, not measurements.
+
+| Step | Who | Action | Time |
+|---|---|---|---|
+| 1 | Me, after approval | `git push origin main` | 1 min |
+| 2 | GitHub | All six CI jobs must pass | 10–20 min |
+| 3 | You | Create the Firebase project, web app and key file | 15–25 min |
+| 4 | Me | `npm run db:test:up`, then `node scripts/render-demo.mjs prepare` and `accounts` | 5 min |
+| 5 | You | Create the Render account and free database; allow only your own address | 10–15 min |
+| 6 | Me | `node scripts/render-demo.mjs database` | 5 min |
+| 7 | You | Create the API and website with the plan's settings | 20–30 min |
+| 8 | Both | Run the plan's seven first tests before sharing the address | 30–45 min |
+
+That is about **2 to 2½ hours** if nothing fails. Steps 2 and 3 can run at the same time. Never paste keys or passwords into this chat; I'll tell you where to put them on your computer.
+
+Exact settings are in the [deployment plan](Doubtflow/docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md).
+
+## 7. Final decision: NOT READY
+
+The first step is the push, because CI can run while you set up Firebase. It would not deploy anything or approve any other decision above.
+
+Do you approve pushing exactly the two commits 908c200 and 20291ca to main on GitHub, without force and without deploying anything?
