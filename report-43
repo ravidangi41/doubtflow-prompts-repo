@@ -1,0 +1,109 @@
+# Final completion audit
+
+**READY FOR CLOUD DECISION.** You have what you need to choose a host. **Staging and production are still NO-GO.**
+
+DoubtFlow can't run entirely on Cloudflare's Free plan. I recommend your existing containers and PostgreSQL on a server in India, with Cloudflare Free in front.
+
+**1. Git state.** The latest commit is `10f48f3`, the same on GitHub. You reported that run 52316704489 passed 6 of 6. This audit's changes are not committed, so GitHub has not tested them.
+
+**2. Features audited.** 27: your 20 areas, plus seven for sign-in, invitations, malware scanning and privacy.
+
+**3. Status**
+
+| Complete and tested | Not fully verified | Partial | Blocked by outside service | Your decision | Missing |
+|---|---|---|---|---|---|
+| 15 | 4 | 0 | 2 | 4 | 2 |
+
+The two missing areas are notifications with live updates, and the privacy notice with age check.
+
+**4. Local work done**
+- **Sign-in:** email and password registration, address confirmation, password reset, and linking with Google.
+- **Takeover protection:** nobody can register someone else's address first and get into their account later.
+- **File storage:** private S3-compatible buckets now work. Production refuses to start with a bucket but no malware scanner.
+- **Unsafe setting:** production now refuses Firebase's test mode, which accepts unsigned sign-ins.
+- **Smaller fixes:** the broken "Link Google" card, unsafe characters in names, and outdated documents.
+
+**5. Tests, all local**
+
+| Suite | Result |
+|---|---|
+| API / web / resume engine | 295 / 75 / 172 passed |
+| Local simulation of the six CI jobs | 6 of 6 |
+| Browser journey / sign-in journey | 12 of 12 / 8 of 8 |
+| Scale / containers with browser and load | 3 of 3 / 11 of 11 |
+| Dependency and secret scans | Nothing found |
+
+**6. Failed runs**
+- **Speed under load:** the goals were missed, although no data was lost. 95% of reads finished within 4.9 s and 3.1 s; the goal is 1 s. The previous commit took 3.7 s the same evening, so my changes are not the cause. The computer had about 0.4 GB of memory free.
+- **Before `10f48f3`:** the scale check failed once and the browser journey timed out three times. Both passed later.
+- **My mistakes:** one test clicked too early, one command had the wrong name, and lint once didn't start.
+- **Storage test:** the local test server ignored the "never replace a file" request. File names are random, so this shouldn't matter in use, but check it on the real service.
+
+**7. Sign-in readiness.** Google and email with password both work against Google's local emulator. **Neither has been tested live,** because that needs your Firebase project.
+
+**8. Security blockers**
+- **ODR-42:** independent review of the 15 database functions.
+- **ODR-10:** the risk of a taken-over API.
+- **ODR-43 and R-08:** GitHub confirmation.
+- **ODR-09:** bucket and scanner.
+- **R-13:** second factor for administrators.
+- **Sign-in limit:** still 20 per 15 minutes per address, so the 21st student on a shared school network is refused.
+
+**9. Cloudflare Free.** It can carry the website, basic protection and the first 10 GB of files.
+- **API:** the free limit is 10 ms of processor time per request. I measured 12 ms for the question list and 22 ms for a report.
+- **Database:** D1 can't replace PostgreSQL.
+- **Resume engine and scanner:** they need a paid plan.
+
+**10 and 11. Options and monthly cost**
+
+These are estimates at ₹93.50 to the dollar, without tax, domain, lawyer or reviews.
+
+| Option | Complete, with scanner | Main point |
+|---|---|---|
+| 1. Cloudflare first | $75, ₹7,000 | Most new, untested parts; no choice of region for containers |
+| 2. Cloudflare and Render | $143, ₹13,400 | Easiest to operate; Singapore, not India |
+| **3. Existing setup in India** | **$80, ₹7,500** | Runs what was tested |
+
+Staging without file uploads would cost about $29 (₹2,740) with option 3.
+
+**12. Recommendation: option 3.** It keeps PostgreSQL and the resume engine unchanged, can keep the database and files in India, and is easy to move later. Someone must look after the server; if nobody can, choose option 2.
+
+**13. Before staging**
+1. Commit, push and pass hosted CI.
+2. Complete the ODR-42 review and decide ODR-10.
+3. Choose the host and set it up.
+4. Create the Firebase project and run the live sign-in tests.
+5. Settle the sign-in limit.
+6. Confirm GitHub (ODR-43 and R-08).
+7. Run the migrations on the host.
+8. Get your separate yes to deploy.
+
+**14. Before production**
+1. Test the bucket and scanner live.
+2. Practise rollback, restore, load and alerts on staging.
+3. Build the privacy notice, export and deletion, with legal advice.
+4. Add the second factor for administrators.
+5. Pass a penetration test.
+6. Get your separate yes to go live.
+
+**15. Your decisions tomorrow**
+1. Which hosting option?
+2. Which provider, region and spending limit? I suggest DigitalOcean in Bangalore with a $100 limit.
+3. Who looks after the server?
+4. India and adults only at first?
+5. Will you create a Firebase project for staging?
+6. Who does the ODR-42 review?
+
+**16. Files changed.** 58: 45 edited, 12 new and one replaced. The six reports:
+- [Remaining work audit](Doubtflow/docs/production/FINAL-REMAINING-WORK-AUDIT.md)
+- [Cloudflare feasibility](Doubtflow/docs/production/CLOUDFLARE-FREE-FEASIBILITY.md)
+- [Architecture comparison](Doubtflow/docs/production/CLOUD-ARCHITECTURE-COMPARISON.md)
+- [Authentication readiness](Doubtflow/docs/production/AUTHENTICATION-READINESS.md)
+- [Owner decisions](Doubtflow/docs/production/FINAL-OWNER-DECISIONS.md)
+- [Deployment decision package](Doubtflow/docs/production/FINAL-DEPLOYMENT-DECISION-PACKAGE.md)
+
+**17. Secrets and data.** The secret scan found nothing in the Git history or the code changes. A simpler pattern search of all changed files, including most of the new reports, found only made-up test addresses. Environment files, backups and logs are outside Git. All test data was made up.
+
+**18. Boundaries.** Nothing was committed, pushed, deployed, bought or created in the cloud. Migration 14 is still not applied to the development database, which has 13 migrations. The sign-in limit is unchanged, and ODR-42, ODR-43 and R-08 remain open.
+
+Do you approve one local commit of these 58 files, without pushing it?
