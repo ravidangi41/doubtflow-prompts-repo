@@ -1,0 +1,73 @@
+# Final pre-deployment audit: DoubtFlow Render Free demo
+
+## Decision: NOT READY
+Status: **BLOCKED — OWNER ACTION REQUIRED**
+
+The core product works. But two of your own requirements fail: the Google and Create Account buttons are still shown, and the backend accepts people who register themselves. Both need a small code change before Firebase and Render.
+
+Audited commit: `c5c365f`, the same as GitHub `main`. You reported CI run 52552369378 as passed; I haven't seen that run myself.
+
+## Results
+
+| # | Check | Result | What I found |
+|---|---|---|---|
+| 1 | Three login categories | **PASS** | Exactly three; four test accounts each reached the right area |
+| 2 | Vikas Ratnawat greeting | **PASS** | "Good Evening, Mentor Vikas Ratnawat!" plus name and role |
+| 3 | Google and Create Account hidden | **FAIL** | Both are visible and clickable; the code has no demo mode |
+| 4 | Self-registration rejected by the backend | **FAIL** | A made-up stranger registered, confirmed the email and was signed in |
+| 5 | Email/Password sign-in | **PASS locally** | Tested with Google's emulator, never with a real Firebase project |
+| 6 | 14 demo accounts | **PASS** | All 14 sign in with the right name, role and organization |
+| 7 | Containers | **PASS** | 11 of 11, including 200 students at once |
+| 8 | Picture tour | **FAIL** | 5 of 6 parts finished; details below |
+| 9 | Render setup | **PASS locally** | Both build commands work from a clean copy; the server starts with production settings |
+| 10 | Seven acceptance tests | **PARTLY READY** | The written list doesn't match yours |
+| 11 | No secrets committed | **PASS** | None in the current files or the full Git history |
+
+- **Check 4:** the stranger saw no data. They belonged to no organization, and opening one was refused (403).
+- **Check 10:** the plan's list has no steps for simultaneous assignment, audit history or database restrictions. Those pass in local tests.
+
+### Picture tour and migration 14
+- **The requirement:** migration 14 (`20261228210000_question_handover`) adds two columns to the question history, recording who a question was taken from and who received it. Without it, asking and answering questions fails.
+- **How I tested:** I used throwaway databases that included migration 14 and have since been removed. Your development database still has 13 migrations.
+- **Be careful:** `npm run demo` applies migration 14 to your local demo database automatically. Don't run it until you approve that.
+- **Problem 1:** no mentor in the demo data has an unfinished question, so "My questions" is empty for every mentor. This also stopped the Main Mentor part of the tour.
+- **Problem 2:** the "Solve myself" button has a small accessibility fault: its hidden label doesn't match its visible text.
+
+## Exact remaining blockers
+
+| # | Blocker | Who |
+|---|---|---|
+| 1 | Google and Create Account buttons are visible | Me, after your approval |
+| 2 | The backend accepts self-registered people | Me, after your approval |
+| 3 | No demo Firebase project | You |
+| 4 | Migration 14 not approved for the new demo database | You |
+| 5 | Public demo on Render not approved while ODR-10, 15, 42, 43 and R-08 are open | You |
+| 6 | No Render services or database | You |
+
+**Fix in the same change:** the demo data, the button label and the acceptance test list.
+
+**Only testable on Render:** whether the sign-in cookie passes through its proxy, whether the free database allows our restricted roles, and whether its build machine has what the database tool needs. Any of these could still stop the demo.
+
+## Your manual steps, in order
+
+| Step | What you do | Rough time |
+|---|---|---|
+| 1 | Approve the code fixes, then the commit and push | 5 min |
+| 2 | Confirm all six CI jobs pass on the new commit | 5 min, plus the CI run |
+| 3 | Approve the public demo, and migration 14 for the new demo database only | 5 min |
+| 4 | Create the Firebase project: no billing, Email/Password only, visitor sign-up off, key file saved outside the project | 20–30 min |
+| 5 | Create the free Render database, open only to your address | 10 min |
+| 6 | Load the data with me, then close outside access | 10–15 min |
+| 7 | Create the API, then the website | 30–45 min |
+| 8 | Run the seven tests, including a 20-minute sleep test | 60–90 min |
+
+- **Total:** about 2.5 to 3.5 hours of your time if nothing goes wrong. These are estimates, not measurements.
+- **My part:** about 20–30 minutes for the fixes and tests.
+- **Firebase sign-up switch:** Google documents a [setting that stops visitors creating accounts](https://docs.cloud.google.com/identity-platform/docs/concepts-manage-users). I couldn't confirm it's available on the free plan, so the backend must refuse them too.
+- **Payment card:** Render says [no card is needed](https://render.com/hosting/nodejs) for free web services. If it asks for one, stop.
+- **Expiry:** the free database [stops after 30 days](https://render.com/hosting/postgresql) and is deleted 14 days later.
+
+## What I left unchanged
+I changed no project files and made no commit, push, deployment, or Firebase or Render resource. I deleted my temporary databases and generated passwords, and restored your earlier tour pictures exactly.
+
+May I make the local code changes for blockers 1 and 2, the demo data, the button label and the acceptance test list, without committing or pushing them?
