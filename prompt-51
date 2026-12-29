@@ -1,0 +1,26 @@
+Approved.
+
+Switch off and hide the existing Main Instructor deputy permission without deleting its role, database records, historical assignments or audit history.
+
+Proceed with the complete three-role DoubtFlow implementation locally, following the updated scope specifically designed for CloudDevOpsHub.
+
+The Main Mentor / Organization Admin (sir) will be the only person authorized to assign and revoke question-solving permissions for other mentors.
+
+Other mentors can view the Shared Question Board but solve only explicitly assigned questions.
+
+Keep resumes, ATS reports and student timelines private from the Organization Admin.
+
+Preserve all existing tenant isolation and security controls. Rewrite outdated tests alongside the corresponding implementation; never weaken security tests.
+
+Use only the throwaway test database for migration 14 and implementation testing.
+
+Do not:
+
+- Commit or push.
+- Apply migration 14 to development or demo databases.
+- Create Firebase or Render resources.
+- Deploy anything.
+- Change production or staging.
+- Delete existing roles, data or audit records.
+
+After implementation, run the complete relevant test suites and provide a detailed report of passed tests, failures and remaining blockers.
