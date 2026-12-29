@@ -1,0 +1,35 @@
+DOUBTFLOW — FINAL PRE-DEPLOYMENT VERIFICATION
+
+Current verified GitHub commit:
+c5c365ff963a484c3d6de7f1b485305b50f5bc87
+
+GitHub Actions Run:
+52552369378
+
+All six CI jobs passed:
+lint, web, api, engine, images, security.
+
+Now perform a final local pre-deployment audit.
+
+1. Verify the three login categories.
+2. Verify Main Mentor greeting for Vikas Ratnawat.
+3. Verify Create Account and Google buttons are hidden or disabled in demo mode.
+4. Verify public self-registration is rejected by the backend.
+5. Verify Email/Password authentication integration.
+6. Verify the demo account seed script creates all 14 synthetic accounts with correct profile names.
+7. Verify the updated container checks.
+8. Verify the updated picture tour and identify the exact migration 14 requirement.
+9. Verify Render deployment configuration and build commands.
+10. Verify the seven Render acceptance tests are ready.
+11. Verify no secrets are committed.
+
+Do not modify code, create commits, push, create Firebase or Render resources, apply migration 14, or deploy.
+
+Produce:
+
+- Exact remaining blockers.
+- Exact manual steps required from the owner.
+- Estimated time.
+- Final READY or NOT READY decision for Render Free demo.
+
+Stop after the report.
