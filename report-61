@@ -1,0 +1,112 @@
+# Final status: BLOCKED — OWNER ACTION REQUIRED
+
+The code is finished, tested and committed locally. Render is blocked mainly because **nobody has verified your existing database yet**. I have no access to your Render account, so I stopped there, as you instructed.
+
+## 1–2. Commits
+
+| | |
+|---|---|
+| **Local commit** | `5a234c4f5b48f37186aa6762146f54a880f3a7d0` |
+| **Parent, and GitHub `main`** | `c5c365ff963a484c3d6de7f1b485305b50f5bc87` |
+| **Files** | 30 (1 new, none deleted), no secrets |
+| **Working tree** | Clean; 1 commit ahead of GitHub |
+
+Change set A (three roles and greeting) was already on GitHub, so this commit holds change set B plus the Render preparation.
+
+I also added a read-only `inspect` command that shows what a database is and holds. Loading data now also requires typing the database's name.
+
+## 3. Test results, all run fresh for this commit
+
+| Suite | Result |
+|---|---|
+| Server and database | 319 of 319 |
+| Website | 124 of 124 |
+| ATS engine | 171 of 172; the Linux-only test needs GitHub CI |
+| Browser walk-through | **1 failed run**, then 13 of 13 twice |
+| Firebase emulator sign-in | 9 of 9 |
+| Picture tour | 6 of 6 parts, no findings |
+| Containers, 200 students | 11 of 11 |
+| Speed, 100,000 questions | 3 of 3 |
+| Lint, types, builds, security scan | Pass, 0 vulnerabilities |
+
+The failed run hit its own 130-second limit on a slow computer; no screen was wrong. I removed a duplicate check I had added. The two passing runs were still close to the limit.
+
+## 4. Render database: NOT VERIFIED
+
+| Item | Status |
+|---|---|
+| Name, plan, version, region, status, storage | Unknown to me |
+| Empty, and used only by DoubtFlow | Unknown to me |
+| Required | PostgreSQL 16, Singapore, empty, not RUZARA's |
+
+## 5–6. Service configuration
+
+| Setting | API | Website |
+|---|---|---|
+| Name | `doubtflow-api-demo` | `doubtflow-web-demo` |
+| Type, plan | Web Service, Free | Static Site, Free |
+| Region | Singapore | None; Render serves static sites worldwide |
+| Runtime | Node 24.24.0, **not Docker** | – |
+| Build | `npm ci --include=dev && npm run prisma:generate && npm run build --workspace @doubtflow/api` | `npm ci --include=dev && npm run build --workspace @doubtflow/web` |
+| Start | `cd apps/api && exec node dist/server.js` | – |
+| Publish directory | – | `apps/web/dist` |
+| Health, readiness | `/api/v1/health`, `/api/v1/ready` | – |
+
+- **Why not Docker:** Render would build the last part of our Dockerfile, which is the web server, not the API.
+- **Website rewrites:** `/api/*` goes to the API, then `/*` goes to `/index.html`. The website also needs nine security headers, listed in the [draft Render file](Doubtflow/deploy/render/render-free-demo.yaml).
+- **Database left out of that file on purpose**, so Render can't change yours or create a second one.
+
+## 7. Environment variables
+
+| Where | Name | Value |
+|---|---|---|
+| API, secret | `DATABASE_API_URL` | Restricted login, created when the data is loaded |
+| API, secret file | `/etc/secrets/firebase.json` | Firebase service key |
+| API | `GOOGLE_APPLICATION_CREDENTIALS` | `/etc/secrets/firebase.json` |
+| API | `FIREBASE_PROJECT_ID` | Your demo project |
+| API | `IDENTITY_ADAPTER` | `firebase` |
+| API | `PUBLIC_SIGN_UP` | `closed` |
+| API | `ALLOWED_ORIGINS` | `https://doubtflow-web-demo.onrender.com` |
+| API | `SESSION_COOKIE_NAME` | `__Host-doubtflow_session` |
+| API | `TRUST_PROXY_HOPS` | `1`, then measured |
+| API | `NODE_ENV`, `HOST` | `production`, `0.0.0.0` |
+| API and website | `NODE_VERSION` | `24.24.0` |
+| Website, public | `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` | From Firebase |
+| Website, public | `VITE_GOOGLE_SIGN_IN`, `VITE_PUBLIC_SIGN_UP` | `off`, `closed` |
+
+**Names in your brief that differ from the code:**
+- `DATABASE_URL` is only for migrations, so never set it on Render.
+- `CORS_ORIGINS` is called `ALLOWED_ORIGINS`.
+- `VITE_API_URL` doesn't exist. Calling the API directly would lose the sign-in cookie.
+- Render sets `PORT` itself.
+
+## 8. Migration 14: prepared, not run
+- **If the database is empty:** migration 14 arrives with the demo data. I tested this on a throwaway encrypted database.
+- **If it already holds DoubtFlow data:** the [deployment plan](Doubtflow/docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md) has a separate procedure with a backup, a trial run and your approval.
+- **If it holds anything else:** stop.
+
+## 9. Firebase: instructions ready, no project exists
+The steps and all 16 of your acceptance checks are in the same plan, within the seven groups.
+
+## 10. Monthly cost: about $6.30 before tax
+That's $6 plus [$0.30 per GB of storage](https://render.com/pricing), assuming 1 GB. The website, API and Firebase cost $0 within their limits.
+- **Extra charges are possible:** with a payment method on file, [Render bills extra traffic and build minutes](https://render.com/docs/free). Set a spend limit.
+- **RUZARA:** the 750 free hours are shared by the whole workspace. If RUZARA has free services there, the demo could use up those hours and stop them.
+
+## 11. Remaining blockers
+1. The existing database is not verified.
+2. The new commit is not pushed, and CI hasn't run on it.
+3. There is no Firebase demo project.
+4. Migration 14 is not approved for this database.
+5. The public demo needs your approval while ODR-10, 15, 42, 43 and R-08 are open.
+
+## 12. Your next manual action
+Open the DoubtFlow database in Render's dashboard and send me these details. **Don't send any address or password.**
+- Database name, and its project or workspace name
+- Plan, PostgreSQL version, region, status and storage
+- Whether any service already uses it
+- Whether RUZARA is in the same workspace, and whether it has free services
+
+I made no push, deployment, or Firebase, Render, RUZARA or existing-database change.
+
+Meanwhile, may I push exactly this one commit, 5a234c4, to main on GitHub, without force?
