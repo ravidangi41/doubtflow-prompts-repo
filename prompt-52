@@ -1,0 +1,408 @@
+DOUBTFLOW — FINAL MASTER EXECUTION & RENDER FREE DEMO DEPLOYMENT
+
+PROJECT: DoubtFlow
+LOCAL REPOSITORY: C:\project\Doubtflow
+TARGET: Secure Render Free Demo for CloudDevOpsHub
+PRIORITY: Complete existing work, verify everything, and prepare a working demo for the Organization Owner / Main Mentor.
+
+You are continuing the existing DoubtFlow project. Do not restart, rebuild, replace, or redesign completed functionality.
+
+The owner wants to finish the remaining work and deploy a synthetic-data-only demo to Render Free.
+
+==================================================
+
+1. FINAL APPROVED PRODUCT SCOPE
+   ==================================================
+
+Exactly THREE top-level login categories:
+
+1. PLATFORM OWNER
+   
+   - Platform-wide control.
+   - Manage and monitor organizations.
+
+2. ORGANIZATION ADMIN / MAIN MENTOR
+   
+   - CloudDevOpsHub sir.
+   - One email, one account, one login.
+   - Combined organization administration and mentor permissions.
+   - Welcome message: Good Morning, Mentor!
+   - Can manage the organization.
+   - Can view the organization's Shared Question Board.
+   - Can solve questions personally.
+   - Can assign, reassign and revoke question-solving permissions for other mentors.
+   - Can view question workload and performance analytics.
+
+3. STUDENT
+   
+   - Separate student account.
+   - Can submit questions.
+   - Can view only their own questions, answers and history.
+
+Other mentors:
+
+- Individual accounts managed under the Organization Admin area.
+- Not a fourth top-level login category.
+- Can view the organization's Shared Question Board in read-only mode.
+- Can solve only questions explicitly assigned to them.
+- Cannot self-assign questions.
+- Cannot assign or revoke other mentors' permissions.
+
+Security:
+
+- Backend authorization is authoritative.
+- Organization isolation must remain enforced.
+- No unauthorized cross-organization access.
+- No unauthorized question solving.
+- Preserve assignment, revocation, claim and solution audit history.
+- Resumes, ATS reports and student timelines remain private from Organization Admin.
+- Deputy/Main Instructor assignment authority remains disabled and hidden, without deleting its historical records.
+
+Dashboard:
+
+- Total questions.
+- Pending, in-progress and solved questions.
+- Questions per student.
+- Questions solved per mentor.
+- Module and class-wise statistics.
+- Date-wise reports.
+- Average resolution time.
+- Mentor-wise resolution time.
+- Unassigned questions and longest waiting time.
+
+Use real database records, never invented statistics.
+
+==================================================
+2. STRICT SECURITY AND EXECUTION RULES
+
+- Preserve all existing source code and approved architecture.
+- Never introduce RU ZARA code, libraries, APIs or dependencies.
+- Never expose secrets, passwords, private keys or tokens.
+- Never use real student information or resumes in the demo.
+- Use synthetic data only.
+- No paid Render services.
+- No payment method approval.
+- If Render asks for a payment card, STOP.
+- Do not deploy staging or production.
+- Do not weaken security to make a test pass.
+- Do not silently enable mock authentication.
+- Do not expose private files or credentials.
+- Never force-push or rewrite Git history.
+- Never apply migration 14 to development, staging or production.
+- Migration 14 is permitted only for a newly created, isolated demo database after separate owner approval.
+
+IMPORTANT:
+Approval for one stage does not approve subsequent stages.
+
+==================================================
+3. PHASE A — VERIFY AND CREATE LOCAL COMMIT
+
+The owner has approved exactly one local commit on main.
+
+First:
+
+1. Verify current branch and Git state.
+2. Verify the existing local implementation and all documentation changes.
+3. Inspect git diff and git status.
+4. Identify all modified, new, deleted and untracked files.
+5. Check for secrets, credentials, local test passwords and generated artifacts.
+6. Confirm no unrelated files are included.
+7. Run the relevant test suites and verify their latest evidence.
+
+Known implementation test evidence:
+
+- Server/database: 312/312.
+- Website: 105/105.
+- ATS engine: 171/172, with one Linux-only test.
+- Browser walkthrough: 13/13.
+- Authentication emulator tests: 8/8.
+- Load tests: 3/3.
+- Container tests: 11/11.
+
+Re-run tests only where needed. Do not claim old test results are new runs.
+
+If safe, create exactly one local commit on main.
+
+Suggested message:
+feat: implement three-role organization mentor workflow
+
+After committing, report:
+
+- Exact commit SHA.
+- Files changed.
+- Tests and results.
+- Working tree status.
+
+STOP HERE.
+
+Do not push until the owner separately approves GitHub push.
+
+==================================================
+4. PHASE B — GITHUB AND HOSTED CI
+
+After explicit owner approval:
+
+1. Verify GitHub repository and remote main.
+
+2. Confirm the exact commit range.
+
+3. Push only the approved commit(s).
+
+4. No force push.
+
+5. Verify remote SHA.
+
+6. Wait for all six required GitHub Actions jobs:
+   
+   - lint
+   - web
+   - api
+   - engine
+   - images
+   - security
+
+All six must pass.
+
+If a job fails:
+
+- Inspect its actual logs.
+- Identify root cause.
+- Fix locally.
+- Run relevant tests.
+- Obtain approval before pushing additional commits.
+
+Do not deploy before CI passes.
+
+==================================================
+5. PHASE C — FIREBASE AUTHENTICATION
+
+Prepare a dedicated Firebase project for the demo.
+
+Required:
+
+- New demo-only Firebase project.
+- No billing.
+- Email/Password authentication.
+- Google Sign-in disabled.
+- No real student accounts.
+- No public self-registration unless separately reviewed and approved.
+- Existing account and organization access rules must remain enforced.
+
+The owner will create the Firebase project and configure credentials locally.
+
+Never ask the owner to paste secrets into chat.
+
+Provide exact local file paths and secure configuration instructions.
+
+Verify:
+
+- Firebase project configuration.
+- Admin credentials.
+- Token verification.
+- Email/password sign-in.
+- Session and cookie behavior.
+- Unauthorized account rejection.
+- Organization membership validation.
+
+Do not silently use emulator or mock authentication as live production authentication.
+
+If Firebase setup cannot be completed, STOP and report.
+
+==================================================
+6. PHASE D — DEMO DATABASE
+
+Use a newly created isolated Render PostgreSQL 16 Free database.
+
+Before any database operation:
+
+- Verify database identity.
+- Verify it is empty.
+- Verify it is not development, staging or production.
+- Verify encryption and database access restrictions.
+- Confirm the migration plan.
+
+Migration 14:
+
+- Only on the new demo database.
+- Never on the development database.
+- Never on production.
+- Verify migration status before and after.
+- Preserve all existing schema and data.
+- Stop if database identity is uncertain.
+
+Prepare only synthetic demo accounts and synthetic questions.
+
+Load demo accounts using the existing approved scripts.
+
+Verify:
+
+- All demo accounts are synthetic.
+- No real user information is present.
+- Passwords are securely handled.
+- Database roles follow least privilege.
+- Public database access is disabled after setup.
+
+The owner must separately approve creation of the Render database and execution of migration 14.
+
+==================================================
+7. PHASE E — RENDER FREE DEPLOYMENT
+
+Target layout:
+
+1. Static Frontend — Render Free.
+2. API Web Service — Render Free.
+3. PostgreSQL 16 — Render Free.
+
+No ATS worker.
+No resume storage.
+No paid services.
+No unnecessary external services.
+
+Before creating resources, provide:
+
+- Exact service names.
+- Region.
+- Build commands.
+- Start commands.
+- Health check paths.
+- Environment variables.
+- Database connection details.
+- Security settings.
+- Expected free-tier limitations.
+- Expiration and data-retention risks.
+- Billing requirements.
+
+The owner must separately approve resource creation.
+
+Database must be created before the API.
+
+API must be verified before connecting the frontend.
+
+Use the approved deployment configuration:
+deploy/render/render-free-demo.yaml
+
+Inspect all build and startup commands before execution.
+
+Do not expose database credentials or service secrets in logs.
+
+==================================================
+8. PHASE F — SEVEN INITIAL RENDER ACCEPTANCE TESTS
+
+After deployment, execute and record these tests:
+
+1. FRONTEND
+   
+   - Website loads successfully.
+   - No critical browser console errors.
+
+2. API
+   
+   - /health works.
+   - /ready works.
+   - Frontend communicates with the API.
+
+3. AUTHENTICATION
+   
+   - Email/password sign-in works.
+   - Session cookie works through Render proxy.
+   - Logout works.
+   - Unauthorized access is refused.
+
+4. PLATFORM OWNER
+   
+   - Correct platform-level permissions.
+
+5. ORGANIZATION ADMIN / MAIN MENTOR
+   
+   - One account and one login.
+   - Organization administration works.
+   - Can solve questions.
+   - Can assign and revoke mentor permissions.
+   - Sees real dashboard analytics.
+
+6. OTHER MENTORS AND STUDENTS
+   
+   - Mentors see the shared board.
+   - Mentors solve only assigned questions.
+   - Students see only their own questions and solutions.
+
+7. SECURITY AND DATABASE
+   
+   - Cross-organization access is denied.
+   - Unauthorized question solving is denied.
+   - Concurrent claims are prevented.
+   - Audit history is recorded.
+   - Database restrictions work.
+
+Do not share the public demo URL with testers until all required tests pass.
+
+==================================================
+9. PHASE G — FINAL HANDOVER TO CLOUDDEVOPSHUB SIR
+
+Prepare a final demo handover document containing:
+
+- Render frontend URL.
+- API URL.
+- Three login categories.
+- Demo account instructions.
+- Main Mentor permission workflow.
+- Question assignment and revocation workflow.
+- Dashboard analytics walkthrough.
+- Known limitations of Render Free.
+- How to report bugs.
+- Safe shutdown and data-expiry information.
+
+Do not include passwords in documentation or public messages.
+
+Prepare a 20–30 minute practical demonstration:
+
+VS Code
+→ Git
+→ GitHub
+→ GitHub Actions
+→ Six CI jobs
+→ Docker image checks
+→ Render deployment
+→ Live DoubtFlow application
+→ Question assignment and solution workflow.
+
+==================================================
+10. FINAL REPORT
+
+At the end, produce:
+
+1. Local commit SHA.
+2. GitHub remote SHA.
+3. Hosted CI run ID and six job results.
+4. Firebase configuration status.
+5. Database migration status.
+6. Render service URLs.
+7. Actual deployed commit.
+8. Seven acceptance test results.
+9. Three-role permission verification.
+10. Remaining issues.
+11. Free-tier limitations.
+12. Final deployment decision.
+
+Allowed final statuses:
+
+- LOCAL IMPLEMENTATION COMPLETE
+- GITHUB CI VERIFIED
+- DEMO DEPLOYED BUT TESTING INCOMPLETE
+- DEMO DEPLOYED AND VERIFIED
+- BLOCKED — OWNER ACTION REQUIRED
+
+Never claim deployment success based only on local tests.
+
+==================================================
+FINAL INSTRUCTION
+
+Work in the existing DoubtFlow project.
+
+Complete each stage carefully and sequentially.
+
+At every external or irreversible boundary, stop and obtain explicit owner approval.
+
+Do not confuse a local commit with a GitHub push, a CI pass with deployment, or deployment with successful acceptance testing.
+
+Our goal is a secure, working Render Free demo for CloudDevOpsHub — not a rushed or falsely reported production launch.
