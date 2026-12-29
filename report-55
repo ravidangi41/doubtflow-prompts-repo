@@ -1,0 +1,33 @@
+I made the one approved commit on local `main`. I did not push, deploy, change Firebase or the demo email, or apply migration 14.
+
+| | |
+|---|---|
+| **New SHA** | `c5c365ff963a484c3d6de7f1b485305b50f5bc87` |
+| **Parent SHA** | `8ac36f375fb6dca0a6da4ecb5689b2101c07ea99`, unchanged |
+| **Message** | `feat: personalize main mentor dashboard greeting` |
+| **Files** | 16 changed, none added or deleted |
+| **Working tree** | Clean |
+| **Compared with GitHub** | 2 commits ahead: `8ac36f3` and `c5c365f` |
+
+## Checks before the commit
+- I read the whole diff. It held only the 16 approved files, with no secrets, credentials or unrelated changes.
+- **Last-minute wording fixes:** I corrected a few lines in two of the 16 documents, the changelog and the test report. They said "not committed", and the report wrongly said nothing in the containers had changed. No code changed after the tests.
+
+## Changed files
+- **Website (3):** `overview.tsx`, `ui.tsx`, `styles.css`
+- **Tests (4):** `MainMentor.test.tsx`, `auth-security.test.ts`, `journey.mjs`, `tour.mjs`
+- **Demo scripts (3):** `demo-data.mjs`, `demo.mjs`, `render-demo.mjs`
+- **Documents (6):** changelog, local demo guide, test report, three-role audit, screen specification, Render demo plan
+
+## Tests still unverified
+
+| Test | Status | What is left |
+|---|---|---|
+| ATS Linux test | **Not run on this computer.** One of the 172 ATS tests, the memory limit, works only on Linux | The ATS engine code hasn't changed since CI #5 passed on `20291ca`. The next CI run covers the engine again |
+| Speed, 100,000 questions | Passed 3 of 3 earlier today, before the greeting | Not rerun; the greeting didn't change any server or database code |
+| Containers | Passed 11 of 11 earlier today, before the greeting | **Should be rerun**, because the containers include the changed website |
+| Updated picture tour | **Never run** since the three-role change | It needs migration 14 on the local demo database, which you haven't approved |
+
+GitHub's CI hasn't seen either of the two new commits.
+
+May I push exactly these two commits, 8ac36f3 and c5c365f, to main on GitHub, without force?
