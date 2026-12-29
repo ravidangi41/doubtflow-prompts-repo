@@ -1,0 +1,23 @@
+Approved: You may use the existing GITHUB_TOKEN on this computer strictly for read-only access to:
+
+Repository: ravidangi41/doubtflow
+
+Allowed:
+
+- Read GitHub Actions workflow runs.
+- Identify the run triggered by commit c5c365ff963a484c3d6de7f1b485305b50f5bc87.
+- Read its run ID and six job results.
+- Read job logs if any job fails.
+
+Security restrictions:
+
+- Never print, reveal, copy or store the token.
+- Do not modify GitHub repository settings.
+- Do not create, edit or cancel workflows.
+- Do not push, merge, commit or deploy.
+- Do not access unrelated repositories.
+- Do not change permissions or secrets.
+
+If the token lacks sufficient read-only access, stop and report the exact permission required. Do not request broader access automatically.
+
+Report the actual CI run ID and the results of lint, web, api, engine, images and security.
