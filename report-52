@@ -1,0 +1,52 @@
+The three-role DoubtFlow is built locally, and every suite I ran passes. Nothing is committed, pushed or deployed. Migration 14 was applied only to throwaway databases, which are now gone.
+
+## What works now
+
+| Who | What they can do |
+|---|---|
+| **Main Mentor (sir)** | With one account and one login, manages the organization and reads the Question Board. Solves questions, gives them to mentors, moves them, and takes them back with a reason. Sees everyone's workload and performance. |
+| **Other mentors** | Read the whole board, but solve only what they were given. The server refuses anything else, not just the screen. |
+| **Student** | Sees only their own questions and answers. |
+| **Platform Owner** | Same as before. |
+
+- **Sign-in:** the page has exactly three choices. The choice only changes the text on the page; the server decides what an account can open.
+- **Welcome:** mentors and the Main Mentor see "Good morning, Mentor", with afternoon and evening versions.
+- **Reports:** new figures by class and by day, average solving time, and solving time per mentor. All are counted from stored records.
+- **Deputy permission:** it is switched off and hidden. It gives no power and cannot be given to anyone; its records and history are kept.
+- **Privacy:** resumes, ATS reports and student timelines stay closed to the Organization Admin, who sees only counts.
+
+## Test results
+
+| Suite | Passed | Failed |
+|---|---|---|
+| Server and database, including organization separation | 312 of 312 | 0 |
+| Website | 105 of 105 | 0 |
+| ATS engine (unchanged) | 171 of 172; 1 runs only on Linux | 0 |
+| Full walk-through in a real browser, with accessibility | 13 of 13 steps | 0 |
+| Sign-in, using Google's local emulator | 8 of 8 steps | 0 |
+| Speed with 100,000 questions | 3 of 3 | 0 |
+| Containers, with a class of 200 students | 11 of 11 steps | 0 |
+
+Code checks and the production build also pass, and the dependency check found no known vulnerabilities.
+
+**Failures along the way:**
+- **Server error (real defect, fixed):** giving a question to a mentor while that mentor was being suspended could fail. A new test now repeats that situation.
+- **Old resume rule (test updated):** the Organization Admin is still refused a resume file, but the answer no longer reveals that the file exists.
+- **Website test (test corrected):** one test used wrong sample answers.
+- **Reports page (fixed):** the browser check found two accessibility problems.
+
+**Not run:** the picture tour of the local demo, because the demo database does not have migration 14. The new demo data did load into a throwaway database without errors.
+
+## Remaining blockers
+
+1. **Not on GitHub:** hosted CI has not tested this version yet.
+2. **Migration 14:** this version cannot run on the development or demo database without it.
+3. **Firebase:** no project exists, so real sign-in is untested.
+4. **Render:** needs your account and approval. GitHub still has the old role model, so push this version before any demo.
+5. **Open gates:** ODR-10, ODR-42, ODR-43 and R-08 stay open. Staging and production remain **NO-GO**.
+
+**For daily use:** questions now wait until the Main Mentor assigns them, including during holidays. The overview shows how many are waiting and which have waited longest.
+
+Details are in the [test report](Doubtflow/docs/DOUBTFLOW-TEST-REPORT.md), the [permission matrix](Doubtflow/docs/DOUBTFLOW-SECURITY-AND-PRIVACY.md) and the [three-role plan](Doubtflow/docs/DOUBTFLOW-THREE-ROLE-AUDIT.md). The decision is recorded as ODR-47.
+
+May I create one local commit on main with these changes, including the earlier uncommitted document updates, without pushing it?
