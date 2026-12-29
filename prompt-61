@@ -1,0 +1,33 @@
+APPROVED — PUSH EXACT COMMIT TO GITHUB
+
+I explicitly approve pushing this exact local commit:
+
+5a234c4f5b48f37186aa6762146f54a880f3a7d0
+
+Repository: ravidangi41/doubtflow
+Branch: main
+
+Instructions:
+
+1. Verify the current branch is main.
+2. Verify the working tree is clean.
+3. Verify HEAD matches the exact approved commit SHA.
+4. Verify origin/main is still at the expected parent commit:
+   c5c365ff963a484c3d6de7f1b485305b50f5bc87
+5. Push using a normal non-force push only.
+6. Never use --force or --force-with-lease.
+7. Verify the remote main SHA after pushing.
+8. Report the GitHub Actions run URL and status, if available.
+
+STRICTLY DO NOT:
+
+- Deploy to Render.
+- Modify Firebase.
+- Modify any database.
+- Run migrations.
+- Change environment variables.
+- Modify RUZARA.
+- Create another commit.
+- Push any other commit.
+
+If any SHA or branch verification fails, STOP and report the mismatch without pushing.
