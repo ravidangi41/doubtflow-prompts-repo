@@ -1,0 +1,26 @@
+Approved. Push exactly these two existing commits to GitHub main:
+
+1. 8ac36f375fb6dca0a6da4ecb5689b2101c07ea99
+2. c5c365ff963a484c3d6de7f1b485305b50f5bc87
+
+Conditions:
+
+- Verify the current branch, parent chain and clean working tree.
+- Push using a normal Git push.
+- No force push.
+- Do not amend, rebase, reset or rewrite history.
+- Do not include any additional commits or files.
+
+After pushing:
+
+1. Verify GitHub main SHA equals c5c365ff963a484c3d6de7f1b485305b50f5bc87.
+2. Verify GitHub Actions starts for this commit.
+3. Record the run ID.
+4. Wait for all six jobs: lint, web, api, engine, images and security.
+5. Report each job's actual result.
+
+If any job fails, stop and investigate. Do not deploy.
+
+Do not create Firebase or Render resources, change demo email, apply migration 14, or make any other external changes.
+
+All deployment approvals remain separate.
