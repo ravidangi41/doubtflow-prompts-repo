@@ -1,0 +1,30 @@
+**The commit is on GitHub, but I can't see its CI run.** The repository is private and there is no GitHub token on this computer, so the run's address and status aren't available to me.
+
+## Push
+
+| Check | Result |
+|---|---|
+| Branch | `main` |
+| Working tree | Clean |
+| Local commit | `5a234c4f5b48f37186aa6762146f54a880f3a7d0`, exactly as approved |
+| GitHub `main` before | `c5c365ff963a484c3d6de7f1b485305b50f5bc87`, the expected parent |
+| Method | One normal push of one commit; no force, no tags |
+| **GitHub `main` now** | `5a234c4f5b48f37186aa6762146f54a880f3a7d0` |
+
+## CI
+
+| Item | Status |
+|---|---|
+| Run address and ID | Not available to me |
+| lint, web, api, engine, images, security | **Not verified, all six** |
+
+The earlier run, 52552369378, was for `c5c365f`, so it doesn't count for this commit.
+
+I made no other changes: nothing on Render, Firebase, RUZARA or any database, no migration, and no new commit.
+
+## Your next steps
+1. **Check CI:** open [the Actions page](https://github.com/ravidangi41/doubtflow/actions) and choose the run named "feat: finalize three-role demo and deployment readiness". Check that it shows `5a234c4`, then send me its address and the six results. If a job fails, paste its error lines and I'll investigate locally.
+2. **Check the Linux-only ATS test:** open the `engine` job and look at the test summary. It should say 172 passed and none skipped.
+3. **Check the Render database:** send me its name, project, plan, PostgreSQL version, region, status and storage. Also tell me whether any service already uses it, and whether RUZARA is in the same workspace. Don't send any address or password.
+
+Overall status: **BLOCKED — OWNER ACTION REQUIRED**, until CI and the database are confirmed.
