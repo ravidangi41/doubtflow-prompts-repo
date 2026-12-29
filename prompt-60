@@ -1,0 +1,274 @@
+DOUBTFLOW — FINAL RENDER DEPLOYMENT PREPARATION
+
+Project: DoubtFlow
+Repository: C:\project\Doubtflow
+GitHub: ravidangi41/doubtflow
+Branch: main
+
+1. FINAL HOSTING DECISION
+
+Prepare the application using this approved hosting budget:
+
+- Frontend: Render Static Site — Free
+- Backend API: Render Web Service — Free
+- PostgreSQL: Existing DoubtFlow Render database — $6/month plan
+- Region: Singapore
+- Firebase Authentication: Free tier initially
+- Custom domain: Not purchased yet; use Render onrender.com URLs.
+
+Do not create another database or subscription.
+
+Preserve the existing RUZARA staging application and database. Never modify or delete them.
+
+2. CURRENT CODE STATUS
+
+The latest GitHub commit is:
+
+c5c365ff963a484c3d6de7f1b485305b50f5bc87
+
+Two important local changes are awaiting commit:
+
+A. Three-role workflow and personalized Main Mentor greeting.
+B. Five final pre-deployment fixes:
+
+- Hide Google sign-in in demo mode.
+- Disable public self-registration at frontend and backend.
+- Add realistic assigned synthetic demo questions.
+- Fix Solve Myself accessibility.
+- Update seven acceptance test groups.
+
+First inspect the actual Git state. Do not assume these changes are still uncommitted or unchanged.
+
+3. PHASE A — FINAL LOCAL REVIEW AND COMMIT
+
+Inspect:
+
+- Git branch and status.
+- All uncommitted changes.
+- Complete diff.
+- Secret and credential exposure.
+- Existing commits and parent chain.
+
+If the two approved change sets are still uncommitted:
+
+- Run all relevant tests.
+- Verify only approved DoubtFlow files are included.
+- Create one safe local commit containing the approved changes.
+- Do not include secrets, generated files or unrelated files.
+
+Suggested commit:
+
+feat: finalize three-role demo and deployment readiness
+
+Do not push yet.
+
+Report the exact commit SHA, parent SHA, changed files and working-tree status.
+
+4. PHASE B — TESTS AND CI READINESS
+
+Run or verify:
+
+- API/database tests.
+- Website tests.
+- ATS engine tests.
+- Browser walkthrough.
+- Firebase emulator authentication.
+- Picture tour.
+- Container tests.
+- 100,000-question performance tests.
+- Lint and typecheck.
+- Production builds.
+- Dependency security scan.
+
+Do not report historical results as fresh runs.
+
+The Linux-only ATS test must be verified through GitHub Actions.
+
+After the owner separately approves the push:
+
+- Push only the approved commit.
+- Verify GitHub main SHA.
+- Verify all six CI jobs:
+  lint, web, api, engine, images, security.
+
+5. PHASE C — RENDER CONFIGURATION
+
+Inspect the exact existing Render database and deployment plan.
+
+The owner reports that a DoubtFlow PostgreSQL database already exists and has been purchased on a $6/month plan.
+
+Verify:
+
+- Database name.
+- Actual current plan.
+- PostgreSQL version.
+- Region.
+- Status.
+- Storage.
+- Connection method.
+- Whether it is empty.
+- Whether it is dedicated exclusively to DoubtFlow.
+
+Never print database URLs or passwords.
+
+Do not assume the existing database is empty.
+
+If database identity or existing contents are uncertain, STOP.
+
+Prepare separate configuration for:
+
+A. Backend Web Service:
+
+- Name: doubtflow-api-demo
+- Branch: main
+- Region: Singapore
+- Plan: Free
+- Runtime and Dockerfile from the actual repository.
+- Correct build and start commands.
+- Health check: /health
+- Readiness check: /ready
+
+B. Frontend Static Site:
+
+- Name: doubtflow-web-demo
+- Branch: main
+- Region: as supported by Render.
+- Plan: Free
+- Correct build command.
+- Correct publish directory.
+- API URL configured from the actual deployed API URL.
+
+Do not guess commands or directories. Inspect package.json, Dockerfiles, render.yaml and deployment documentation.
+
+6. PHASE D — ENVIRONMENT VARIABLES
+
+Prepare an exact environment-variable matrix.
+
+Backend:
+
+- NODE_ENV
+- PORT
+- DATABASE_URL
+- Firebase server credentials
+- PUBLIC_SIGN_UP=closed
+- CORS_ORIGINS
+- Cookie and security configuration
+- Any other required variables discovered in source code.
+
+Frontend:
+
+- VITE_API_URL
+- VITE_GOOGLE_SIGN_IN=off
+- Other required public configuration.
+
+Important:
+
+- Verify actual variable names from the code.
+- Never invent secrets.
+- Never commit credentials.
+- Never print secret values.
+- Keep database migration credentials separate from normal runtime credentials.
+- Ensure secrets are configured only in Render's secure environment settings.
+
+7. PHASE E — DATABASE AND MIGRATION
+
+Migration 14 is required by the current question handover implementation.
+
+Prepare a safe migration procedure for the dedicated DoubtFlow demo database.
+
+Before migration:
+
+- Verify exact database identity.
+- Verify it is not the RUZARA database.
+- Verify it is not production or development.
+- Verify database contents and backup.
+- Confirm migration 14 is pending.
+
+Do not execute migration 14 until separate owner approval.
+
+Never apply migration 14 to unrelated databases.
+
+8. PHASE F — FIREBASE
+
+Prepare Firebase demo setup instructions:
+
+- Dedicated Firebase project.
+- Email/Password authentication only.
+- Google sign-in disabled.
+- Public registration disabled.
+- Authorized domains configured.
+- Server-side token verification.
+- Secure service credentials stored outside Git.
+
+Do not create Firebase resources or modify Firebase settings without separate approval.
+
+9. PHASE G — FINAL ACCEPTANCE TESTS
+
+Prepare tests for:
+
+1. Frontend availability.
+2. API health and readiness.
+3. Email/password login.
+4. Session cookies through Render proxy.
+5. Platform Owner access.
+6. Main Mentor Vikas Ratnawat personalized greeting.
+7. Other Mentor assignment-only solving.
+8. Student own-question privacy.
+9. Organization isolation.
+10. Assignment, revocation and audit history.
+11. Concurrent assignment protection.
+12. Restricted database-role behavior.
+13. Public registration rejection.
+14. Google sign-in disabled.
+15. Render sleep and wake-up behavior.
+16. Database persistence.
+
+All seven acceptance-test groups from the deployment plan must remain covered.
+
+10. STRICT EXECUTION BOUNDARIES
+
+This task authorizes local inspection, documentation, configuration preparation, tests and the approved local commit only.
+
+Do NOT:
+
+- Push to GitHub.
+- Deploy any service.
+- Click Deploy on Render.
+- Create or delete cloud resources.
+- Modify the existing database.
+- Apply migration 14.
+- Change Firebase configuration.
+- Change RUZARA staging or production.
+- Purchase any additional subscription.
+- Add a custom domain.
+- Weaken security tests.
+
+Wait for separate owner approval at every external or irreversible step.
+
+11. FINAL REPORT
+
+Return:
+
+1. Local commit SHA.
+2. GitHub SHA.
+3. Test results.
+4. Render database verification.
+5. API service configuration.
+6. Frontend service configuration.
+7. Complete environment-variable matrix.
+8. Migration 14 readiness.
+9. Firebase readiness.
+10. Monthly cost estimate.
+11. Remaining blockers.
+12. Exact next manual action for the owner.
+
+Final status must be one of:
+
+- LOCAL READY
+- GITHUB CI VERIFIED
+- READY FOR RENDER DEPLOYMENT
+- BLOCKED — OWNER ACTION REQUIRED
+
+Do not claim deployment success without actual live verification.
+
+STOP after completing the approved local work and final report.
