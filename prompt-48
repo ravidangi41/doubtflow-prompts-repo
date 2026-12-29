@@ -1,0 +1,19 @@
+Yes, I approve pushing exactly these two commits to GitHub "main":
+
+1. "908c200"
+2. "20291ca"
+
+Conditions:
+
+- Push only these two existing commits.
+- No force push.
+- Do not amend, rebase, reset, or rewrite history.
+- Before pushing, verify that the documented local test password is strictly synthetic and not a real or reused credential.
+- Do not deploy anything.
+- Do not create Firebase or Render resources.
+- Do not apply migration 14.
+- Do not make any other external changes.
+
+After pushing, verify the remote commit SHA and wait for all six GitHub Actions jobs. Stop if any required job fails and report the exact results.
+
+All other owner decisions remain pending separate approval.
