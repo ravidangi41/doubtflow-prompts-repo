@@ -1,0 +1,45 @@
+# Three-role audit: your model fits, with no new migration or role changes
+
+Most of what you want already exists. The biggest gap is that Organization Admins are deliberately blocked from questions today: they see counts only. I implemented nothing. All ten sections are in the [audit report](Doubtflow/docs/DOUBTFLOW-THREE-ROLE-AUDIT.md), which is local and not committed.
+
+## Where the system stands
+
+| Requirement | Today |
+|---|---|
+| Three login options | **Missing:** one sign-in page, and the server decides the role |
+| Admin and mentor in one account | **Missing:** earlier owner decisions forbid it |
+| Admin solves, assigns and revokes | **Missing:** only a "main instructor" can assign or take back questions |
+| Mentors solve only assigned questions | **Conflict:** any mentor can claim any waiting question |
+| Students see only their own questions | Built and tested |
+| No two people solving the same question; organizations kept apart | Built and tested |
+| History of assignments, claims and solutions | Built, but needs migration 14 |
+| Dashboard | Mostly built. Per-class and per-day reports, average resolution time, and resolution time per mentor are missing |
+
+The reports use real database records, with no invented figures.
+
+## Recommended design
+- **Organization Admin:** the existing admin role gains the mentor powers, so it stays one account, one email and one login.
+- **Other mentors:** they can see the board but answer only questions assigned to them.
+- **Login options:** the three choices change only the wording on the page. The server still decides access, so picking the wrong one never gives extra rights.
+
+## Risks
+- **Privacy:** every administrator of an organization would be able to read its student questions.
+- **Waiting questions:** if nobody assigns a question, it waits. An optional deputy mentor can also assign.
+- **Existing gap:** an administrator who is demoted would keep any questions they hold. This is harmless today, but must be fixed as part of this change.
+- **Duplicate accounts:** none to merge. The development database is empty, and the database allows only one account per email.
+
+## Decisions for you
+
+| # | Question | My recommendation |
+|---|---|---|
+| 1 | May every Organization Admin read and solve all questions in their organization? | Yes |
+| 2 | May admins also read resumes and ATS reports? | No, you didn't ask for it |
+| 3 | May mentors see the whole board? | Yes, read-only |
+| 4 | May mentors take a question themselves? | No, only by assignment |
+| 5 | Keep the optional deputy who can assign? | Yes |
+| 6 | Do other mentors use the "Organization Admin / Mentor" login option? | Yes |
+| 7 | Make this change before the Render demo? | Yes, otherwise testers see the old model. It also means tonight's demo would have to wait |
+
+If you want different answers, tell me which numbers to change. Approval would not cover a commit, a push, migration 14 on any lasting database, or any cloud setup. My tests would use only the throwaway test database.
+
+Do you approve building this three-role model locally, using my recommended answers to all seven decisions?
