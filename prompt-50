@@ -1,0 +1,32 @@
+Update the DoubtFlow three-role implementation scope based on this owner clarification.
+
+DoubtFlow is currently being built specifically for CloudDevOpsHub and its Main Mentor/Organization Owner.
+
+Current scope:
+
+1. Platform Owner — platform creator, with platform-wide control.
+2. Organization Admin / Main Mentor — CloudDevOpsHub sir, using one account, one email and one login with combined organization administration and mentor/question-solving permissions.
+3. Student — separate account and login.
+
+Other Mentors/Teachers are individual organization members, not a fourth top-level login category.
+
+The Organization Admin / Main Mentor must be able to:
+
+- Manage the organization.
+- View the organization's Shared Question Board.
+- Solve questions personally.
+- Grant and revoke question-solving permissions for other mentors.
+- Monitor student and mentor question activity and performance.
+
+Other mentors:
+
+- Can view the organization's question board in read-only mode.
+- Can solve only questions explicitly assigned or authorized by the Main Mentor.
+
+Do not build multiple Organization Admin workflows, deputy assignment roles, or speculative multi-organization administration features beyond the existing Platform Owner capabilities.
+
+Future expansion can be considered later when the owner requests it.
+
+Preserve organization isolation, student privacy, audit history and backend authorization.
+
+First update the implementation plan and tests to reflect this scope. Do not commit, push, deploy, apply migration 14, or make cloud changes. Continue local implementation only after reporting any conflicts with the existing audit findings.
