@@ -1,0 +1,37 @@
+The one local commit is made, with exactly the 58 reviewed files. Nothing was pushed or deployed.
+
+| Item | Result |
+|---|---|
+| **Commit SHA** | `908c20095f9bd7ab5ba4280d2b989f70f899d2da` |
+| **Branch and parent** | `main`, directly on `10f48f3`; no amend, rebase or reset |
+| **Files** | 58: 45 modified, 12 new, 1 deleted (`google.ts`, replaced by `firebase.ts`) |
+| **Summary** | Adds password sign-in, private file storage and the cloud decision reports |
+| **Working tree** | Clean, one commit ahead of GitHub |
+| **GitHub `main`** | Unchanged at `10f48f3` |
+
+## Tests
+
+| Check | Result |
+|---|---|
+| API and database, including tenant isolation | 295 of 295, **on the second run** |
+| Web | 75 of 75 |
+| Sign-in, linking and takeover protection in a real browser | 8 of 8 |
+| Lint, types and 481 document links | Clean |
+
+**One failed run:** the first API run passed 294 of 295. I was running other tests at the same time, and some of 20 questions sent at once were answered "busy". The full suite then passed on its own. The failed run is recorded in the audit.
+
+## Your mandatory checks
+- **Production start:** I tested the real container. It refuses a bucket without a scanner, Firebase test mode and mock sign-in. With a bucket and a scanner address set, it starts.
+- **File storage:** uploads use random names and ask the bucket never to replace a file. **This is not verified with any real provider,** and the local test server ignored that request. The audit now says so clearly.
+- **Security controls:** none were weakened, and the tenant isolation code and tests are untouched. Password sign-in is now accepted, as you required, so it was removed from the test's list of refused methods.
+- **Sign-in limit:** still 20 per 15 minutes.
+- **Migration 14:** not applied; the development database still has 13 migrations.
+
+## Secrets and excluded files
+- **Scans:** nothing was found in the 58 files or in the staging area. No secret from your local settings files is in the commit.
+- **What the files do contain:** only public example values and made-up test data. Two invented test addresses end in `@gmail.com`. They are used only with the local emulator, and no email is sent.
+- **Excluded:** `.env` files, backups, database dumps, logs, generated reports and runtime files.
+
+No cloud resource was created or changed, nothing was bought, and no migration was applied. ODR-42, ODR-10, ODR-43 and R-08 remain open. Some documents in the commit still say "not committed", because they were written before it.
+
+GitHub's CI has not tested this commit; that needs a push, which I will not do without your separate approval.
