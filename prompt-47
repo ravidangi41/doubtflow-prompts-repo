@@ -1,0 +1,124 @@
+DOUBTFLOW — FINAL RENDER FREE DEMO READINESS AUDIT
+
+You are working in the existing DoubtFlow repository:
+"C:\project\Doubtflow"
+
+Our goal is to deploy a working, synthetic-data-only DoubtFlow demo to Render Free tonight so the Organization Owner and other test users can test it.
+
+STRICT SAFETY RULES
+
+1. Do not restart or rebuild the project.
+2. Do not modify completed features unnecessarily.
+3. Do not commit, push, merge, deploy, create cloud resources, or change external configurations during this audit.
+4. Do not apply database migration 14.
+5. Do not expose secrets, credentials, tokens, or personal data.
+6. Do not enable real student data, resume uploads, ATS processing, or paid services.
+7. Preserve all existing work, branches, commits, and evidence.
+8. Do not bypass authentication, authorization, security checks, or production safeguards to make the demo appear functional.
+
+STEP 1 — VERIFY CURRENT STATE
+
+Inspect:
+
+- Current branch and working tree.
+- Local HEAD and last two commits.
+- GitHub origin and known remote main SHA.
+- Exact files changed in commits 908c200 and 20291ca.
+- Whether any new changes exist since the last audit.
+
+Expected known state:
+
+- GitHub main: "10f48f38de6d902b16ce7c7edaaa82a9123c9e76"
+- Local commit 1: "908c20095f9bd7ab5ba4280d2b989f70f899d2da"
+- Local commit 2: "20291ca12799c66edb92054a1378b44c9bf39337"
+
+Verify these values; do not assume they are still current.
+
+STEP 2 — VERIFY TEST EVIDENCE
+
+Run or inspect the appropriate existing checks:
+
+- API tests
+- Web tests
+- Lint
+- TypeScript
+- Documentation links
+- Render demo simulation
+- Security and dependency checks
+
+Avoid unnecessary repeated expensive tests. Record exact commands, results, failures, and timestamps.
+
+Previously reported evidence:
+
+- API: 295/295
+- Web: 76/76
+- Render simulation: 15/15
+- Lint, types and documentation links passed.
+
+Re-verify only what is needed for the current code.
+
+STEP 3 — VERIFY RENDER CONFIGURATION
+
+Inspect:
+
+- "deploy/render/render-free-demo.yaml"
+- "docs/production/RENDER-DEPLOYMENT-RUNBOOK.md"
+- "docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md"
+- "scripts/render-demo.mjs"
+- "scripts/demo-data.mjs"
+
+Verify:
+
+- Free services only.
+- PostgreSQL configuration and migration compatibility.
+- Build and start commands.
+- Health and readiness checks.
+- Cookie, CORS and proxy configuration.
+- Synthetic demo accounts.
+- No secrets committed.
+- Uploads and ATS disabled.
+- No paid services or unintended external dependencies.
+
+Clearly identify anything that cannot be verified without an actual Render environment.
+
+STEP 4 — AUTHENTICATION AND DATABASE
+
+Inspect:
+
+- Firebase project and live authentication readiness.
+- Email/password sign-in configuration.
+- Google sign-in configuration.
+- Migration count and migration 14 requirements.
+- Whether the demo can safely run without migration 14.
+- Whether any Render environment variables are missing.
+
+Do not create a Firebase project or apply migration 14.
+
+STEP 5 — FINAL OWNER DECISIONS
+
+List every decision that requires my approval, especially:
+
+- GitHub push.
+- Render account connection and resource creation.
+- Public demo exposure.
+- Firebase project/configuration.
+- Migration 14.
+- Any paid service or payment method.
+
+STEP 6 — FINAL REPORT
+
+Create a concise report with:
+
+1. Current verified Git state.
+2. Completed work.
+3. Remaining work.
+4. Critical blockers.
+5. Non-critical issues.
+6. Exact commands/actions needed.
+7. Estimated time for each remaining task.
+8. Whether deployment tonight is realistically possible.
+9. A final decision: READY, READY WITH BLOCKERS, or NOT READY.
+
+Do not modify files or take external actions during this audit.
+
+Our priority is a secure, working Render Free demo — not a false successful deployment.
