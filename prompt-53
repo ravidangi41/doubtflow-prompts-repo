@@ -1,0 +1,27 @@
+Update the DoubtFlow Organization Admin / Main Mentor welcome experience.
+
+The Main Mentor's display name must be:
+
+Vikas Ratnawat
+
+Show time-based personalized greetings:
+
+- Good Morning, Mentor Vikas Ratnawat!
+- Good Afternoon, Mentor Vikas Ratnawat!
+- Good Evening, Mentor Vikas Ratnawat!
+
+Also show:
+Mentor: Vikas Ratnawat
+Role: Organization Admin / Main Mentor
+
+Important:
+
+- Use the authenticated user's verified profile name.
+- Do not hardcode the name as a permanent identity for every mentor.
+- Configure Vikas Ratnawat as the display name for the designated CloudDevOpsHub Main Mentor account.
+- Other mentors must see their own profile names.
+- Keep one account, one email and one login for the Main Mentor.
+- Preserve all existing authorization and privacy rules.
+- Add/update tests for the personalized greeting.
+
+Do not commit, push, deploy, or modify Firebase settings. Report the changes and tests.
