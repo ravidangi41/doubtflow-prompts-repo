@@ -1,0 +1,99 @@
+DOUBTFLOW — FINAL PRE-DEPLOYMENT LOCAL FIXES
+
+You are working on the existing DoubtFlow repository at "C:\project\Doubtflow".
+
+Objective
+
+Fix the five issues identified in the final pre-deployment audit so the three-role DoubtFlow demo is ready for a new CI run and subsequent Render deployment.
+
+1. Hide Google Sign-in
+
+- Hide the Google sign-in button in the demo.
+- Do not remove or break the existing Google authentication implementation.
+- Preserve future ability to enable it through configuration.
+
+2. Disable Public Self-Registration
+
+- Hide the Create Account button in the demo.
+- Enforce registration blocking on the backend, not just in the frontend.
+- Existing authorized demo accounts must continue to sign in.
+- Unknown users must not gain access by registering themselves.
+- Return a safe, appropriate error.
+- Add tests proving that an unauthorized user cannot register or gain an authenticated session.
+
+3. Fix Demo Question Data
+
+- Update synthetic demo data so at least one ordinary Mentor has an unfinished question explicitly assigned to them.
+- Ensure the Main Mentor dashboard also has meaningful question workflow data.
+- Preserve all existing 14 demo accounts, names, roles and organization relationships.
+- Never use real student information.
+
+4. Fix Accessibility
+
+- Correct the accessible label of the "Solve myself" button.
+- Ensure its accessible name matches its visible action.
+- Add or update accessibility tests.
+
+5. Update Acceptance Tests and Documentation
+
+Include explicit checks for:
+
+- Exactly three login categories.
+- Main Mentor greeting: "Good Morning/Afternoon/Evening, Mentor Vikas Ratnawat!"
+- Existing email/password sign-in.
+- Google and public registration disabled.
+- Backend rejection of self-registration.
+- Student isolation.
+- Organization isolation.
+- Mentor can solve only assigned questions.
+- Main Mentor can assign, reassign and revoke permissions.
+- Simultaneous assignment protection.
+- Complete assignment and solution audit history.
+- Restricted database-role behavior.
+- Demo account access and question workflow.
+- Render cookie/proxy behavior and production readiness checks.
+
+Strict Safety Boundaries
+
+This authorization covers LOCAL code, synthetic demo data, tests and documentation only.
+
+DO NOT:
+
+- Commit or push anything.
+- Run or apply migration 14 to any existing database.
+- Run "npm run demo" if it automatically applies migration 14.
+- Modify or delete the existing Render database.
+- Change any Render services, environment variables or settings.
+- Create or modify Firebase projects or credentials.
+- Deploy anything.
+- Change GitHub settings or CI configuration.
+- Touch unrelated projects or reuse any RU ZARA code.
+- Weaken existing security tests to make them pass.
+
+Use only disposable local test databases when migration 14 is required for testing. Destroy those test databases safely after verification.
+
+Execution Instructions
+
+1. Inspect the current Git branch, commit and working tree.
+2. Read the relevant architecture, security decisions and existing implementation.
+3. Make the smallest safe changes.
+4. Run focused tests first.
+5. Run all relevant API, website, engine, security and build checks.
+6. Run the updated demo-data and browser journey tests.
+7. Review the complete diff for secrets, unrelated changes and security regressions.
+8. Do not commit or push.
+
+Final Report
+
+Provide:
+
+- Files changed.
+- Features fixed.
+- Exact test counts and results.
+- Any failed or skipped tests with reasons.
+- Confirmation that no migration was applied to an existing database.
+- Confirmation that no Firebase or Render settings were changed.
+- Confirmation that nothing was committed, pushed or deployed.
+- Remaining blockers before the Render demo.
+
+Stop after the local implementation and report. Wait for owner approval before any commit or external action.
