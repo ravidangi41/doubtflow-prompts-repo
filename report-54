@@ -1,0 +1,38 @@
+The personalized greeting is working locally, and all the tests I ran pass. I did not commit, push or deploy anything, and I did not touch any Firebase settings.
+
+## What the Main Mentor sees
+> **Good Evening, Mentor Vikas Ratnawat!**
+> Mentor: **Vikas Ratnawat**  Role: **Organization Admin / Main Mentor**
+
+- **Time of day:** it says Morning until 12:00, Afternoon until 17:00, then Evening, using the clock on the visitor's device.
+- **Other mentors:** they see their own name and "Role: Mentor". Students still see "Hello, (name)".
+- **No name in the profile:** the greeting is "Good Morning, Mentor!", so nobody is greeted by their email address.
+
+## Where the name comes from
+- **Verified profile only:** the name comes from the verified sign-in, and a name sent by the browser is ignored. If the profile name changes, the new one appears at the next sign-in.
+- **Not hardcoded:** "Vikas Ratnawat" appears only in the demo account list and in tests.
+- **Unchanged:** the Main Mentor still has one account, one email and one login. Permissions and privacy rules are the same.
+
+## A problem I fixed
+The script that will create the Firebase demo accounts never set any names, so mentors would have been greeted by email address in the live demo. I ran the corrected script against Google's local emulator, and all 14 accounts got their names.
+
+## Tests
+
+| Suite | Result |
+|---|---|
+| Website | 116 of 116 (11 new) |
+| Server and database | 313 of 313 (1 new) |
+| Browser walk-through | 13 of 13 |
+| Sign-in with the emulator | 8 of 8 |
+| Code checks and build | Pass |
+
+I didn't rerun the ATS engine, speed or container tests. The updated picture tour hasn't been run either.
+
+The changes are in 16 files; the main one is [overview.tsx](Doubtflow/apps/web/src/pages/overview.tsx).
+
+## Good to know
+- **Local demo:** type "Vikas Ratnawat" in the Name field when signing in as the Main Mentor. Local sign-in otherwise makes a name from the email. The live demo won't need this.
+- **Demo email:** the Main Mentor's demo login is still `olivia.admin@example.com`, which doesn't match the new name. I can change it to something neutral like `main.mentor@example.com`; that's easiest before the Firebase accounts exist.
+- **Push still waiting:** commit `8ac36f3` is not on GitHub yet, and it doesn't include this greeting.
+
+May I make one local commit on main with these 16 greeting files, without pushing it?
