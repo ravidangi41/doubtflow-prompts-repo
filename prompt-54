@@ -1,0 +1,25 @@
+Approved. Create exactly one additional local commit on main containing the 16 verified files for the personalized Main Mentor greeting.
+
+Before committing:
+
+1. Inspect the complete diff.
+2. Verify that only the approved 16 files are included.
+3. Confirm no secrets, credentials or unrelated changes.
+4. Preserve the previous commit 8ac36f3 and all Git history.
+
+Commit message:
+
+feat: personalize main mentor dashboard greeting
+
+Do not:
+
+- Push to GitHub.
+- Deploy to Render.
+- Change Firebase settings.
+- Change the demo email address without separate approval.
+- Apply migration 14.
+- Modify unrelated files.
+
+After committing, report the new SHA, parent SHA, changed files and working-tree status.
+
+Also report the remaining unverified tests: ATS Linux test, speed, container tests and updated picture tour.
