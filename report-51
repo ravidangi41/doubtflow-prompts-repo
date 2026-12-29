@@ -1,0 +1,36 @@
+# The plan and tests match your new scope, and I found seven conflicts
+
+I haven't started the implementation: one conflict needs your confirmation, because it switches off a feature you approved earlier. Your scope still needs no new migration and no new roles. The updated plan is in the [audit report](Doubtflow/docs/DOUBTFLOW-THREE-ROLE-AUDIT.md).
+
+## Conflicts
+
+| # | Conflict | How I'd handle it |
+|---|---|---|
+| 1 | **A deputy role already exists.** The "main instructor" permission (ODR-32) lets a mentor assign questions, take them back and confirm batches | **Needs your confirmation.** Switch it off and hide it, but delete nothing |
+| 2 | Earlier decisions (ODR-03, 29, 33, 34) keep admins away from student content | Your scope settles this for questions. Resumes, ATS reports and student timelines stay closed, because you didn't mention them |
+| 3 | Any mentor can claim any waiting question today (ODR-25) | The server will refuse. A mentor can solve a question only after the Main Mentor gives it to them, and taking it back ends that permission |
+| 4 | The system allows several admins, and each would see all questions | Leave this as it is and add no screens for it. The handover in 5 briefly needs two admins |
+| 5 | Whoever creates an organization becomes its admin, so the Platform Owner would see CloudDevOpsHub's questions | Sir joins with a code, is made admin, then removes the Platform Owner from the organization. This already works |
+| 6 | I was wrong that the tenant-isolation tests could stay unchanged | One setup line and the route list must change, but none of the checks |
+| 7 | The question history needs migration 14, which the development database doesn't have | Build and test on the throwaway database. The new version can't run on the development database until you approve the migration |
+
+With no deputy, questions wait whenever the Main Mentor is away. The overview will show how many are unassigned and the longest wait.
+
+## New tests
+These were written before the feature, so most fail for now, each because something isn't built yet:
+
+| Tests | Pass | Fail |
+|---|---|---|
+| [Server](Doubtflow/apps/api/src/test/main-mentor.test.ts) | 2 | 14 |
+| [Website](Doubtflow/apps/web/src/MainMentor.test.tsx) | 3 | 10 |
+
+- **Already passing:** mainly checks that other organizations and resume pages stay closed.
+- **Older tests:** those that prove the old rules will be rewritten together with the matching code, never weakened.
+- **Until the work is done:** a full test run will show these 24 failures, so these files shouldn't be pushed yet.
+
+## Current state
+No application code or database was changed, and nothing was committed, pushed or deployed. The Render demo should wait for this change, or testers will see the old model.
+
+If you approve, I'll build the whole plan locally with the handling shown above. Commit, push, migration 14 and the demo would each still need your separate approval.
+
+Do you approve switching off the existing "main instructor" deputy permission, without deleting it, and building the three-role plan locally?
