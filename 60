@@ -1,0 +1,58 @@
+**All five fixes are done locally, and every test passes. Nothing was committed, pushed or deployed.** The demo still isn't ready for Render: this code needs its own commit and CI run first, and several owner steps remain.
+
+## What was fixed
+
+| # | Fix | Result |
+|---|---|---|
+| 1 | **Google sign-in** | Hidden by the setting `VITE_GOOGLE_SIGN_IN=off`. The code is still there, so you can turn it back on later |
+| 2 | **Self-registration** | The button is hidden, and the server refuses new people when `PUBLIC_SIGN_UP=closed` |
+| 3 | **Demo data** | Tara now has an unfinished question assigned by the Main Mentor. Vikas has one of his own, and three wait on the board |
+| 4 | **"Solve myself" button** | Its accessible name now starts with the visible text |
+| 5 | **Acceptance tests** | Rewritten as seven groups covering your whole list, in the [Render demo plan](Doubtflow/docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md) |
+
+- **Proof for fix 2:** I gave a stranger a real, confirmed account in Google's emulator. The server answered "New accounts are not open here" (403), gave no session and stored nothing. All 14 demo accounts still sign in, with the same names, roles and organizations.
+- **Default setting:** outside the demo, registration stays open, as you decided earlier for the product. The Render demo file sets it to closed.
+
+## Test results
+
+| Suite | Passed | Failed | Skipped |
+|---|---|---|---|
+| Server and database | 319 of 319 (6 new) | 0 | 0 |
+| Website | 124 of 124 (8 new) | 0 | 0 |
+| ATS engine | 171 of 172 | 0 | 1 |
+| Browser walk-through | 13 of 13 | 0 | 0 |
+| Sign-in with the emulator | 9 of 9 (1 new) | 0 | 0 |
+| Picture tour | 6 of 6 parts, no findings | 0 | 0 |
+| Containers, with 200 students | 11 of 11 | 0 | 0 |
+| Speed, 100,000 questions | 3 of 3 | 0 | 0 |
+
+Code checks, builds and the dependency security check also pass. Both Render build commands work from a clean copy with the new settings. The one skipped test checks a memory limit that exists only on Linux.
+
+## Files changed: 29
+- **Server (6):** `app.ts`, `config.ts`, `http.ts`, `identity.ts`, and tests `auth-security.test.ts` and `setup.ts`
+- **Website (8):** `firebase.ts`, `sign-in.tsx`, `people.tsx`, `shared.tsx`, `App.test.tsx`, the new `DemoSignIn.test.tsx`, and browser tests `accounts.mjs` and `journey.mjs`
+- **Demo and settings (5):** `demo-data.mjs`, `demo.mjs`, `render-free-demo.yaml`, and two `.env.example` files
+- **Documents (10):** the Render demo plan, test report, changelog, owner decisions, API, security, runbook, demo guide, sign-in readiness and settings list
+
+One small extra: a profile message in `people.tsx` now says "email account" instead of "Google account".
+
+## Confirmations
+- **Migration 14** ran only in throwaway databases, now deleted. The development database still has 13 migrations, and I didn't start the local demo database or run `npm run demo`.
+- **Firebase and Render:** no settings, projects, services or databases were touched. I only edited the draft Render file in the project.
+- **Git:** no commit or push. GitHub `main` is still `c5c365f`.
+- **Full diff reviewed:** no secrets, unrelated changes or weakened tests.
+
+## Remaining blockers before the Render demo
+
+| # | Blocker | Who |
+|---|---|---|
+| 1 | Commit, push and six passing CI jobs for these changes | You approve; I do it |
+| 2 | Firebase demo project with Email/Password only | You |
+| 3 | Approval of migration 14 for a new, empty demo database | You |
+| 4 | Approval of the public demo while ODR-10, 15, 42, 43 and R-08 are open | You |
+| 5 | Render services and database | You |
+
+- **Existing Render database:** you mentioned one, but I have no record of it. Please tell me its name and whether it's empty. Our loading script refuses any database that isn't empty, and Render's free plan allows only one per workspace.
+- **Only testable on Render:** whether the sign-in cookie passes through its proxy, whether its database allows our restricted roles, and whether its build machine has what Prisma needs.
+
+May I make one local commit on main with these 29 files, without pushing it?
