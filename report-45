@@ -1,0 +1,48 @@
+# NOT READY for the Render Free demo deployment
+
+The setup works in a local imitation of Render, but five blockers remain, and they need your decisions. **Render itself has not been tested.** I did not commit, push, deploy or create anything in the cloud.
+
+The full instructions are in the [deployment plan](Doubtflow/docs/production/RENDER-FREE-DEMO-DEPLOYMENT-PLAN.md).
+
+## Exact blockers
+
+1. **The code is not on GitHub.** Render builds from GitHub `main`, which is still `10f48f3`. Commit `908c200` and today's changes exist only on this computer, and hosted CI has not tested them.
+2. **There is no Firebase project for the demo.** Production mode refuses mock sign-in, so nobody could sign in.
+3. **Migration 14 needs your approval.** The demo data already includes it, and you ruled that no demo database gets it without separate authorization.
+4. **A public demo is not approved.** Choosing Render (ODR-15) is still open, and so are ODR-10, ODR-42, ODR-43 and R-08. You would need to decide that a demo with made-up data may run anyway.
+5. **The Render account, GitHub connection and services** each need your approval.
+
+Three things can only be checked on Render, and each could stop the demo:
+- whether the sign-in cookie survives Render's forwarding from the website to the API
+- whether the free database lets us create our restricted logins
+- whether Render's build machine has what the database library (Prisma) needs
+
+## Planned layout: ₹0 a month
+
+| Part | Render service |
+|---|---|
+| Website | Free Static Site |
+| API | One Free Web Service |
+| Database | Free PostgreSQL 16, made-up data only |
+| Resume engine, worker, file storage | Not created, so resume uploads and analysis stay off |
+
+- **Cost:** it stays at ₹0 only without a payment method or paid plan. Render's pages don't say whether sign-up asks for a card.
+- **Sleep:** the API sleeps after 15 minutes without visits, and the next visitor waits about a minute.
+- **Expiry:** the database stops working after 30 days and is deleted 14 days later. The plan covers export and replacement.
+
+## What I changed
+- **Existing Render file:** it needs paid services, so I left it alone and wrote a [separate free draft](Doubtflow/deploy/render/render-free-demo.yaml).
+- **Demo tool:** a [new script](Doubtflow/scripts/render-demo.mjs) prepares the data and 14 demo accounts, loads the database and exports it. I made a small change to the existing demo data script so it can leave out resumes.
+- **One bug fixed:** while the API slept, the website treated Render's waiting page as "not signed in". It now says that DoubtFlow is starting.
+
+## Test results
+- **Local Render imitation:** all 15 checks passed on the third run. The first two runs failed because of mistakes in my test script. They cover health checks, refused sign-ins, roles, tenant separation, cold start and restart.
+- **API tests:** 295 of 295 passed.
+- **Website tests:** 76 of 76 passed, three times in a row. Before that, three runs failed with one or two tests timing out, most likely because the computer was very busy.
+- **Not tested:** real Firebase sign-in. I used Google's local emulator, with the API in development mode.
+
+The development database still has 13 migrations. I removed my test containers and passwords, and your local demo is still running.
+
+The next step is to save today's seven files; pushing would be a separate approval.
+
+Do you approve one local commit of these seven Render demo preparation files, without pushing or deploying anything?
