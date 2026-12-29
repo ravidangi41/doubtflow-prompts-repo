@@ -1,0 +1,30 @@
+The push worked, but **I can't confirm CI yet**. The repository is private, and GitHub returns "404 Not Found" when I check its Actions without signing in.
+
+## Push
+
+| Check | Result |
+|---|---|
+| Before the push | Branch `main`, working tree clean, GitHub `main` at `20291ca` |
+| Commits pushed | Exactly two: `8ac36f3`, then `c5c365f`, in an unbroken chain from `20291ca` |
+| Method | Normal push, no force, no tags, no history rewritten |
+| GitHub `main` now | `c5c365ff963a484c3d6de7f1b485305b50f5bc87`, which matches the SHA you gave |
+
+## CI
+
+| Item | Status |
+|---|---|
+| Run started for `c5c365f` | Not verified |
+| Run ID | Not known |
+| lint, web, api, engine, images, security | **Not verified, all six** |
+
+CI #5 was for the older commit `20291ca`, so it doesn't count for this one.
+
+## How to get the results
+I noticed that a `GITHUB_TOKEN` is set on this computer. I haven't used it or looked at its value, because you never told me about it and I don't know what it was created for or what it can access. There are two ways forward:
+
+1. **I use the token to read only.** I would get the run ID, wait for the six jobs, report each result, and read the logs if one fails. I wouldn't change anything on GitHub or show the token. It may not have access to this repository; if so, I'll tell you.
+2. **You check in the browser.** Open [the Actions page](https://github.com/ravidangi41/doubtflow/actions), choose the run for `c5c365f`, and send me the result of each job. The run ID is the long number at the end of the address.
+
+I made no other external changes, and nothing will be deployed.
+
+May I use the GITHUB_TOKEN on this computer only to read the GitHub Actions runs, job results and logs of ravidangi41/doubtflow?
