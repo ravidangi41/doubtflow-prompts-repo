@@ -1,0 +1,32 @@
+Owner approval confirmed: Create exactly ONE local commit for the seven reviewed Render Free Demo preparation files.
+
+Before committing:
+
+1. Inspect the complete diff of all seven files.
+2. Verify exactly seven files are included, with no unrelated changes.
+3. Verify Render configuration contains only Free services.
+4. Verify all demo data and 14 demo accounts are synthetic.
+5. Verify resume uploads and ATS file processing remain disabled.
+6. Verify migration 14 is not applied to the development database.
+7. Run secret and sensitive-data scans.
+8. Verify no security controls or production settings were weakened.
+9. Preserve the existing paid Render configuration unchanged.
+
+If any check fails, stop and report it.
+
+If all checks pass:
+
+- Stage exactly the seven reviewed files.
+- Create one local commit on main.
+- Do not amend, rebase or reset.
+- Do not push to GitHub.
+- Do not deploy to Render.
+- Do not create Firebase or cloud resources.
+- Do not purchase anything.
+- Do not apply migration 14.
+
+Report the commit SHA, exact file list, tests, security scan, database migration count and Git status.
+
+Confirm GitHub main remains unchanged and no cloud resources were created.
+
+Stop and wait for separate owner approval.
